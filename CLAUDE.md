@@ -18,6 +18,8 @@ If the spec is unclear or two documents disagree, stop and ask. Do not guess.
 
 Next.js 16.x App Router, React 19, TypeScript strict, Tailwind CSS v4 (tokens as CSS variables in `src/styles/tokens.css`), shadcn/ui for admin only, Lucide icons (UI_UX §7.5), @dnd-kit for drag reordering (FR-063), Supabase (Postgres, Auth, Storage) with `@supabase/ssr`, Drizzle ORM + drizzle-kit, Zod, `server-only`, Resend + React Email, Cloudflare Turnstile, sharp, unified/remark/rehype-sanitize/Shiki, Vitest, Playwright, axe-core, Lighthouse CI. Deployed on Vercel.
 
+This Next.js version differs from older releases (Cache Components, `proxy.ts`, async request APIs). Before using a Next.js API, read the matching guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
+
 ## Folder structure
 
 Follow `SYSTEM_ARCHITECTURE.md` §4.2. Key rules:

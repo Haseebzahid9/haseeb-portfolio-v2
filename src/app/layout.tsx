@@ -1,0 +1,36 @@
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import "./globals.css";
+
+// NFR-005: self-hosted through next/font, Latin subset, swap, two families.
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Title and description use only facts verified in RESEARCH_REFERENCES section 1.
+export const metadata: Metadata = {
+  title: "Haseeb Raza",
+  description: "Computer science student at FAST-NUCES in Lahore.",
+};
+
+// Zoom is never disabled (NFR-029).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`}>
+      <body className="flex min-h-dvh flex-col antialiased">{children}</body>
+    </html>
+  );
+}

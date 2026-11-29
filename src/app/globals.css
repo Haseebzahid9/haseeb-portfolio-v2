@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    scroll-padding-top: calc(var(--spacing-header) + var(--spacing-s4));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: calc(var(--spacing-header-md) + var(--spacing-s4));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 600;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Tabular numerals only where numbers line up (dates, specs). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible focus on every interactive element (NFR-021). */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-wash);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+  }
+
+  /* Code scrolls inside its block, never the page (UI_UX 7.12). */
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Reduced motion removes movement (NFR-026). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Link inside prose (UI_UX 7.7): accent, 1 px underline, hover thickens to 2 px. */
+  .text-link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+    transition: color var(--dur-2) var(--ease-out);
+  }
+  .text-link:hover {
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Page container (UI_UX 6.1, 6.2): content max 1240 px, side margins grow with the breakpoint. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: calc(var(--container-page) + 2 * var(--spacing-margin-lg));
+    padding-inline: var(--spacing-margin-base);
+  }
+  @media (min-width: 40rem) {
+    .container-page {
+      padding-inline: var(--spacing-margin-sm);
+    }
+  }
+  @media (min-width: 48rem) {
+    .container-page {
+      padding-inline: var(--spacing-margin-md);
+    }
+  }
+  @media (min-width: 64rem) {
+    .container-page {
+      padding-inline: var(--spacing-margin-lg);
+    }
+  }
+}
