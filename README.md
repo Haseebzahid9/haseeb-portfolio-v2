@@ -12,4 +12,4 @@ Specification: `docs/product-specification/`. Rules for contributors and Claude 
 
 `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:e2e` (first run: `npx playwright install chromium`), `npm run build`.
 
-Environment variables arrive with Phase 2; copy `.env.example` to `.env.local` then.
+Backend setup (Supabase, environment variables, migrations, seed, first admin): `docs/supabase-setup.md`. Database commands: `npm run db:generate`, `db:migrate`, `db:seed`, `db:add-admin`.
