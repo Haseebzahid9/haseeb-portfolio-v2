@@ -3,6 +3,9 @@ import { Suspense, type ReactNode } from "react";
 import { SignOutButton } from "@/components/admin/SignOutButton";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 
+// Admin content depends on the signed-in session, so navigations wait for the server.
+export const instant = false;
+
 // Every admin page renders behind this guard (FR-053). It reads the session at request time, so it sits in Suspense.
 async function AdminShell({ children }: { children: ReactNode }) {
   const admin = await requireAdminPage();

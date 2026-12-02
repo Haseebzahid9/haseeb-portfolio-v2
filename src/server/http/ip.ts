@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createHash } from "node:crypto";
 
 /** First address in x-forwarded-for (set by Vercel), else x-real-ip, else a fixed label. */

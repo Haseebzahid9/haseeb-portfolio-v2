@@ -1,3 +1,5 @@
+import "server-only";
+
 import { OriginMismatchError } from "@/server/errors";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);

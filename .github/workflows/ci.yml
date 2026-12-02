@@ -3,7 +3,9 @@ on:
   pull_request:
   push:
     branches: [main]
+
 jobs:
+  # Fast checks, no Docker: lint, types, unit tests, migrations from empty on an in-process Postgres.
   checks:
     runs-on: ubuntu-latest
     steps:
@@ -16,3 +18,63 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
+
+  # Real Supabase stack in Docker: migrations from empty, anon key via PostgREST, services as portfolio_app,
+  # and real sign-in end to end (roadmap Phase 2 definition of done).
+  supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx supabase start
+      - run: npm run test:supabase
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:e2e:supabase
+      - if: always()
+        run: npx supabase stop --no-backup
+
+  # DEP-02: apply migrations to the preview database on pull requests. Skipped until the secret exists.
+  migrate-preview:
+    if: github.event_name == 'pull_request'
+    needs: [checks, supabase]
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL_DIRECT: ${{ secrets.PREVIEW_DATABASE_URL_DIRECT }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.DATABASE_URL_DIRECT != ''
+      - uses: actions/setup-node@v4
+        if: env.DATABASE_URL_DIRECT != ''
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.DATABASE_URL_DIRECT != ''
+        run: npm ci && npm run db:migrate
+      - if: env.DATABASE_URL_DIRECT == ''
+        run: echo "PREVIEW_DATABASE_URL_DIRECT is not set; preview migration skipped."
+
+  # DEP-02: apply migrations to production on merge, before Vercel promotes the deployment.
+  migrate-production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, supabase]
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DATABASE_URL_DIRECT: ${{ secrets.PRODUCTION_DATABASE_URL_DIRECT }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.DATABASE_URL_DIRECT != ''
+      - uses: actions/setup-node@v4
+        if: env.DATABASE_URL_DIRECT != ''
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.DATABASE_URL_DIRECT != ''
+        run: npm ci && npm run db:migrate
+      - if: env.DATABASE_URL_DIRECT == ''
+        run: echo "PRODUCTION_DATABASE_URL_DIRECT is not set; production migration skipped."

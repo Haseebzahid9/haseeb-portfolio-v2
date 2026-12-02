@@ -74,7 +74,7 @@ test.describe("login page", () => {
 
   test("works by keyboard alone and shows the forbidden message", async ({ page }) => {
     await page.goto("/admin/login?error=forbidden");
-    await expect(page.getByRole("alert")).toHaveText("This account does not have access.");
+    await expect(page.locator("main").getByRole("alert")).toHaveText("This account does not have access.");
     await page.keyboard.press("Tab");
     await expect(page.getByLabel(/Email/)).toBeFocused();
   });

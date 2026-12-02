@@ -1,3 +1,4 @@
+// Deliberate exception to the server-only rule: scripts/check-env.ts loads this file during the build.
 import { z } from "zod";
 
 /**

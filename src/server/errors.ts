@@ -1,3 +1,5 @@
+import "server-only";
+
 /**
  * Typed errors thrown by services and guards (SYSTEM_ARCHITECTURE section 15). One mapper turns them into the
  * API envelope in src/server/http/envelope.ts. Messages are safe to show: no stack traces, SQL or internal ids.

@@ -180,32 +180,32 @@ Rule: section spacing uses only `space-8`/`space-9`/`space-10`; nothing in betwe
 
 ### 7.1 Colour
 
-Selected palette: **Harbour blue**. A pale blue-grey page, deep navy ink and a teal accent. It is light and formal without being black on white or off-white, and the blue-grey paper keeps it clear of the warm-cream default. Contrast ratios were computed with the WCAG 2 formula.
+Selected palette: **Neutral paper with royal blue**. A near-white neutral page, near-black ink and a royal blue accent. Owner decision on 2026-12-02: the implemented palette replaces the earlier Harbour blue proposal. Contrast ratios were computed with the WCAG 2 formula.
 
 | Token | Hex | Role | Contrast on `paper` | on `surface` |
 |---|---|---|---|---|
-| `paper` | `#E9EFF7` | Page background (pale blue-grey) | n/a | n/a |
-| `surface` | `#F6F9FC` | Diagram plates, form fields, admin panels | n/a | n/a |
-| `sunken` | `#DCE4EF` | Image mats, code blocks, table header rows | n/a | n/a |
-| `ink` | `#1B2B4B` | Primary text, headings (deep navy, not black) | 12.15:1 | 13.31:1 |
-| `ink-2` | `#46597A` | Secondary text, metadata values | 6.11:1 | 6.69:1 |
-| `ink-3` | `#56677F` | Tertiary text, captions, placeholders | 4.98:1 | 5.46:1 |
-| `rule` | `#C6D2E2` | Dividers, entry separators (decorative) | 1.32:1 | 1.45:1 |
-| `control` | `#72829C` | Input and button outlines (must meet 3:1) | 3.37:1 | 3.69:1 |
-| `accent` | `#1F6F8B` | Links, primary button fill, diagram highlights, focus ring (teal) | 4.90:1 | 5.36:1 |
-| `accent-strong` | `#165A72` | Link hover, pressed button, accent text on `sunken` and `accent-wash` | 6.63:1 | 7.25:1 |
-| `accent-wash` | `#D3E6EE` | Selected filter background, highlighted table row | n/a | n/a |
-| `note` | `#8A4B00` | Annotation numbers and leader lines in diagrams (amber pencil) | 5.88:1 | 6.44:1 |
-| `success` | `#1D6A43` | Form success text, "Shipped" marker | 5.68:1 | 6.22:1 |
-| `danger` | `#A8261D` | Errors, destructive buttons | 6.13:1 | 6.71:1 |
-| `on-accent` | `#FFFFFF` | Text on `accent` | 5.67:1 against accent | |
+| `paper` | `#F5F6F3` | Page background (neutral off-white) | n/a | n/a |
+| `surface` | `#FFFFFF` | Diagram plates, form fields, admin panels | n/a | n/a |
+| `sunken` | `#EBEDE9` | Image mats, code blocks, table header rows | n/a | n/a |
+| `ink` | `#1A1D23` | Primary text, headings | 15.56:1 | 16.88:1 |
+| `ink-2` | `#454B55` | Secondary text, metadata values | 8.10:1 | 8.78:1 |
+| `ink-3` | `#646A74` | Tertiary text, captions, placeholders | 5.02:1 | 5.45:1 |
+| `rule` | `#D6D9D4` | Dividers, entry separators (decorative) | 1.31:1 | 1.43:1 |
+| `control` | `#80857E` | Input and button outlines (must meet 3:1) | 3.47:1 | 3.77:1 |
+| `accent` | `#2741B8` | Links, primary button fill, diagram highlights, focus ring (royal blue) | 7.64:1 | 8.29:1 |
+| `accent-strong` | `#1D3291` | Link hover, pressed button | 10.10:1 | 10.95:1 |
+| `accent-wash` | `#E6EAF8` | Selected filter background, highlighted table row | n/a | n/a |
+| `note` | `#8C5300` | Annotation numbers and leader lines in diagrams (amber pencil) | 5.77:1 | 6.26:1 |
+| `success` | `#1E6B45` | Form success text, "Shipped" marker | 5.97:1 | 6.47:1 |
+| `danger` | `#B3261E` | Errors, destructive buttons | 6.03:1 | 6.54:1 |
+| `on-accent` | `#FFFFFF` | Text on `accent` | 8.29:1 against accent | |
 
 Rules:
 
 - `accent` is for interactive things and diagram highlights only. It is never a section background or a decorative shape.
-- On `sunken` and `accent-wash` backgrounds, accent-coloured text uses `accent-strong` (plain `accent` falls to 4.42:1 on `sunken`).
+- On `sunken` and `accent-wash` backgrounds, `accent` still passes AA (7.03:1 and 6.90:1). `ink-3` is the tightest text colour there (4.62:1 and 4.54:1).
 - `note` appears only inside annotated diagrams and sidenote markers; it gives the "pencil mark" quality of the direction.
-- No pure black (`#000`) or pure white page backgrounds anywhere; `surface` is the lightest colour used.
+- No pure black (`#000`) anywhere and no pure white page background. White is used only as `surface` (plates, fields, panels) and `on-accent`.
 - No gradients, no glows, no transparency effects over content.
 - Status never relies on colour alone (§7.8).
 - Dark theme is P2; tokens are named by role so it can be added later.
@@ -260,7 +260,7 @@ The public site is flat. Shadows are used only where something floats over conte
 
 | Token | Value | Use |
 |---|---|---|
-| `shadow-float` | `0 1px 2px rgba(27,43,75,.08), 0 8px 24px rgba(27,43,75,.12)` | Menus, popovers, mobile nav panel, assistant panel |
+| `shadow-float` | `0 1px 2px rgba(26,29,35,.08), 0 8px 24px rgba(26,29,35,.10)` | Menus, popovers, mobile nav panel, assistant panel |
 | `shadow-none` | none | Everything else |
 
 ### 7.5 Icons

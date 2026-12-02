@@ -216,7 +216,7 @@ Each approach named in the brief was judged against usability, identity, profess
 | Typography-focused design | Use | Type is the cheapest, most durable source of identity. |
 | Asymmetric layouts | Use on home and case studies | Breaks the "centred column of cards" look. Keep the reading column predictable. |
 | Light theme | Primary | Requested; also prints well and reads well on mid-range phones. |
-| Warm neutral palettes | Avoid the common version | The warm cream plus terracotta combination is now a recognised generated-design default (frontend-design skill). The selected palette (Harbour blue) uses a pale blue-grey page, navy text and a teal accent instead. |
+| Warm neutral palettes | Avoid the common version | The warm cream plus terracotta combination is now a recognised generated-design default (frontend-design skill). The selected palette uses a neutral off-white page, near-black ink and a royal blue accent instead (UI_UX §7.1). |
 | Technical visualisations | Use, but real | Architecture diagrams of his own projects are the signature visual. No decorative code or fake terminals. |
 | Image-led project presentation | Use where real screenshots exist | No mock devices, no stock imagery; if no screenshot exists, the diagram leads. |
 | Subtle motion | Use one moment | One page-load sequence on the home page; everything else is response to input. |

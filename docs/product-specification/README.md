@@ -50,7 +50,7 @@ Launch-blocking items are marked with an asterisk.
 
 | ID | Decision | Options | Recommendation |
 |---|---|---|---|
-| UD-00 | Colour palette | RESOLVED: Harbour blue (UI_UX §7.1) | |
+| UD-00 | Colour palette | RESOLVED: neutral paper with royal blue (UI_UX §7.1, changed from Harbour blue on 2026-12-02) | |
 | UD-01 | Final typeface | Schibsted Grotesk vs Hanken Grotesk | Render both in Phase 1; default Schibsted |
 | UD-02 | LLM provider for P2 assistant | Gemini (already used in his project) or Claude Haiku-class model | Decide only if the assistant passes its gate |
 | UD-03 | Hosting plan | Vercel Hobby or Pro | Hobby unless freelance use makes it commercial (CONF-18) |
