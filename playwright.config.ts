@@ -25,6 +25,8 @@ export default defineConfig({
       DATABASE_URL: "postgres://e2e:e2e@127.0.0.1:9/e2e",
       IP_HASH_SALT: "e2e-salt-0123456789",
       CRON_SECRET: "e2e-cron-0123456789",
+      // Public pages render their [TBD] state without trying to reach the dummy database.
+      CONTENT_FALLBACK: "empty",
     },
   },
 });

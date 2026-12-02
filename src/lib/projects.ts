@@ -1,0 +1,48 @@
+export const categoryLabels: Record<string, string> = {
+  "web-application": "Web application",
+  website: "Website",
+  ai: "AI",
+  "computer-vision": "Computer vision",
+  database: "Database",
+  systems: "Systems",
+  game: "Game",
+  other: "Other",
+};
+
+export const statusLabels = {
+  shipped: "Shipped",
+  in_progress: "In progress",
+  prototype: "Prototype",
+  coursework: "Coursework",
+  archived: "Archived",
+} as const;
+
+export type ProjectStatus = keyof typeof statusLabels;
+
+export type ProjectSummary = {
+  slug: string;
+  title: string;
+  summary: string | null;
+  category: string;
+  status: ProjectStatus;
+  role: string | null;
+  teamSize: number | null;
+  periodStart: string | null;
+  periodEnd: string | null;
+  isOngoing: boolean;
+  isFeatured: boolean;
+  featuredOrder: number | null;
+  publishedAt: string | null;
+  /** Primary technologies first, in the owner's order. */
+  technologies: { name: string; slug: string }[];
+};
+
+/**
+ * Home page selection (FR-004): featured projects in the owner's order, at most 4. With none featured,
+ * the 3 most recently published.
+ */
+export function selectFeatured(all: ProjectSummary[]): ProjectSummary[] {
+  const featured = all.filter((p) => p.isFeatured).sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
+  if (featured.length > 0) return featured.slice(0, 4);
+  return [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")).slice(0, 3);
+}

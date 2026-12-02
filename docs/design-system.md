@@ -19,15 +19,28 @@ All values are in `src/styles/tokens.css` as Tailwind v4 `@theme` variables. Com
 
 ## Decisions made while building Phase 1
 
+- Palette (owner decision, 2026-12-02): the neutral paper and royal blue tokens in `tokens.css` are kept. UI_UX 7.1 and 7.4 were amended to match; the earlier Harbour blue proposal is dropped.
+
 - Fonts: Schibsted Grotesk and JetBrains Mono via `next/font/google`. UD-01 (compare with Hanken Grotesk) is still open.
 - Mobile menu uses a native modal `dialog`: focus trap, Escape and focus return come from the browser (FR-012).
 - Header hides on scroll down only below `md`, never while focus is inside it, never with reduced motion.
 - Lucide v1 has no brand icons, so GitHub and LinkedIn are text links with the external-link icon.
 - `DiagramPlate` shows annotation notes as a list below the image at every width. Marker popovers are added in Phase 4.
 - Footer year is computed inside a `use cache` component (Cache Components makes `new Date()` dynamic otherwise).
-- `/dev/tokens` is a normal route that returns 404 when `NODE_ENV` is production.
+- `/dev/tokens` lives in `page.dev.tsx`; `pageExtensions` in next.config.ts leaves it out of production builds.
 - Site name and footer line come from `src/lib/site.ts` until the settings service exists. CONF-01 (public name) is open.
 
 ## Checks run for Phase 1
 
 Lint, typecheck, 16 unit tests, 16 Playwright tests (axe on `/` and `/dev/tokens`, skip link, menu keyboard flow, no horizontal scroll at 320 and 360 px, desktop and mobile). Greps for raw hex, uppercase, middle dots, arrows, gradients and `transition: all` find nothing outside comments.
+
+## Decisions made while building Phase 3
+
+- Unconfirmed facts render through `Tbd` (dashed outline, `[TBD]` prefix). Nothing is invented to fill a gap.
+- Selected work stays on the home page, marked `[TBD]`, while nothing is published, so "View work" has a target. UI_UX 8.4 omits the empty section; restore that once a project is published.
+- Public reads go through `src/server/content.ts` (`use cache` with the tags in SYSTEM_ARCHITECTURE 12). Without a database, or with `CONTENT_FALLBACK=empty`, pages render their `[TBD]` state.
+- `/work` renders every published project on the server and filters in the browser from the URL.
+- Bio and descriptions render as plain paragraphs until the Phase 4 Markdown pipeline exists (FR-025 is partial).
+- Project visuals are marked placeholders until uploads exist (Phase 5).
+- Mobile filter rows scroll horizontally without the fade-out edge in UI_UX 9.1, because a fade needs a gradient (section 16).
+- Tabular numerals are opt-in per spec-block row: this font also widens commas with them.

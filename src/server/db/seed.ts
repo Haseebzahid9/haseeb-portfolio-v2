@@ -1,8 +1,8 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
 import type { Database } from "./client";
-import { education, experience, projects, skillCategories, skills } from "./schema";
-import { educationSeed, experienceSeed, projectShellsSeed, skillCategoriesSeed } from "./seed-data";
+import { education, experience, projects, siteSettings, skillCategories, skills } from "./schema";
+import { educationSeed, experienceSeed, projectShellsSeed, settingsSeed, skillCategoriesSeed } from "./seed-data";
 
 /** Idempotent: running it twice changes nothing. Existing rows are never overwritten, so owner edits survive. */
 export async function runSeed(db: Database): Promise<{ categories: number; skills: number }> {
@@ -50,6 +50,10 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
       .insert(projects)
       .values({ slug: shell.slug, title: shell.title, sortOrder: projectOrder++ })
       .onConflictDoNothing({ target: projects.slug });
+  }
+
+  for (const setting of settingsSeed) {
+    await db.insert(siteSettings).values(setting).onConflictDoNothing({ target: siteSettings.key });
   }
 
   return { categories: skillCategoriesSeed.length, skills: skillCount };

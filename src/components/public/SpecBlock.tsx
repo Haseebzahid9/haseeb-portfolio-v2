@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type SpecItem = { term: string; value: ReactNode };
+/** `numeric` lines up figures. It is opt-in because this font also widens commas with tabular numerals. */
+export type SpecItem = { term: string; value: ReactNode; numeric?: boolean };
 
 /**
  * Aligned definition list for Role, Team, Period, Stack, Status (UI_UX 4, 8.4).
@@ -13,7 +14,7 @@ export function SpecBlock({ items, className }: { items: SpecItem[]; className?:
       {items.map((item) => (
         <div key={item.term} className="col-span-2 grid grid-cols-subgrid">
           <dt className="text-label font-medium text-ink-3">{item.term}</dt>
-          <dd className="tabular text-small text-ink">{item.value}</dd>
+          <dd className={cn("text-small text-ink", item.numeric && "tabular")}>{item.value}</dd>
         </div>
       ))}
     </dl>

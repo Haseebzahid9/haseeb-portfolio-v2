@@ -103,5 +103,6 @@
   --dur-3: 220ms;
   --dur-4: 320ms;
   --dur-hero: 360ms;
+  --dur-hero-stagger: 60ms;
   color-scheme: light;
 }

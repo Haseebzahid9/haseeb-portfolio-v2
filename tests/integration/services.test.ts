@@ -82,11 +82,11 @@ describe("seed (verified facts only)", () => {
     const [edu] = await db.select().from(education);
     expect(edu).toMatchObject({
       degree: "BS Computer Science",
-      institution: "FAST NUCES",
+      institution: "FAST-NUCES",
       startYear: 2023,
       endYear: 2027,
     });
-    expect(edu.isExpected).toBe(true);
+    expect(edu.isExpected).toBe(false);
     expect(edu.coursework).toEqual(educationSeed.coursework);
     const roles = (await db.select().from(experience)).map((e) => `${e.role} at ${e.organisation}`).sort();
     expect(roles).toEqual([

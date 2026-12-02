@@ -87,6 +87,20 @@
 }
 
 @layer components {
+  /* The one page-load sequence (UI_UX 8.2, 12): once per session, never with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-hero-seen]) .hero-step {
+      animation: hero-in var(--dur-hero) var(--ease-out) both;
+      animation-delay: calc(var(--hero-step) * var(--dur-hero-stagger));
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--spacing-s2));
+    }
+  }
+
   /* Link inside prose (UI_UX 7.7): accent, 1 px underline, hover thickens to 2 px. */
   .text-link {
     color: var(--color-accent);

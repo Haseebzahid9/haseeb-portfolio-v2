@@ -1,3 +1,5 @@
+import "server-only";
+
 /**
  * Seed content. Only facts verified in the CV (docs/product-specification/RESEARCH_REFERENCES.md section 1.1).
  * No project descriptions, results, dates, statuses or images are invented: project shells carry a title only,
@@ -68,10 +70,11 @@ export const skillCategoriesSeed = [
 
 export const educationSeed = {
   degree: "BS Computer Science",
-  institution: "FAST NUCES",
+  institution: "FAST-NUCES",
   startYear: 2023,
   endYear: 2027,
-  isExpected: true,
+  // The CV gives 2023 to 2027 and does not say "expected" (CONF-05).
+  isExpected: false,
   coursework: [
     "OOP",
     "Data Structures & Algorithms",
@@ -101,6 +104,25 @@ export const experienceSeed = [
     descriptionMd: "React, ES6, Tailwind, component architecture, state management, code reviews and Agile.",
   },
 ] as const;
+
+// Verified identity facts only (RESEARCH_REFERENCES section 1). Role statement, availability, intro, bio,
+// public email and the rest stay unset and show as [TBD] until content/confirmation.md is answered.
+export const settingsSeed = [
+  {
+    key: "identity",
+    value: {
+      displayName: "Haseeb Raza",
+      programme: "BS Computer Science",
+      institution: "FAST-NUCES",
+      graduationYear: 2027,
+      location: "Lahore, Pakistan",
+    },
+  },
+  {
+    key: "social",
+    value: { github: "https://github.com/Haseebzahid9", linkedin: "https://www.linkedin.com/in/haseebraza4998/" },
+  },
+];
 
 export const projectShellsSeed = [
   { slug: "ai-github-project-reviewer", title: "AI GitHub Project Reviewer" },

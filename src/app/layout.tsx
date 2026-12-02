@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { heroSeenScript } from "@/lib/hero";
 import "./globals.css";
 
 // NFR-005: self-hosted through next/font, Latin subset, swap, two families.
@@ -17,7 +18,7 @@ const jetbrains = JetBrains_Mono({
 
 // Title and description use only facts verified in RESEARCH_REFERENCES section 1.
 export const metadata: Metadata = {
-  title: "Haseeb Raza",
+  title: { default: "Haseeb Raza", template: "%s | Haseeb Raza" },
   description: "Computer science student at FAST-NUCES in Lahore.",
 };
 
@@ -29,7 +30,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`}>
+    // The inline script may add an attribute to <html> before React loads.
+    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: heroSeenScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">{children}</body>
     </html>
   );
