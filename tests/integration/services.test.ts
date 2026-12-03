@@ -8,11 +8,12 @@ import {
   experience,
   experienceSkills,
   projects,
+  projectSections,
   skillCategories,
   skills,
 } from "@/server/db/schema";
 import { runSeed } from "@/server/db/seed";
-import { educationSeed, experienceSeed, projectShellsSeed, skillCategoriesSeed } from "@/server/db/seed-data";
+import { educationSeed, experienceSeed, projectsSeed, skillCategoriesSeed } from "@/server/db/seed-data";
 import { RateLimitError, ValidationError } from "@/server/errors";
 import { addAdmin, findAdminByUserId } from "@/server/services/admin-users";
 import { setFeaturedProjects } from "@/server/services/projects";
@@ -107,17 +108,19 @@ describe("seed (verified facts only)", () => {
     ]);
   });
 
-  it("creates project shells as drafts with no invented content", async () => {
-    const rows = await db.select().from(projects).where(eq(projects.publication, "draft"));
-    expect(rows.map((p) => p.title).sort()).toEqual(projectShellsSeed.map((p) => p.title).sort());
+  it("publishes the four CV projects and leaves unconfirmed facts empty", async () => {
+    const rows = await db.select().from(projects).where(eq(projects.publication, "published"));
+    expect(rows.map((p) => p.title).sort()).toEqual(projectsSeed.map((p) => p.title).sort());
     for (const p of rows) {
-      expect(p.summary).toBeNull();
+      expect(p.summary).not.toBeNull();
+      expect(p.status).toBeNull();
       expect(p.role).toBeNull();
+      expect(p.teamSize).toBeNull();
       expect(p.repoUrl).toBeNull();
       expect(p.demoUrl).toBeNull();
       expect(p.periodStart).toBeNull();
-      expect(p.isFeatured).toBe(false);
     }
+    expect(await db.select().from(projectSections)).toHaveLength(projectsSeed.length);
   });
 
   it("does not overwrite owner edits when run again", async () => {

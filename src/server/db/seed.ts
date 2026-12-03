@@ -7,6 +7,8 @@ import {
   experience,
   experienceSkills,
   projects,
+  projectSections,
+  projectSkills,
   siteSettings,
   skillCategories,
   skills,
@@ -15,7 +17,7 @@ import {
   certificationsSeed,
   educationSeed,
   experienceSeed,
-  projectShellsSeed,
+  projectsSeed,
   settingsSeed,
   skillCategoriesSeed,
 } from "./seed-data";
@@ -67,12 +69,28 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
     }
   }
 
-  let projectOrder = 0;
-  for (const shell of projectShellsSeed) {
-    await db
+  for (const [index, { overviewMd, skills: used, ...entry }] of projectsSeed.entries()) {
+    // Only a newly inserted project gets its section and technologies, so later owner edits survive.
+    const [row] = await db
       .insert(projects)
-      .values({ slug: shell.slug, title: shell.title, sortOrder: projectOrder++ })
-      .onConflictDoNothing({ target: projects.slug });
+      .values({
+        ...entry,
+        publication: "published",
+        publishedAt: new Date(),
+        isFeatured: true,
+        featuredOrder: index + 1,
+        sortOrder: index,
+      })
+      .onConflictDoNothing()
+      .returning({ id: projects.id });
+    if (!row) continue;
+    await db.insert(projectSections).values({ projectId: row.id, type: "overview", bodyMd: overviewMd, sortOrder: 0 });
+    for (const [order, slug] of used.entries()) {
+      const [skill] = await db.select({ id: skills.id }).from(skills).where(eq(skills.slug, slug));
+      await db
+        .insert(projectSkills)
+        .values({ projectId: row.id, skillId: skill.id, isPrimary: order < 4, sortOrder: order });
+    }
   }
 
   for (const [index, entry] of certificationsSeed.entries()) {

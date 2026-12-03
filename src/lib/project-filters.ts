@@ -40,7 +40,7 @@ export function toggleFilter(filters: Filters, group: FilterGroup, value: string
 export const facetsOf = (p: ProjectSummary): Facets => ({
   tech: p.technologies.map((t) => t.slug),
   category: [p.category],
-  status: [p.status],
+  status: p.status ? [p.status] : [],
 });
 
 export function matches(facets: Facets, filters: Filters): boolean {
@@ -60,6 +60,6 @@ export function filterOptions(all: ProjectSummary[]): Record<FilterGroup, Filter
   return {
     tech: count(all.flatMap((p) => p.technologies.map((t): [string, string] => [t.slug, t.name]))),
     category: count(all.map((p) => [p.category, categoryLabels[p.category] ?? p.category])),
-    status: count(all.map((p) => [p.status, statusLabels[p.status]])),
+    status: count(all.flatMap((p): [string, string][] => (p.status ? [[p.status, statusLabels[p.status]]] : []))),
   };
 }

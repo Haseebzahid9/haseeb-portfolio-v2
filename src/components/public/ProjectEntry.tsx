@@ -35,7 +35,7 @@ function specItems(p: ProjectSummary, layout: EntryLayout): SpecItem[] {
     { term: "Category", value: categoryLabels[p.category] ?? p.category },
     { term: "Period", numeric: true, value: <Fact value={period} /> },
     { term: "Stack", value: <Fact value={stack || tbd("Stack")} /> },
-    { term: "Status", value: <StatusMarker status={p.status} /> },
+    { term: "Status", value: p.status ? <StatusMarker status={p.status} /> : <Fact value={tbd("Status")} /> },
   ];
 }
 

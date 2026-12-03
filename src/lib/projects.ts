@@ -24,7 +24,7 @@ export type ProjectSummary = {
   title: string;
   summary: string | null;
   category: string;
-  status: ProjectStatus;
+  status: ProjectStatus | null;
   role: string | null;
   teamSize: number | null;
   periodStart: string | null;

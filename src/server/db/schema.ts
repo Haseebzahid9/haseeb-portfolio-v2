@@ -116,7 +116,8 @@ export const projects = pgTable(
     title: text("title").notNull(),
     summary: text("summary"),
     category: text("category").notNull().default("other"),
-    status: projectStatus("status").notNull().default("in_progress"),
+    // Null until the owner states it: a default would publish a claim nobody made.
+    status: projectStatus("status"),
     publication: publicationState("publication").notNull().default("draft"),
     role: text("role"),
     teamSize: smallint("team_size"),

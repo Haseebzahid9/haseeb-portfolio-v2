@@ -27,7 +27,15 @@ afterAll(async () => {
 });
 
 describe("public read models", () => {
+  it("lists the seeded CV projects with no status claimed", async () => {
+    const seeded = await listPublishedProjects(db);
+    expect(seeded).toHaveLength(4);
+    expect(seeded.every((p) => p.status === null && p.role === null)).toBe(true);
+  });
+
   it("never returns draft projects (FR-013)", async () => {
+    await db.update(projects).set({ publication: "draft" });
+    await db.delete(projectSkills);
     expect(await listPublishedProjects(db)).toEqual([]);
     const groups = await listSkillGroups(db);
     expect(groups.flatMap((g) => g.skills).every((s) => s.projects.length === 0)).toBe(true);

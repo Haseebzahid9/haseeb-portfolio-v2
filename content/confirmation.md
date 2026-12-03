@@ -23,6 +23,9 @@ Source: docs/product-specification/README.md, CONF-01 to CONF-20. Items with * b
 | CONF-18 | Accept freelance enquiries? (affects Vercel Hobby vs Pro) | Yes (owner, master build prompt, 2026-12-02) |
 | CONF-20 | LinkedIn content to copy (headline, about, extra roles or certificates) | [ANSWER] |
 
+Owner decision (2026-12-03): publish the four CV projects now, with summaries taken only from CV facts. Unknown
+fields stay `[TBD]` until entered in the admin. CONF-07 and CONF-12 remain unanswered.
+
 ## 2. Writing (your own words)
 
 ### Home intro (60 words or fewer, 600 characters max)

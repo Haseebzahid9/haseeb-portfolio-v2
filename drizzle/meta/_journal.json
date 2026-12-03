@@ -29,6 +29,13 @@
       "when": 1796232262456,
       "tag": "0003_content_map",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796312978880,
+      "tag": "0004_status_nullable",
+      "breakpoints": true
     }
   ]
 }

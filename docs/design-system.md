@@ -34,6 +34,12 @@ All values are in `src/styles/tokens.css` as Tailwind v4 `@theme` variables. Com
 
 Lint, typecheck, 16 unit tests, 16 Playwright tests (axe on `/` and `/dev/tokens`, skip link, menu keyboard flow, no horizontal scroll at 320 and 360 px, desktop and mobile). Greps for raw hex, uppercase, middle dots, arrows, gradients and `transition: all` find nothing outside comments.
 
+## Owner decision, 2026-12-03: CV projects published without covers
+
+The four CV projects are seeded as published with CV wording only. Status, period, role, team size and links are
+empty and render as `[TBD]` (`projects.status` is now nullable). FR-069 still applies to publishing from the admin,
+so a project unpublished later needs a cover image before it can be published again.
+
 ## Decisions made while building Phase 3
 
 - Unconfirmed facts render through `Tbd` (dashed outline, `[TBD]` prefix). Nothing is invented to fill a gap.

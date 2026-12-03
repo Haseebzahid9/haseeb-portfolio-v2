@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 test("project filters update the URL, persist on reload and clear (E2E-03, FR-014)", async ({ page }) => {
   await page.goto("/projects");
   const main = page.getByRole("main");
-  await expect(main.getByText("2 projects", { exact: true })).toBeVisible();
+  await expect(main.getByText("6 projects", { exact: true })).toBeVisible();
   await expect(main.getByText("Fixture draft")).toHaveCount(0);
 
   const alpha = main.getByRole("button", { name: "Alpha 1" });
@@ -29,7 +29,7 @@ test("project filters update the URL, persist on reload and clear (E2E-03, FR-01
   await expect(main.getByText("No projects match these filters")).toBeVisible();
   await main.getByRole("button", { name: "Clear filters" }).click();
   await expect(page).toHaveURL(/\/projects$/);
-  await expect(main.getByText("2 projects", { exact: true })).toBeVisible();
+  await expect(main.getByText("6 projects", { exact: true })).toBeVisible();
 });
 
 test("the first 360x740 viewport has name, statement, status and both actions (FR-002)", async ({ page }) => {
