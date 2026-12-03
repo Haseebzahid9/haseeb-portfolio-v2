@@ -5,20 +5,20 @@
 
 @theme {
   /* Colour (7.1). Contrast ratios are listed in the spec. */
-  --color-paper: #f5f6f3;
-  --color-surface: #ffffff;
-  --color-sunken: #ebede9;
-  --color-ink: #1a1d23;
-  --color-ink-2: #454b55;
-  --color-ink-3: #646a74;
-  --color-rule: #d6d9d4;
-  --color-control: #80857e;
-  --color-accent: #2741b8;
-  --color-accent-strong: #1d3291;
-  --color-accent-wash: #e6eaf8;
-  --color-note: #8c5300;
-  --color-success: #1e6b45;
-  --color-danger: #b3261e;
+  --color-paper: #e9eff7;
+  --color-surface: #f6f9fc;
+  --color-sunken: #dce4ef;
+  --color-ink: #1b2b4b;
+  --color-ink-2: #46597a;
+  --color-ink-3: #56677f;
+  --color-rule: #c6d2e2;
+  --color-control: #72829c;
+  --color-accent: #1f6f8b;
+  --color-accent-strong: #165a72;
+  --color-accent-wash: #d3e6ee;
+  --color-note: #8a4b00;
+  --color-success: #1d6a43;
+  --color-danger: #a8261d;
   --color-on-accent: #ffffff;
 
   /* Spacing scale (6.4), 4 px base. Used as p-s4, gap-s5, mt-s8 and so on. */
@@ -90,7 +90,7 @@
   --radius-panel: 8px;
 
   /* Elevation (7.4). Only floating layers use a shadow. */
-  --shadow-float: 0 1px 2px rgb(26 29 35 / 0.08), 0 8px 24px rgb(26 29 35 / 0.1);
+  --shadow-float: 0 1px 2px rgb(27 43 75 / 0.08), 0 8px 24px rgb(27 43 75 / 0.12);
 
   /* Motion (12). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

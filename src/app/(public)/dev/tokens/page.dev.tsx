@@ -123,7 +123,7 @@ export default function TokensPage() {
 
       <Section title="Buttons">
         <div className="flex flex-wrap items-center gap-s4">
-          <Button>View work</Button>
+          <Button>View projects</Button>
           <Button variant="secondary">Contact</Button>
           <Button variant="quiet">Copy email</Button>
           <Button variant="danger">Delete</Button>
@@ -134,7 +134,7 @@ export default function TokensPage() {
 
       <Section title="Links">
         <p className="max-w-reading text-body-long">
-          A link in prose looks <TextLink href="/work">like this</TextLink>, and an external one{" "}
+          A link in prose looks <TextLink href="/projects">like this</TextLink>, and an external one{" "}
           <TextLink href="https://github.com/Haseebzahid9" external>
             like this
           </TextLink>

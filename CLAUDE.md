@@ -6,6 +6,7 @@ Personal engineering portfolio for Haseeb Raza (CS student, FAST-NUCES Lahore). 
 
 The full specification is in `docs/product-specification/`. Read the relevant section before every task and cite requirement IDs (FR-xxx, NFR-xxx, SEC-xx) in plans, commits and PRs.
 
+- **`SPEC_ADDENDUM_01_CONTENT_MAP.md` overrides the other documents where they differ** (Projects naming, home sections, CV page, certificates, footer icons, everything editable in admin)
 - What to build: `SRS.md` (FR/NFR), `PRD.md` §11 (MVP scope)
 - How it looks: `UI_UX_SPECIFICATION.md` (tokens §7, sections §8, layouts §9, restrictions §16, checklist §17)
 - How it is built: `SYSTEM_ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_SPECIFICATION.md`
@@ -16,7 +17,7 @@ If the spec is unclear or two documents disagree, stop and ask. Do not guess.
 
 ## Stack (do not add libraries without asking)
 
-Next.js 16.x App Router, React 19, TypeScript strict, Tailwind CSS v4 (tokens as CSS variables in `src/styles/tokens.css`), shadcn/ui for admin only, Lucide icons (UI_UX §7.5), @dnd-kit for drag reordering (FR-063), Supabase (Postgres, Auth, Storage) with `@supabase/ssr`, Drizzle ORM + drizzle-kit, Zod, `server-only`, Resend + React Email, Cloudflare Turnstile, sharp, unified/remark/rehype-sanitize/Shiki, Vitest, Playwright, axe-core, Lighthouse CI. Deployed on Vercel.
+Next.js 16.x App Router, React 19, TypeScript strict, Tailwind CSS v4 (tokens as CSS variables in `src/styles/tokens.css`), shadcn/ui for admin only, Lucide icons (UI_UX §7.5), Simple Icons for the GitHub mark only (it ships no LinkedIn mark, so LinkedIn uses a neutral icon with its label), pdfjs-dist on `/resume` (FR-116), @dnd-kit for drag reordering (FR-063), Supabase (Postgres, Auth, Storage) with `@supabase/ssr`, Drizzle ORM + drizzle-kit, Zod, `server-only`, Resend + React Email, Cloudflare Turnstile, sharp, unified/remark/rehype-sanitize/Shiki, Vitest, Playwright, axe-core, Lighthouse CI. Deployed on Vercel.
 
 This Next.js version differs from older releases (Cache Components, `proxy.ts`, async request APIs). Before using a Next.js API, read the matching guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 

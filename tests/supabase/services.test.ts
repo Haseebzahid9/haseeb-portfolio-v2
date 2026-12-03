@@ -64,8 +64,16 @@ describe("services as portfolio_app on Supabase", () => {
   it("finds an allow-listed admin linked to a real auth user", async () => {
     const res = await fetch(`${local.apiUrl}/auth/v1/admin/users`, {
       method: "POST",
-      headers: { apikey: local.serviceRoleKey, Authorization: `Bearer ${local.serviceRoleKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ email: `owner-${Date.now()}@example.com`, password: "owner-password-0123456789", email_confirm: true }),
+      headers: {
+        apikey: local.serviceRoleKey,
+        Authorization: `Bearer ${local.serviceRoleKey}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        email: `owner-${Date.now()}@example.com`,
+        password: "owner-password-0123456789",
+        email_confirm: true,
+      }),
     });
     const user = await res.json();
     await owner`INSERT INTO admin_users (user_id, email) VALUES (${user.id}, ${user.email})`;

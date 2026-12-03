@@ -1,8 +1,24 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
 import type { Database } from "./client";
-import { education, experience, projects, siteSettings, skillCategories, skills } from "./schema";
-import { educationSeed, experienceSeed, projectShellsSeed, settingsSeed, skillCategoriesSeed } from "./seed-data";
+import {
+  certifications,
+  education,
+  experience,
+  experienceSkills,
+  projects,
+  siteSettings,
+  skillCategories,
+  skills,
+} from "./schema";
+import {
+  certificationsSeed,
+  educationSeed,
+  experienceSeed,
+  projectShellsSeed,
+  settingsSeed,
+  skillCategoriesSeed,
+} from "./seed-data";
 
 /** Idempotent: running it twice changes nothing. Existing rows are never overwritten, so owner edits survive. */
 export async function runSeed(db: Database): Promise<{ categories: number; skills: number }> {
@@ -34,13 +50,20 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
   if (hasEducation.length === 0)
     await db.insert(education).values({ ...educationSeed, coursework: [...educationSeed.coursework] });
 
-  for (const [index, entry] of experienceSeed.entries()) {
+  for (const [index, { skills: used, ...entry }] of experienceSeed.entries()) {
     const exists = await db
       .select({ id: experience.id })
       .from(experience)
       .where(and(eq(experience.role, entry.role), eq(experience.organisation, entry.organisation)));
     if (exists.length === 0) {
-      await db.insert(experience).values({ ...entry, employmentType: "internship", sortOrder: index });
+      const [row] = await db
+        .insert(experience)
+        .values({ ...entry, employmentType: "internship", sortOrder: index })
+        .returning({ id: experience.id });
+      for (const [order, slug] of used.entries()) {
+        const [skill] = await db.select({ id: skills.id }).from(skills).where(eq(skills.slug, slug));
+        await db.insert(experienceSkills).values({ experienceId: row.id, skillId: skill.id, sortOrder: order });
+      }
     }
   }
 
@@ -50,6 +73,14 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
       .insert(projects)
       .values({ slug: shell.slug, title: shell.title, sortOrder: projectOrder++ })
       .onConflictDoNothing({ target: projects.slug });
+  }
+
+  for (const [index, entry] of certificationsSeed.entries()) {
+    const exists = await db
+      .select({ id: certifications.id })
+      .from(certifications)
+      .where(and(eq(certifications.name, entry.name), eq(certifications.issuer, entry.issuer)));
+    if (exists.length === 0) await db.insert(certifications).values({ ...entry, sortOrder: index });
   }
 
   for (const setting of settingsSeed) {

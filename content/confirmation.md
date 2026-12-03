@@ -9,18 +9,18 @@ Source: docs/product-specification/README.md, CONF-01 to CONF-20. Items with * b
 
 | ID | Question | Answer |
 |---|---|---|
-| CONF-01* | Public name: "Haseeb Raza" everywhere? Update GitHub display name (now "Haseeb Zahid")? | [ANSWER] |
-| CONF-02* | Correct public email (CV shows `haseebzahid4998@gmail@gmail.com`, which is malformed) | [ANSWER] |
-| CONF-03* | Role line: accept "full-stack developer, backend and data leaning, building with AI"? | [ANSWER] |
-| CONF-04* | Availability: internships, junior roles, freelance? On-site or remote? From when? | [ANSWER] |
-| CONF-05* | Year of study and graduation (class of 2027?) | [ANSWER] |
-| CONF-06* | Hero statement: "I build web applications from the database up." or an alternative (UI_UX 8.2) | [ANSWER] |
+| CONF-01* | Public name: "Haseeb Raza" everywhere? Update GitHub display name (now "Haseeb Zahid")? | "Haseeb Raza" everywhere; GitHub display name will be changed to match (owner, master build prompt, 2026-12-02) |
+| CONF-02* | Correct public email (CV shows `haseebzahid4998@gmail@gmail.com`, which is malformed) | haseebzahid4998@gmail.com, public and notification address (owner, master build prompt, 2026-12-02) |
+| CONF-03* | Role line: accept "full-stack developer, backend and data leaning, building with AI"? | Full-stack developer, leaning backend and data, building with AI (owner, master build prompt, 2026-12-02) |
+| CONF-04* | Availability: internships, junior roles, freelance? On-site or remote? From when? | Open to internships, junior roles and freelance work (owner, master build prompt, 2026-12-02). On-site or remote, and from when: not yet answered |
+| CONF-05* | Year of study and graduation (class of 2027?) | Graduating 2027 (owner, master build prompt, 2026-12-02). Year of study: not yet answered |
+| CONF-06* | Hero statement: "I build web applications from the database up." or an alternative (UI_UX 8.2) | "I build web applications from the database up." (owner, master build prompt, 2026-12-02) |
 | CONF-13 | Location type (on-site/remote) of each internship | [ANSWER] |
 | CONF-14 | Show a portrait photo? (file: content/assets/portrait.jpg) | [ANSWER] |
-| CONF-15 | Show CGPA? | [ANSWER] |
+| CONF-15 | Show CGPA? | No (owner, master build prompt, 2026-12-02) |
 | CONF-16 | Reply-time statement ("within 2 working days"?) | [ANSWER] |
 | CONF-17* | Domain name to buy | [ANSWER] |
-| CONF-18 | Accept freelance enquiries? (affects Vercel Hobby vs Pro) | [ANSWER] |
+| CONF-18 | Accept freelance enquiries? (affects Vercel Hobby vs Pro) | Yes (owner, master build prompt, 2026-12-02) |
 | CONF-20 | LinkedIn content to copy (headline, about, extra roles or certificates) | [ANSWER] |
 
 ## 2. Writing (your own words)

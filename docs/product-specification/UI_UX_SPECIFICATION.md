@@ -180,32 +180,32 @@ Rule: section spacing uses only `space-8`/`space-9`/`space-10`; nothing in betwe
 
 ### 7.1 Colour
 
-Selected palette: **Neutral paper with royal blue**. A near-white neutral page, near-black ink and a royal blue accent. Owner decision on 2026-12-02: the implemented palette replaces the earlier Harbour blue proposal. Contrast ratios were computed with the WCAG 2 formula.
+Selected palette: **Harbour blue**. A pale blue-grey page, deep navy ink and a teal accent. It is light and formal without being black on white or off-white, and the blue-grey paper keeps it clear of the warm-cream default. Contrast ratios were computed with the WCAG 2 formula.
 
 | Token | Hex | Role | Contrast on `paper` | on `surface` |
 |---|---|---|---|---|
-| `paper` | `#F5F6F3` | Page background (neutral off-white) | n/a | n/a |
-| `surface` | `#FFFFFF` | Diagram plates, form fields, admin panels | n/a | n/a |
-| `sunken` | `#EBEDE9` | Image mats, code blocks, table header rows | n/a | n/a |
-| `ink` | `#1A1D23` | Primary text, headings | 15.56:1 | 16.88:1 |
-| `ink-2` | `#454B55` | Secondary text, metadata values | 8.10:1 | 8.78:1 |
-| `ink-3` | `#646A74` | Tertiary text, captions, placeholders | 5.02:1 | 5.45:1 |
-| `rule` | `#D6D9D4` | Dividers, entry separators (decorative) | 1.31:1 | 1.43:1 |
-| `control` | `#80857E` | Input and button outlines (must meet 3:1) | 3.47:1 | 3.77:1 |
-| `accent` | `#2741B8` | Links, primary button fill, diagram highlights, focus ring (royal blue) | 7.64:1 | 8.29:1 |
-| `accent-strong` | `#1D3291` | Link hover, pressed button | 10.10:1 | 10.95:1 |
-| `accent-wash` | `#E6EAF8` | Selected filter background, highlighted table row | n/a | n/a |
-| `note` | `#8C5300` | Annotation numbers and leader lines in diagrams (amber pencil) | 5.77:1 | 6.26:1 |
-| `success` | `#1E6B45` | Form success text, "Shipped" marker | 5.97:1 | 6.47:1 |
-| `danger` | `#B3261E` | Errors, destructive buttons | 6.03:1 | 6.54:1 |
-| `on-accent` | `#FFFFFF` | Text on `accent` | 8.29:1 against accent | |
+| `paper` | `#E9EFF7` | Page background (pale blue-grey) | n/a | n/a |
+| `surface` | `#F6F9FC` | Diagram plates, form fields, admin panels | n/a | n/a |
+| `sunken` | `#DCE4EF` | Image mats, code blocks, table header rows | n/a | n/a |
+| `ink` | `#1B2B4B` | Primary text, headings (deep navy, not black) | 12.15:1 | 13.31:1 |
+| `ink-2` | `#46597A` | Secondary text, metadata values | 6.11:1 | 6.69:1 |
+| `ink-3` | `#56677F` | Tertiary text, captions, placeholders | 4.98:1 | 5.46:1 |
+| `rule` | `#C6D2E2` | Dividers, entry separators (decorative) | 1.32:1 | 1.45:1 |
+| `control` | `#72829C` | Input and button outlines (must meet 3:1) | 3.37:1 | 3.69:1 |
+| `accent` | `#1F6F8B` | Links, primary button fill, diagram highlights, focus ring (teal) | 4.90:1 | 5.36:1 |
+| `accent-strong` | `#165A72` | Link hover, pressed button, accent text on `sunken` and `accent-wash` | 6.63:1 | 7.25:1 |
+| `accent-wash` | `#D3E6EE` | Selected filter background, highlighted table row | n/a | n/a |
+| `note` | `#8A4B00` | Annotation numbers and leader lines in diagrams (amber pencil) | 5.88:1 | 6.44:1 |
+| `success` | `#1D6A43` | Form success text, "Shipped" marker | 5.68:1 | 6.22:1 |
+| `danger` | `#A8261D` | Errors, destructive buttons | 6.13:1 | 6.71:1 |
+| `on-accent` | `#FFFFFF` | Text on `accent` | 5.67:1 against accent | |
 
 Rules:
 
 - `accent` is for interactive things and diagram highlights only. It is never a section background or a decorative shape.
-- On `sunken` and `accent-wash` backgrounds, `accent` still passes AA (7.03:1 and 6.90:1). `ink-3` is the tightest text colour there (4.62:1 and 4.54:1).
+- On `sunken` and `accent-wash` backgrounds, accent-coloured text uses `accent-strong` (plain `accent` falls to 4.42:1 on `sunken`).
 - `note` appears only inside annotated diagrams and sidenote markers; it gives the "pencil mark" quality of the direction.
-- No pure black (`#000`) anywhere and no pure white page background. White is used only as `surface` (plates, fields, panels) and `on-accent`.
+- No pure black (`#000`) or pure white page backgrounds anywhere; `surface` is the lightest colour used.
 - No gradients, no glows, no transparency effects over content.
 - Status never relies on colour alone (§7.8).
 - Dark theme is P2; tokens are named by role so it can be added later.
@@ -260,7 +260,7 @@ The public site is flat. Shadows are used only where something floats over conte
 
 | Token | Value | Use |
 |---|---|---|
-| `shadow-float` | `0 1px 2px rgba(26,29,35,.08), 0 8px 24px rgba(26,29,35,.10)` | Menus, popovers, mobile nav panel, assistant panel |
+| `shadow-float` | `0 1px 2px rgba(27,43,75,.08), 0 8px 24px rgba(27,43,75,.12)` | Menus, popovers, mobile nav panel, assistant panel |
 | `shadow-none` | none | Everything else |
 
 ### 7.5 Icons
@@ -370,7 +370,7 @@ Order (top to bottom): Header → Hero → Selected work → Introduction → Cu
   - Graduating: 2027
   - Based in: Lahore, Pakistan (PKT, UTC+5)
   - Availability: Open to internships and junior roles [NEEDS CONFIRMATION]
-- Actions: Primary "View work" (scrolls to `#work`); Secondary "Contact" (`/contact`).
+- Actions: Primary "View work" (scrolls to `#projects`); Secondary "Contact" (`/contact`).
 - Social links: not in hero (they are in header menu on mobile, contact block and footer). This keeps the hero to one message.
 
 #### Layout
@@ -395,7 +395,7 @@ Placed after Selected work [DECISION]: the work earns attention first; the perso
 - Desktop: heading columns 1–3; text columns 4–9 at `body-long`; columns 10–12 empty (breathing space, asymmetric). Tablet: heading above, text 8 columns. Mobile: stacked.
 - No portrait here (it lives on `/about`).
 
-### 8.4 Selected work (`#work`)
+### 8.4 Selected work (`#projects`)
 
 - Count: 3–4 featured (FR-004). Order: owner-set; recommended order is AI GitHub Project Reviewer, Recruitment Management System, Banking Management System, then one website or EYEON if confirmed.
 - Heading row: "Selected work" (`heading`) at column 1; "All projects" quiet link at columns 10–12 right-aligned, showing the published count, e.g. "All projects (7)".
@@ -438,7 +438,7 @@ Placed after Selected work [DECISION]: the work earns attention first; the perso
 
 ## 9. Page layouts
 
-### 9.1 `/work`
+### 9.1 `/projects`
 
 - `h1` "Work" (`title`), one-line description (owner-editable default: "Projects from internships, coursework and my own time, with notes on how they were built.").
 - Filter bar: three groups, Technology, Category, Status, each a row of toggle chips (`label`, 36 px height, 6 px radius, 1 px `control` border; selected: `accent-wash` fill, `accent` border, check icon + text). Multiple selection within a group is OR; across groups is AND (FR-014). Chips show counts, e.g. "Node.js 3". Mobile: each group is one horizontally scrollable row with visible fade-out edge and a "Filters" disclosure to show all.
@@ -447,7 +447,7 @@ Placed after Selected work [DECISION]: the work earns attention first; the perso
 - "Other work" (optional): plain list of small projects (title, one line, language, year, repository link) for items like the Sudoku solver or Assembly Ping Pong.
 - P1 "On GitHub" list follows (FR-047).
 
-### 9.2 `/work/[slug]` case study
+### 9.2 `/projects/[slug]` case study
 
 ```
 lg+ grid (12 cols)
@@ -521,7 +521,7 @@ Data tables: column headers sortable where useful; row click opens editor; row a
 
 ### 10.4 Project editor
 
-Tabs: **Details** (fields from FR-061 with live slug preview `/work/your-slug`), **Sections** (list of sections with type, heading, visibility toggle; selecting one opens a split editor: Markdown on the left, rendered preview on the right on `xl`, toggled on smaller screens; toolbar for headings, list, link, code, table, insert media), **Media** (upload drop zone, grid of media with kind, alt text status; edit alt text, caption, long description, annotation points for diagrams by clicking on the image to place numbered markers and typing their notes), **SEO** (title, description with character counters, OG image picker, search-result preview).
+Tabs: **Details** (fields from FR-061 with live slug preview `/projects/your-slug`), **Sections** (list of sections with type, heading, visibility toggle; selecting one opens a split editor: Markdown on the left, rendered preview on the right on `xl`, toggled on smaller screens; toolbar for headings, list, link, code, table, insert media), **Media** (upload drop zone, grid of media with kind, alt text status; edit alt text, caption, long description, annotation points for diagrams by clicking on the image to place numbered markers and typing their notes), **SEO** (title, description with character counters, OG image picker, search-result preview).
 
 Footer bar (sticky): status pill (Draft / Published / Archived, as text), "Save" (primary), "Preview", "Publish" or "Unpublish". "Publish" runs FR-069 checks and shows blocking reasons in a dialog with links to fix each.
 

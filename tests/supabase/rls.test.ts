@@ -26,6 +26,7 @@ const P0_TABLES = [
   "resumes",
   "rate_limit_buckets",
   "system_heartbeat",
+  "certifications",
 ];
 
 let userToken = "";
@@ -34,8 +35,10 @@ beforeAll(async () => {
   // One row in every table the anon key might try to read, written as the migration owner.
   await owner.unsafe(`
     INSERT INTO projects (slug, title, publication) VALUES ('rls-probe', 'RLS probe', 'published');
+    INSERT INTO certifications (name, issuer) VALUES ('RLS probe', 'RLS probe');
     INSERT INTO messages (name, email, body) VALUES ('Probe', 'probe@example.com', 'Private message body for the RLS test.');
-    INSERT INTO site_settings (key, value) VALUES ('contact', '{"notificationEmail":"private@example.com"}');
+    INSERT INTO site_settings (key, value) VALUES ('contact', '{"notificationEmail":"private@example.com"}')
+      ON CONFLICT (key) DO UPDATE SET value = excluded.value;
     INSERT INTO rate_limit_buckets (key, window_start, expires_at) VALUES ('probe', now(), now() + interval '1 hour');
   `);
 
@@ -44,7 +47,11 @@ beforeAll(async () => {
   const password = "reader-password-0123456789";
   const created = await fetch(`${local.apiUrl}/auth/v1/admin/users`, {
     method: "POST",
-    headers: { apikey: local.serviceRoleKey, Authorization: `Bearer ${local.serviceRoleKey}`, "content-type": "application/json" },
+    headers: {
+      apikey: local.serviceRoleKey,
+      Authorization: `Bearer ${local.serviceRoleKey}`,
+      "content-type": "application/json",
+    },
     body: JSON.stringify({ email, password, email_confirm: true }),
   });
   expect(created.status).toBe(200);
@@ -111,7 +118,11 @@ describe("anon key through PostgREST (DB-03)", () => {
     ] as const) {
       const res = await fetch(`${local.apiUrl}/rest/v1/${table}`, {
         method: "POST",
-        headers: { apikey: local.anonKey, Authorization: `Bearer ${local.anonKey}`, "content-type": "application/json" },
+        headers: {
+          apikey: local.anonKey,
+          Authorization: `Bearer ${local.anonKey}`,
+          "content-type": "application/json",
+        },
         body: JSON.stringify(row),
       });
       expect(res.status, table).toBeGreaterThanOrEqual(400);

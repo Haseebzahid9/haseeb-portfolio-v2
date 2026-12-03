@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prebuild": "node --env-file-if-exists=.env.local --import tsx scripts/check-env.ts",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "node --conditions=react-server ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
     "db:seed": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/seed.ts",
     "db:add-admin": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/add-admin.ts",
@@ -31,6 +31,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
+    "simple-icons": "^16.39.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

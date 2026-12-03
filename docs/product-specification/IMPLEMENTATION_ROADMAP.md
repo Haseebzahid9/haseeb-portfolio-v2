@@ -205,8 +205,8 @@ Definition of done for each: requirements' tests pass; no regression in NFR-001/
 | Page | Title | Meta description (proposed, owner to edit) | OG image | Structured data | Indexing |
 |---|---|---|---|---|---|
 | `/` | "Haseeb Raza, software developer" | "Computer science student at FAST-NUCES and full-stack developer based in Lahore. Case studies, experience and contact." | Default OG (name + role statement) | `Person` (name, url, sameAs GitHub/LinkedIn, alumniOf FAST-NUCES, jobTitle [NEEDS CONFIRMATION]) | index |
-| `/work` | "Work by Haseeb Raza" | "Projects and case studies: web applications, databases and AI integrations, with notes on how each was built." | Default | `ItemList` of case studies | index; filter URLs canonicalise to `/work` |
-| `/work/[slug]` | "{SEO title or title}, case study by Haseeb Raza" (≤ 60 chars, truncated sensibly) | Project `seo_description` or summary | Uploaded OG or generated (FR-096) | `CreativeWork` or `SoftwareSourceCode` with `codeRepository`, `programmingLanguage`, `author`; `BreadcrumbList` | index when published |
+| `/projects` | "Work by Haseeb Raza" | "Projects and case studies: web applications, databases and AI integrations, with notes on how each was built." | Default | `ItemList` of case studies | index; filter URLs canonicalise to `/projects` |
+| `/projects/[slug]` | "{SEO title or title}, case study by Haseeb Raza" (≤ 60 chars, truncated sensibly) | Project `seo_description` or summary | Uploaded OG or generated (FR-096) | `CreativeWork` or `SoftwareSourceCode` with `codeRepository`, `programmingLanguage`, `author`; `BreadcrumbList` | index when published |
 | `/about` | "About Haseeb Raza" | "Background, internships at NexAppra and Amrood Labs, education at FAST-NUCES, and the tools I use." | Default or portrait-based | `ProfilePage` with `mainEntity: Person` | index |
 | `/contact` | "Contact Haseeb Raza" | "Email, LinkedIn or a short message for internships, junior roles or project enquiries." | Default | none | index |
 | `/resume` | n/a (redirect) | n/a | n/a | n/a | `noindex` on redirect; the PDF has a proper document title in its metadata |

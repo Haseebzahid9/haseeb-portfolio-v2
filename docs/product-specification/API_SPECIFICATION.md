@@ -122,7 +122,7 @@ Admin responses return the raw editable form (`bodyMd` instead of `html`, `publi
 
 ### 6.1 `GET /public/projects`
 
-Purpose: published projects for `/work` filters and home (FR-004, FR-013, FR-014).
+Purpose: published projects for `/projects` filters and home (FR-004, FR-013, FR-014).
 
 | Query | Type | Notes |
 |---|---|---|
@@ -231,7 +231,7 @@ All require admin auth (§2). All return `{ "data": … }` on success.
 | POST | `/admin/projects/{id}/publish` | Publish (FR-066, FR-068, FR-069) | `{ expectedUpdatedAt }` | 200 `AdminProject` | 409 `PUBLISH_BLOCKED` with reasons, 409 `CONFLICT` |
 | POST | `/admin/projects/{id}/unpublish` | Back to draft | `{ expectedUpdatedAt }` | 200 | 409 |
 | POST | `/admin/projects/{id}/archive` | Archive | `{ expectedUpdatedAt }` | 200 | 409 |
-| POST | `/admin/projects/{id}/preview` | Enable draft mode (FR-067) | — | 200 `{ data: { url: "/work/slug" } }` + draft-mode cookie | 404 |
+| POST | `/admin/projects/{id}/preview` | Enable draft mode (FR-067) | — | 200 `{ data: { url: "/projects/slug" } }` + draft-mode cookie | 404 |
 | PUT | `/admin/projects/order` | Reorder (FR-063) | `{ ids: uuid[] }` (all project IDs in order) | 204 | 422 if set differs |
 | PUT | `/admin/projects/featured` | Set featured list (FR-070) | `{ ids: uuid[] }` (≤ 4, published only) | 204 | 422 |
 | PUT | `/admin/projects/{id}/skills` | Replace technologies | `{ items: [{ skillId, isPrimary }] }` (≤ 12, ≤ 4 primary) | 200 | 422 |

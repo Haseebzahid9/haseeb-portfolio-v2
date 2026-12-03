@@ -49,3 +49,10 @@ export async function getSkillGroups() {
   cacheLife("hours");
   return withDb(read.listSkillGroups, []);
 }
+
+export async function getCertifications() {
+  "use cache";
+  cacheTag("certifications");
+  cacheLife("hours");
+  return withDb(read.listCertifications, []);
+}

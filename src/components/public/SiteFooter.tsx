@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { TextLink } from "@/components/public/TextLink";
+import { SocialLinks } from "@/components/public/SocialLinks";
+import { Tbd } from "@/components/public/Tbd";
+import { navItems, socialLinks } from "@/lib/layout-content";
+import type { PublicSettings } from "@/lib/schemas/settings";
 import { site } from "@/lib/site";
 
 // Cached so the year is computed once per build and revalidation (FR-011), not per request.
@@ -8,55 +11,47 @@ async function Year() {
   return new Date().getFullYear();
 }
 
-export function SiteFooter() {
+/** Name and role, navigation, then direct channels on a sunken background (FR-120). */
+export function SiteFooter({ settings }: { settings: PublicSettings }) {
+  const { footer } = settings;
+  const name = settings.identity?.displayName ?? site.name;
   return (
-    <footer className="mt-auto border-t border-rule pt-s8 pb-s6">
+    <footer className="mt-auto border-t border-rule bg-sunken pt-s8 pb-s6">
       <div className="container-page flex flex-col gap-s7">
-        <div className="flex flex-col gap-s6 md:flex-row md:items-start md:justify-between">
-          <div>
+        <div className="grid gap-s6 md:grid-cols-3 md:gap-s5">
+          <div className="flex flex-col gap-s1">
             <p translate="no" className="text-subheading font-semibold">
-              {site.name}
+              {name}
             </p>
-            <p className="mt-s1 text-small text-ink-2">{site.footerLine}</p>
+            <p className="text-small text-ink-2">{footer?.roleLine ?? <Tbd>Role line</Tbd>}</p>
+            <p className="text-small text-ink-2">{footer?.locationLine ?? <Tbd>Location</Tbd>}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-x-s6 gap-y-s3 text-small md:flex md:gap-s6">
-            <li>
-              <Link href="/work" className="text-ink-2 hover:text-ink">
-                Work
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="text-ink-2 hover:text-ink">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="text-ink-2 hover:text-ink">
-                Contact
-              </Link>
-            </li>
-            <li>
-              <a href="/resume" className="text-ink-2 hover:text-ink">
-                Resume
-              </a>
-            </li>
-            <li>
-              <TextLink href={site.github} external>
-                GitHub
-              </TextLink>
-            </li>
-            <li>
-              <TextLink href={site.linkedin} external>
-                LinkedIn
-              </TextLink>
-            </li>
-          </ul>
+          {footer?.showNav === false ? (
+            <div />
+          ) : (
+            <nav aria-label="Footer">
+              <ul className="grid grid-cols-2 gap-x-s5 text-small">
+                {navItems(settings).map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-target items-center text-ink underline-offset-4 hover:underline"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          <SocialLinks items={socialLinks(settings)} cv={footer?.showCvLink ?? true} className="flex-col" />
         </div>
-        <div className="flex flex-col gap-s2 text-small text-ink-3 md:flex-row md:justify-between">
+        <div className="flex flex-col gap-s2 text-small text-ink-2 md:flex-row md:justify-between">
           <p>
-            © <Year /> <span translate="no">{site.name}</span>
+            © <Year /> <span translate="no">{name}</span>
           </p>
-          <Link href="/about#colophon" className="text-link">
+          {/* Accent text on the sunken background uses accent-strong (UI_UX 7.1). */}
+          <Link href="/about#colophon" className="text-accent-strong underline underline-offset-4">
             How this site is built
           </Link>
         </div>

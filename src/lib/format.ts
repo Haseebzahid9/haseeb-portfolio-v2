@@ -65,10 +65,21 @@ export function statusItems({ identity, availability }: PublicSettings): StatusI
   return items;
 }
 
-/** Plain-text paragraphs split on blank lines. Markdown formatting arrives with the Phase 4 pipeline. */
-export function paragraphs(value: string): string[] {
+export type Block = { type: "text"; text: string } | { type: "list"; items: string[] };
+
+/**
+ * Paragraphs and "- " bullet lists, which is all the owner's short texts need (FR-114). Everything is
+ * rendered as text, never as HTML. The full Markdown pipeline arrives with case studies (Phase 4).
+ */
+export function textBlocks(value: string): Block[] {
   return value
     .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const lines = part.split("\n").map((line) => line.trim());
+      return lines.every((line) => line.startsWith("- "))
+        ? { type: "list", items: lines.map((line) => line.slice(2).trim()) }
+        : { type: "text", text: lines.join(" ") };
+    });
 }

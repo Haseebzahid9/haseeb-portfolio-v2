@@ -175,7 +175,7 @@ PK (`project_id`, `related_project_id`); CHECK `project_id <> related_project_id
 | `id` | uuid | no | gen_random_uuid() | PK |
 | `category_id` | uuid | no | | FK → `skill_categories(id)` ON DELETE RESTRICT |
 | `name` | text | no | | ≤ 60 |
-| `slug` | text | no | | UNIQUE (used in `/work?tech=`) |
+| `slug` | text | no | | UNIQUE (used in `/projects?tech=`) |
 | `url` | text | yes | | https |
 | `sort_order` | integer | no | 0 | |
 | `is_visible` | boolean | no | true | |
@@ -497,7 +497,7 @@ Estimated size at launch: < 5 MB of table data; < 200 MB of images. Well within 
 
 | Query | Index used |
 |---|---|
-| Published projects ordered for `/work` | `projects_publication_sort_idx` |
+| Published projects ordered for `/projects` | `projects_publication_sort_idx` |
 | Featured projects for `/` | partial `projects_featured_order_key` |
 | Project by slug | `projects_slug_key` |
 | Sections of a project in order | (`project_id`, `sort_order`) |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { monthRange, paragraphs, statusItems, yearRange } from "@/lib/format";
-import { selectFeatured, type ProjectSummary } from "@/lib/projects";
+import { monthRange, statusItems, textBlocks, yearRange } from "@/lib/format";
+import { homeSections, navItems } from "@/lib/layout-content";
+import { mainProjects, selectFeatured, type ProjectSummary } from "@/lib/projects";
 import {
   emptyFilters,
   facetsOf,
@@ -9,7 +10,7 @@ import {
   parseFilters,
   toggleFilter,
   toSearch,
-} from "@/lib/work-filters";
+} from "@/lib/project-filters";
 
 function project(slug: string, extra: Partial<ProjectSummary> = {}): ProjectSummary {
   return {
@@ -26,6 +27,10 @@ function project(slug: string, extra: Partial<ProjectSummary> = {}): ProjectSumm
     isFeatured: false,
     featuredOrder: null,
     publishedAt: null,
+    repoUrl: null,
+    demoUrl: null,
+    showInOtherWork: false,
+    otherWorkLine: null,
     technologies: [],
     ...extra,
   };
@@ -58,9 +63,57 @@ describe("periods", () => {
     expect(yearRange(null, null, false)).toBeNull();
   });
 
-  it("splits plain text into paragraphs", () => {
-    expect(paragraphs("One\n\nTwo\n \nThree\n")).toEqual(["One", "Two", "Three"]);
-    expect(paragraphs("")).toEqual([]);
+  it("splits short texts into paragraphs and bullet lists (FR-114)", () => {
+    expect(textBlocks("One\ntwo\n\n- A\n- B\n")).toEqual([
+      { type: "text", text: "One two" },
+      { type: "list", items: ["A", "B"] },
+    ]);
+    expect(textBlocks("")).toEqual([]);
+  });
+});
+
+describe("home sections and navigation (FR-111, FR-121)", () => {
+  it("defaults to the order in Addendum 01", () => {
+    expect(homeSections({}).map((s) => s.key)).toEqual([
+      "projects",
+      "about",
+      "experience",
+      "education",
+      "technologies",
+      "certificates",
+      "currently",
+    ]);
+    expect(navItems({}).map((i) => i.label)).toEqual([
+      "Home",
+      "About",
+      "Projects",
+      "Experience",
+      "Certificates",
+      "Resume",
+      "Contact",
+    ]);
+  });
+
+  it("follows the owner's order, keeps unlisted sections and drops hidden ones with their link", () => {
+    const settings = {
+      home_sections: {
+        order: ["education" as const, "projects" as const],
+        sections: { certificates: { visible: false, heading: "Certificates" } },
+      },
+    };
+    expect(homeSections(settings).map((s) => s.key)).toEqual([
+      "education",
+      "projects",
+      "about",
+      "experience",
+      "technologies",
+      "currently",
+    ]);
+    expect(navItems(settings).map((i) => i.key)).not.toContain("certificates");
+  });
+
+  it("keeps smaller projects out of the full entries", () => {
+    expect(mainProjects([project("a"), project("b", { showInOtherWork: true })]).map((p) => p.slug)).toEqual(["a"]);
   });
 });
 
@@ -76,7 +129,7 @@ describe("featured selection (FR-004)", () => {
   });
 });
 
-describe("work filters (FR-014)", () => {
+describe("project filters (FR-014)", () => {
   const node = { name: "Node.js", slug: "nodejs" };
   const react = { name: "React", slug: "react" };
   const all = [

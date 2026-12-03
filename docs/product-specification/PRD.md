@@ -134,8 +134,8 @@ Ten reference sites and eleven repositories were studied (full notes and URLs in
 | Route | Access | Purpose |
 |---|---|---|
 | `/` | Public | Identity, status, selected work, short about, contact |
-| `/work` | Public | Index of all published projects with filters |
-| `/work/[slug]` | Public | Case study |
+| `/projects` | Public | Index of all published projects with filters |
+| `/projects/[slug]` | Public | Case study |
 | `/about` | Public | Background, experience, education, skills, currently exploring, colophon |
 | `/contact` | Public | Contact form and direct channels (also reachable as a home section) |
 | `/resume` | Public | Redirects to the current resume PDF |
@@ -181,7 +181,7 @@ Route behaviour, SEO and mobile details are in SRS §3.2 and UI_UX §9.
 
 Launch is blocked until all of the following are true:
 
-1. Public routes `/`, `/work`, `/work/[slug]`, `/about`, `/contact`, `/resume` live and responsive from 320 px to 1920 px.
+1. Public routes `/`, `/projects`, `/projects/[slug]`, `/about`, `/contact`, `/resume` live and responsive from 320 px to 1920 px.
 2. At least three published case studies with verified content (§16 lists candidates).
 3. Admin login with a single allow-listed account; all admin routes and admin API endpoints reject unauthenticated access.
 4. Admin can create, edit, reorder, feature, draft, preview, publish, unpublish and delete projects; manage sections and images; manage experience, education, skills, settings, resume; read and triage messages.
@@ -216,7 +216,7 @@ No targets below depend on traffic Haseeb does not yet have.
 
 | Metric | How measured | Target |
 |---|---|---|
-| Launch quality | Lighthouse mobile lab run on `/` and one `/work/[slug]` | O-5 thresholds |
+| Launch quality | Lighthouse mobile lab run on `/` and one `/projects/[slug]` | O-5 thresholds |
 | Accessibility | axe-core automated scan, zero serious or critical issues; manual keyboard walkthrough | Pass |
 | Content completeness | Content checklist (§17) | 100% of launch items done |
 | Owner efficiency | Time to publish a new project with 3 sections and 2 images, timed once | Under 20 minutes |
@@ -249,11 +249,11 @@ Stories are numbered US-xx. Each lists the related requirements.
 ### Technical visitor (P2, P3)
 
 **US-05** As an interviewer, I want each case study to state the problem, Haseeb's role and the key decisions, so that I can prepare questions.
-- Given a published project with sections, when I open `/work/[slug]`, then I see the header block (title, summary, role, team size if set, period, status, stack, links) before any long text. (FR-016, FR-017)
+- Given a published project with sections, when I open `/projects/[slug]`, then I see the header block (title, summary, role, team size if set, period, status, stack, links) before any long text. (FR-016, FR-017)
 - Given a project has no live demo, when I open it, then the demo link is absent and, if the owner wrote a reason, that reason is shown. (FR-018)
 
 **US-06** As a developer, I want to filter projects by technology, so that I can find work relevant to my team.
-- Given I select "Node.js" on `/work`, then only projects tagged Node.js are listed, the URL becomes `/work?tech=nodejs`, and reloading keeps the filter. (FR-014)
+- Given I select "Node.js" on `/projects`, then only projects tagged Node.js are listed, the URL becomes `/projects?tech=nodejs`, and reloading keeps the filter. (FR-014)
 - Given a filter returns nothing, then a message explains no projects match and offers a "Clear filter" action. (FR-014)
 
 **US-07** As a developer, I want to see repository facts next to a case study, so that I can judge whether the code is current. (P1)
@@ -263,7 +263,7 @@ Stories are numbered US-xx. Each lists the related requirements.
 ### Potential client (P4)
 
 **US-08** As a small business owner, I want to see websites he has delivered, so that I can judge if he can build mine.
-- Given I select the category "Websites" on `/work`, then delivered websites (for example the NexAppra site) appear with their status. (FR-014)
+- Given I select the category "Websites" on `/projects`, then delivered websites (for example the NexAppra site) appear with their status. (FR-014)
 
 **US-09** As a potential client, I want to say what kind of help I need, so that he can reply usefully.
 - Given the contact form, then I can choose an optional enquiry type: Job or internship, Freelance project, Collaboration, Other. (FR-031)
@@ -278,7 +278,7 @@ Stories are numbered US-xx. Each lists the related requirements.
 **US-11** As the owner, I want to create a project as a draft, preview it and then publish it, so that unfinished work is never public.
 - Given a new project saved as draft, when a visitor requests its slug, then they get 404. (FR-060, FR-066)
 - Given I click Preview, then I see the case study exactly as it will appear, with a visible "Draft preview" bar. (FR-067)
-- Given I click Publish, then the public page, `/work`, `/` (if featured) and the sitemap show it within 60 seconds. (FR-068)
+- Given I click Publish, then the public page, `/projects`, `/` (if featured) and the sitemap show it within 60 seconds. (FR-068)
 
 **US-12** As the owner, I want to add, reorder and remove case-study sections, so that each project tells its own story.
 - Given a project, when I add a section of type "Decisions and trade-offs" and drag it above "Results", then the public page renders it in that order after save. (FR-062, FR-063)
@@ -311,7 +311,7 @@ The brief lists four starting projects; the CV lists four others. Nothing below 
 | EYEON | Brief only | Described as computer vision monitoring and detection experimentation | Everything: what it detects, models used (MediaPipe appears on CV), dataset, team, status, repo, results | Only if facts supplied |
 | RAG Document Assistant | Brief only; RAG, LangChain, FAISS appear in CV skills | Retrieval-based Q&A over documents | Repo; document types; embedding model; LLM; evaluation; status | Only if facts supplied |
 | DevQuantum Technologies | Brief only | "Software development and product-building initiative" | Is it a company, a brand, a team? Registered? Clients? His role? Public? | [TBD]: may belong in About rather than Work |
-| Smaller GitHub projects (Sudoku C++, Assembly Ping Pong, Tic-Tac-Toe minimax, networking toolkit, student activity portal) | GitHub | Names, languages | Descriptions, dates | Not case studies; candidates for an "Other work" list on `/work` |
+| Smaller GitHub projects (Sudoku C++, Assembly Ping Pong, Tic-Tac-Toe minimax, networking toolkit, student activity portal) | GitHub | Names, languages | Descriptions, dates | Not case studies; candidates for an "Other work" list on `/projects` |
 
 Rules applied to every case study: no invented metrics, users, deployments or screenshots; status shown explicitly; "planned" items appear only under "Future improvements".
 

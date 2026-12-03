@@ -6,6 +6,11 @@ const isProduction = process.env.NODE_ENV === "production";
 const nextConfig: NextConfig = {
   pageExtensions: isProduction ? ["tsx", "ts"] : ["tsx", "ts", "dev.tsx"],
   cacheComponents: true,
+  // "Work" became "Projects" (FR-112). Permanent redirects answer with 308.
+  redirects: async () => [
+    { source: "/work", destination: "/projects", permanent: true },
+    { source: "/work/:path*", destination: "/projects/:path*", permanent: true },
+  ],
   partialPrefetching: true,
   turbopack: {
     rules: {

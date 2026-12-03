@@ -70,7 +70,7 @@ test.describe("mobile menu (FR-012)", () => {
   test("closes when a link is activated", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Work" }).click();
+    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Projects" }).click();
     await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   });
 });

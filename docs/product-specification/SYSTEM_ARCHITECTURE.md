@@ -103,8 +103,8 @@ flowchart LR
 
 | Route | Rendering | Cache tags |
 |---|---|---|
-| `/`, `/work`, `/about`, `/contact` | Static, revalidated on demand | `settings`, `projects`, `experience`, `education`, `skills` |
-| `/work/[slug]` | Static per slug via `generateStaticParams`; new slugs rendered on first request then cached | `projects`, `project:{slug}` |
+| `/`, `/projects`, `/about`, `/contact` | Static, revalidated on demand | `settings`, `projects`, `experience`, `education`, `skills` |
+| `/projects/[slug]` | Static per slug via `generateStaticParams`; new slugs rendered on first request then cached | `projects`, `project:{slug}` |
 | `/resume` | Dynamic route handler (redirect) | none |
 | `/admin/**` | Dynamic, `no-store` | none |
 | Draft preview | Next.js draft mode (dynamic) for the owner only | none |

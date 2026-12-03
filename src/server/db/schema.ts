@@ -88,10 +88,14 @@ export const settingKeys = [
   "contact",
   "social",
   "seo",
-  "certifications",
   "colophon",
   "github_showcase",
   "assistant",
+  "home_sections",
+  "navigation",
+  "footer",
+  "system_messages",
+  "privacy",
 ] as const;
 
 const slugPattern = sql.raw(`'^[a-z0-9]+(-[a-z0-9]+)*$'`);
@@ -126,6 +130,9 @@ export const projects = pgTable(
       .notNull()
       .default(sql`'[]'::jsonb`),
     linksNote: text("links_note"),
+    // Addendum 01 section 9: the "Other work" list of smaller projects.
+    showInOtherWork: boolean("show_in_other_work").notNull().default(false),
+    otherWorkLine: text("other_work_line"),
     isFeatured: boolean("is_featured").notNull().default(false),
     featuredOrder: smallint("featured_order"),
     sortOrder: integer("sort_order").notNull().default(0),
@@ -149,6 +156,7 @@ export const projects = pgTable(
     check("projects_team_size_range", sql`${t.teamSize} is null or ${t.teamSize} between 1 and 50`),
     check("projects_period_order", sql`${t.periodEnd} is null or ${t.periodEnd} >= ${t.periodStart}`),
     check("projects_ongoing_has_no_end", sql`not (${t.isOngoing} and ${t.periodEnd} is not null)`),
+    check("projects_other_work_line_length", sql`${t.otherWorkLine} is null or char_length(${t.otherWorkLine}) <= 140`),
     check("projects_links_array", sql`jsonb_typeof(${t.links}) = 'array'`),
     check("projects_links_note_length", sql`${t.linksNote} is null or char_length(${t.linksNote}) <= 200`),
     check(
@@ -475,4 +483,46 @@ export const systemHeartbeat = pgTable(
     beatAt: timestamp("beat_at", { withTimezone: true }).notNull(),
   },
   (t) => [check("system_heartbeat_single_row", sql`${t.id} = 1`)],
+);
+
+// Addendum 01 section 9 (FR-117, FR-124). Replaces site_settings.certifications.
+export const certifications = pgTable(
+  "certifications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    issuer: text("issuer").notNull(),
+    issueMonth: date("issue_month", { mode: "string" }),
+    credentialId: text("credential_id"),
+    credentialUrl: text("credential_url"),
+    description: text("description"),
+    imageBase: text("image_base"),
+    imageWidth: integer("image_width"),
+    imageHeight: integer("image_height"),
+    imageAlt: text("image_alt"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isVisible: boolean("is_visible").notNull().default(true),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    check("certifications_name_length", sql`char_length(${t.name}) between 1 and 120`),
+    check("certifications_issuer_length", sql`char_length(${t.issuer}) between 1 and 120`),
+    check("certifications_issue_month_day", sql`${t.issueMonth} is null or extract(day from ${t.issueMonth}) = 1`),
+    check(
+      "certifications_credential_id_length",
+      sql`${t.credentialId} is null or char_length(${t.credentialId}) <= 80`,
+    ),
+    check(
+      "certifications_credential_url_https",
+      sql`${t.credentialUrl} is null or ${t.credentialUrl} like 'https://%'`,
+    ),
+    check("certifications_description_length", sql`${t.description} is null or char_length(${t.description}) <= 300`),
+    check("certifications_image_alt_required", sql`${t.imageBase} is null or ${t.imageAlt} is not null`),
+    check(
+      "certifications_image_size_required",
+      sql`${t.imageBase} is null or (${t.imageWidth} > 0 and ${t.imageHeight} > 0)`,
+    ),
+    index("certifications_visible_order_idx").on(t.isVisible, t.sortOrder),
+  ],
 );

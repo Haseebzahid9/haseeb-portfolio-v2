@@ -3,6 +3,7 @@ import { DiagramPlate } from "@/components/public/DiagramPlate";
 import { SpecBlock, type SpecItem } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
 import { Fact, Tbd } from "@/components/public/Tbd";
+import { TextLink } from "@/components/public/TextLink";
 import { cn } from "@/lib/cn";
 import { tbd, yearRange } from "@/lib/format";
 import { categoryLabels, type ProjectSummary } from "@/lib/projects";
@@ -27,21 +28,14 @@ function specItems(p: ProjectSummary, layout: EntryLayout): SpecItem[] {
     .slice(0, 4)
     .map((t) => t.name)
     .join(", ");
-  const items: SpecItem[] = [
-    { term: "Category", value: categoryLabels[p.category] ?? p.category },
-    {
-      term: "Period",
-      numeric: true,
-      value: <Fact value={yearRange(p.periodStart, p.periodEnd, p.isOngoing) ?? tbd("Period")} />,
-    },
-    { term: "Stack", value: <Fact value={stack || tbd("Stack")} /> },
-    { term: "Status", value: <StatusMarker status={p.status} /> },
-  ];
-  if (layout !== "lead") return items;
+  const period = yearRange(p.periodStart, p.periodEnd, p.isOngoing) ?? tbd("Period");
   return [
     { term: "Role", value: <Fact value={p.role ?? tbd("Role")} /> },
-    { term: "Team", value: <Fact value={team} /> },
-    ...items,
+    ...(layout === "lead" ? [{ term: "Team", value: <Fact value={team} /> }] : []),
+    { term: "Category", value: categoryLabels[p.category] ?? p.category },
+    { term: "Period", numeric: true, value: <Fact value={period} /> },
+    { term: "Stack", value: <Fact value={stack || tbd("Stack")} /> },
+    { term: "Status", value: <StatusMarker status={p.status} /> },
   ];
 }
 
@@ -55,7 +49,8 @@ export function ProjectEntry({
   layout: EntryLayout;
   headingLevel: "h2" | "h3";
 }) {
-  const href = `/work/${project.slug}`;
+  const href = `/projects/${project.slug}`;
+  const named = <span className="sr-only">: {project.title}</span>;
   return (
     <article className="group grid gap-s5 lg:grid-cols-12 lg:items-start">
       {/* The visual repeats the title link, so it is skipped by keyboard and screen readers. */}
@@ -75,11 +70,21 @@ export function ProjectEntry({
         </Heading>
         <p className="text-body">{project.summary ?? <Tbd>One line about this project</Tbd>}</p>
         <SpecBlock items={specItems(project, layout)} />
-        {layout === "lead" ? (
-          <Link href={href} className="text-link self-start text-small">
-            Read case study<span className="sr-only">: {project.title}</span>
+        <p className="flex flex-wrap gap-x-s5 gap-y-s2 text-small">
+          <Link href={href} className="text-link">
+            Read case study{named}
           </Link>
-        ) : null}
+          {project.repoUrl ? (
+            <TextLink href={project.repoUrl} external>
+              Repository{named}
+            </TextLink>
+          ) : null}
+          {project.demoUrl ? (
+            <TextLink href={project.demoUrl} external>
+              Live demo{named}
+            </TextLink>
+          ) : null}
+        </p>
       </div>
     </article>
   );

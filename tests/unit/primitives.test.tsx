@@ -47,7 +47,7 @@ describe("TextLink", () => {
   });
 
   it("does not open internal links in a new tab", () => {
-    render(<TextLink href="/work">Work</TextLink>);
+    render(<TextLink href="/projects">Work</TextLink>);
     expect(screen.getByRole("link", { name: "Work" })).not.toHaveAttribute("target");
   });
 });

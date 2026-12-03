@@ -37,6 +37,7 @@ describe("migrations from empty", () => {
       "resumes",
       "rate_limit_buckets",
       "system_heartbeat",
+      "certifications",
     ]) {
       expect(names).toContain(t);
     }

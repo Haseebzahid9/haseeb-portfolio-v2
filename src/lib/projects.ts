@@ -33,9 +33,17 @@ export type ProjectSummary = {
   isFeatured: boolean;
   featuredOrder: number | null;
   publishedAt: string | null;
+  repoUrl: string | null;
+  demoUrl: string | null;
+  showInOtherWork: boolean;
+  otherWorkLine: string | null;
   /** Primary technologies first, in the owner's order. */
   technologies: { name: string; slug: string }[];
 };
+
+/** Projects with a full entry, as opposed to the one-line "Other work" list (Addendum 01 section 4). */
+export const mainProjects = (all: ProjectSummary[]) => all.filter((p) => !p.showInOtherWork);
+export const otherWork = (all: ProjectSummary[]) => all.filter((p) => p.showInOtherWork);
 
 /**
  * Home page selection (FR-004): featured projects in the owner's order, at most 4. With none featured,

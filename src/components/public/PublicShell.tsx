@@ -2,9 +2,14 @@ import type { ReactNode } from "react";
 import { GridOverlay } from "@/components/public/GridOverlay";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
+import { SocialLinks } from "@/components/public/SocialLinks";
+import { navItems, socialLinks } from "@/lib/layout-content";
+import { site } from "@/lib/site";
+import { getSettings } from "@/server/content";
 
 /** Skip link, header, main and footer, shared by the public layout and the site-wide 404. */
-export function PublicShell({ children }: { children: ReactNode }) {
+export async function PublicShell({ children }: { children: ReactNode }) {
+  const settings = await getSettings();
   return (
     <>
       {/* First focusable element on every page (NFR-023). */}
@@ -14,11 +19,15 @@ export function PublicShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader
+        name={settings.identity?.displayName ?? site.name}
+        items={navItems(settings)}
+        menuFooter={<SocialLinks items={socialLinks(settings)} cv />}
+      />
       <main id="content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
       {process.env.NODE_ENV !== "production" ? <GridOverlay /> : null}
     </>
   );

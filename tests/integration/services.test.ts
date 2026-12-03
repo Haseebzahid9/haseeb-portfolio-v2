@@ -2,7 +2,15 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Database } from "@/server/db/client";
-import { education, experience, projects, skillCategories, skills } from "@/server/db/schema";
+import {
+  certifications,
+  education,
+  experience,
+  experienceSkills,
+  projects,
+  skillCategories,
+  skills,
+} from "@/server/db/schema";
 import { runSeed } from "@/server/db/seed";
 import { educationSeed, experienceSeed, projectShellsSeed, skillCategoriesSeed } from "@/server/db/seed-data";
 import { RateLimitError, ValidationError } from "@/server/errors";
@@ -76,6 +84,10 @@ describe("seed (verified facts only)", () => {
     expect(await db.select().from(skills)).toHaveLength(expectedSkills);
     expect(await db.select().from(education)).toHaveLength(1);
     expect(await db.select().from(experience)).toHaveLength(experienceSeed.length);
+    expect(await db.select().from(experienceSkills)).toHaveLength(experienceSeed.flatMap((e) => e.skills).length);
+    const certs = await db.select().from(certifications);
+    expect(certs).toHaveLength(4);
+    expect(certs.every((c) => c.issueMonth === null && c.credentialUrl === null)).toBe(true);
   });
 
   it("records education and the two internships as in the CV", async () => {

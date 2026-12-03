@@ -12,6 +12,7 @@ Haseeb Raza engineering portfolio. Specification phase only: nothing in this fol
 | [API_SPECIFICATION.md](./API_SPECIFICATION.md) | REST endpoints, schemas, errors, rate limits, examples |
 | [IMPLEMENTATION_ROADMAP.md](./IMPLEMENTATION_ROADMAP.md) | Phases, tasks, dependencies, definitions of done, per-page SEO |
 | [RESEARCH_REFERENCES.md](./RESEARCH_REFERENCES.md) | Every source used, with URLs and what was taken from it |
+| [SPEC_ADDENDUM_01_CONTENT_MAP.md](./SPEC_ADDENDUM_01_CONTENT_MAP.md) | **Overrides the others where they differ.** Projects naming, full home section list, CV viewer page, certificates, technologies, contact form + footer icons, and the admin editor for every visible item (FR-111–FR-125) |
 
 Reading order for a developer: README → PRD §7, §10–§13 → UI_UX §5–§9 → SYSTEM_ARCHITECTURE → DATABASE_SCHEMA → API → SRS (as the checklist) → ROADMAP.
 
@@ -50,7 +51,7 @@ Launch-blocking items are marked with an asterisk.
 
 | ID | Decision | Options | Recommendation |
 |---|---|---|---|
-| UD-00 | Colour palette | RESOLVED: neutral paper with royal blue (UI_UX §7.1, changed from Harbour blue on 2026-12-02) | |
+| UD-00 | Colour palette | RESOLVED: Harbour blue (UI_UX §7.1) | |
 | UD-01 | Final typeface | Schibsted Grotesk vs Hanken Grotesk | Render both in Phase 1; default Schibsted |
 | UD-02 | LLM provider for P2 assistant | Gemini (already used in his project) or Claude Haiku-class model | Decide only if the assistant passes its gate |
 | UD-03 | Hosting plan | Vercel Hobby or Pro | Hobby unless freelance use makes it commercial (CONF-18) |

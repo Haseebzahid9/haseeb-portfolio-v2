@@ -5,6 +5,7 @@ import type { Database } from "@/server/db/client";
 import { projects, projectSkills, siteSettings, skills } from "@/server/db/schema";
 import { runSeed } from "@/server/db/seed";
 import {
+  listCertifications,
   listEducation,
   listExperience,
   listPublishedProjects,
@@ -64,18 +65,28 @@ describe("public read models", () => {
   it("seeds only verified identity facts", async () => {
     const settings = await readSettings(db);
     expect(settings.identity?.location).toBe("Lahore, Pakistan");
-    expect(settings.identity?.roleStatement).toBeUndefined();
-    expect(settings.availability).toBeUndefined();
-    expect(settings.contact).toBeUndefined();
+    expect(settings.identity?.roleStatement).toBe("I build web applications from the database up.");
+    expect(settings.identity?.bioMd).toBeUndefined();
+    expect(settings.identity?.heroIntro).toBeUndefined();
+    expect(settings.contact).toEqual({ publicEmail: "haseebzahid4998@gmail.com" });
+    expect(settings.currently).toBeUndefined();
   });
 
   it("strips private settings fields and drops invalid values", async () => {
-    await db.insert(siteSettings).values([
-      { key: "contact", value: { publicEmail: "public@example.com", notificationEmail: "private@example.com" } },
-      { key: "availability", value: { state: "sometimes" } },
-    ]);
+    await db
+      .update(siteSettings)
+      .set({ value: { publicEmail: "public@example.com", notificationEmail: "private@example.com" } })
+      .where(eq(siteSettings.key, "contact"));
+    await db
+      .update(siteSettings)
+      .set({ value: { state: "sometimes" } })
+      .where(eq(siteSettings.key, "availability"));
     const settings = await readSettings(db);
     expect(settings.contact).toEqual({ publicEmail: "public@example.com" });
     expect(settings.availability).toBeUndefined();
+  });
+
+  it("lists visible certificates in order (FR-117)", async () => {
+    expect((await listCertifications(db)).map((c) => c.issuer)).toEqual(["EDUCBA", "EDUCBA", "Semrush", "UWorx Group"]);
   });
 });

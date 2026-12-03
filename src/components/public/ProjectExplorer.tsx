@@ -15,9 +15,9 @@ import {
   type FilterGroup,
   type FilterOption,
   type Filters,
-} from "@/lib/work-filters";
+} from "@/lib/project-filters";
 
-const CHANGE = "work-filters-change";
+const CHANGE = "project-filters-change";
 const titles: Record<FilterGroup, string> = { tech: "Technology", category: "Category", status: "Status" };
 
 function subscribe(notify: () => void) {
@@ -36,10 +36,10 @@ function apply(filters: Filters) {
 }
 
 /**
- * Filters for the work index (FR-014, UI_UX 9.1). The server renders every project, so the list is readable
+ * Filters for the project index (FR-014, UI_UX 9.1). The server renders every project, so the list is readable
  * without JavaScript; the selection lives in the URL and survives reload and sharing.
  */
-export function WorkExplorer({
+export function ProjectExplorer({
   options,
   items,
 }: {

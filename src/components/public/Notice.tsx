@@ -9,8 +9,8 @@ export function Notice({ title, children }: { title: string; children?: ReactNod
       {children}
       <nav aria-label="Where to go next" className="flex flex-wrap justify-center gap-s3">
         <Button href="/">Home</Button>
-        <Button variant="secondary" href="/work">
-          Work
+        <Button variant="secondary" href="/projects">
+          Projects
         </Button>
         <Button variant="secondary" href="/contact">
           Contact

@@ -10,14 +10,13 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: process.env.CI ? "github" : "list",
-  globalSetup: "./tests/supabase/global-setup.ts",
   use: { baseURL: `http://localhost:${PORT}`, trace: "on-first-retry" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx next dev -p ${PORT}`,
+    command: `npx tsx tests/supabase/prepare-e2e.ts && npx next dev -p ${PORT}`,
     url: `http://localhost:${PORT}/admin/login`,
     reuseExistingServer: false,
-    timeout: 180_000,
+    timeout: 300_000,
     env: {
       NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`,
       NEXT_PUBLIC_SUPABASE_URL: local.apiUrl,

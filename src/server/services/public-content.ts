@@ -4,6 +4,7 @@ import type { ProjectSummary } from "@/lib/projects";
 import { publicSettingSchemas, type PublicSettings } from "@/lib/schemas/settings";
 import type { Database } from "@/server/db/client";
 import {
+  certifications,
   education,
   experience,
   experienceSkills,
@@ -61,6 +62,10 @@ export async function listPublishedProjects(db: Database): Promise<ProjectSummar
     isFeatured: p.isFeatured,
     featuredOrder: p.featuredOrder,
     publishedAt: p.publishedAt?.toISOString() ?? null,
+    repoUrl: p.repoUrl,
+    demoUrl: p.demoUrl,
+    showInOtherWork: p.showInOtherWork,
+    otherWorkLine: p.otherWorkLine,
     technologies: used.filter((t) => t.projectId === p.id).map(({ name, slug }) => ({ name, slug })),
   }));
 }
@@ -116,7 +121,13 @@ export async function listEducation(db: Database) {
 /** Skills grouped by category, each with the published projects that use it (FR-028). */
 export async function listSkillGroups(db: Database) {
   const rows = await db
-    .select({ categoryId: skillCategories.id, category: skillCategories.name, skillId: skills.id, name: skills.name })
+    .select({
+      categoryId: skillCategories.id,
+      category: skillCategories.name,
+      skillId: skills.id,
+      name: skills.name,
+      slug: skills.slug,
+    })
     .from(skills)
     .innerJoin(skillCategories, eq(skillCategories.id, skills.categoryId))
     .where(and(eq(skills.isVisible, true), eq(skillCategories.isVisible, true)))
@@ -128,7 +139,7 @@ export async function listSkillGroups(db: Database) {
     .where(eq(projects.publication, "published"))
     .orderBy(asc(projects.sortOrder), asc(projects.title));
 
-  type Skill = { id: string; name: string; projects: { slug: string; title: string }[] };
+  type Skill = { id: string; name: string; slug: string; projects: { slug: string; title: string }[] };
   const groups = new Map<string, { id: string; name: string; skills: Skill[] }>();
   for (const row of rows) {
     const group = groups.get(row.categoryId) ?? { id: row.categoryId, name: row.category, skills: [] };
@@ -136,12 +147,32 @@ export async function listSkillGroups(db: Database) {
     group.skills.push({
       id: row.skillId,
       name: row.name,
+      slug: row.slug,
       projects: links.filter((l) => l.skillId === row.skillId).map(({ slug, title }) => ({ slug, title })),
     });
   }
   return [...groups.values()];
 }
 
+/** Visible certificates in the owner's order (FR-117). Images are served once uploads exist (Phase 5). */
+export async function listCertifications(db: Database) {
+  const rows = await db
+    .select()
+    .from(certifications)
+    .where(eq(certifications.isVisible, true))
+    .orderBy(asc(certifications.sortOrder), asc(certifications.name));
+  return rows.map((c) => ({
+    id: c.id,
+    name: c.name,
+    issuer: c.issuer,
+    issueMonth: c.issueMonth,
+    credentialId: c.credentialId,
+    credentialUrl: c.credentialUrl,
+    description: c.description,
+  }));
+}
+
+export type Certificate = Awaited<ReturnType<typeof listCertifications>>[number];
 export type ExperienceEntry = Awaited<ReturnType<typeof listExperience>>[number];
 export type EducationEntry = Awaited<ReturnType<typeof listEducation>>[number];
 export type SkillGroup = Awaited<ReturnType<typeof listSkillGroups>>[number];

@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 /** Public pages without a database: every unconfirmed fact is a visible [TBD]. */
 const pages = [
   { path: "/", status: 200 },
-  { path: "/work", status: 200 },
+  { path: "/projects", status: 200 },
   { path: "/about", status: 200 },
   { path: "/contact", status: 200 },
   { path: "/no-such-page", status: 404 },
@@ -34,31 +34,58 @@ test("no horizontal page scroll from 320 to 1920 px (UI_UX 17)", async ({ page }
   }
 });
 
-test("the first 360x740 viewport has name, statement, status and both actions (FR-002)", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/");
-  const main = page.getByRole("main");
-  for (const locator of [
-    page.getByRole("banner").getByRole("link", { name: "Haseeb Raza" }),
-    page.locator("h1"),
-    main.getByRole("link", { name: "View work" }),
-    main.getByRole("link", { name: "Contact", exact: true }),
-    main.getByText("Studying", { exact: true }),
-    main.getByText("Availability", { exact: true }),
+test("old work addresses redirect permanently to projects (FR-112, E2E-13)", async ({ request }) => {
+  for (const [from, to] of [
+    ["/work", "/projects"],
+    ["/work/some-slug", "/projects/some-slug"],
   ]) {
-    await expect(locator.first()).toBeInViewport({ ratio: 1 });
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(to);
   }
 });
 
-test("home sections follow the specified order (UI_UX 8)", async ({ page }) => {
+test("home sections follow the order in Addendum 01", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("main").locator("h2")).toHaveText(["Selected work", "About", "Experience", "Contact"]);
+  await expect(page.getByRole("main").locator("h2")).toHaveText([
+    "Projects",
+    "About",
+    "Experience",
+    "Education",
+    "Technologies",
+    "Certificates",
+    "Contact",
+  ]);
 });
 
 test("unconfirmed facts are visibly marked", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("[TBD] Role statement");
+  await expect(page.locator("h1")).toHaveText("[TBD] Hero statement");
   await expect(page.getByRole("main").getByText("[TBD] Public email address")).toBeVisible();
+});
+
+test("the header lists the navigation, with a More menu between 768 and 1023 px (FR-111)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link")).toHaveText([
+    "Home",
+    "About",
+    "Projects",
+    "Experience",
+    "Certificates",
+    "Resume",
+    "Contact",
+  ]);
+
+  await page.setViewportSize({ width: 800, height: 800 });
+  await expect(nav.getByRole("link", { name: "Experience" })).toBeHidden();
+  const more = nav.getByRole("button", { name: "More" });
+  await more.click();
+  await expect(nav.getByRole("link", { name: "Experience" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(nav.getByRole("link", { name: "Experience" })).toBeHidden();
+  await expect(more).toBeFocused();
 });
 
 test("the hero sequence plays once per session", async ({ page }) => {

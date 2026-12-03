@@ -22,6 +22,13 @@
       "when": 1795985065307,
       "tag": "0002_harden_function",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796232262456,
+      "tag": "0003_content_map",
+      "breakpoints": true
     }
   ]
 }

@@ -29,8 +29,8 @@ Out of scope: multiple users or roles beyond owner, blog engine, payments, i18n,
 |---|---|
 | Owner / Admin | Haseeb Raza, the only authenticated user with write access |
 | Visitor | Any unauthenticated person using the public site |
-| Project | A unit of work shown on `/work`; may have a case study |
-| Case study | The ordered set of sections rendered on `/work/[slug]` |
+| Project | A unit of work shown on `/projects`; may have a case study |
+| Case study | The ordered set of sections rendered on `/projects/[slug]` |
 | Section | One typed block of case-study content (e.g. Problem, Decisions) |
 | Media | An uploaded image belonging to a project (cover, gallery, diagram, inline) |
 | Published | Visible to visitors. Draft and archived items are not |
@@ -92,16 +92,16 @@ There is no self-registration. The owner account is created once in the Supabase
 
 ### 3.1 Public vs protected
 
-Public: `/`, `/work`, `/work/[slug]`, `/about`, `/contact`, `/resume`, `/admin/login`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image` routes, `/api/v1/public/*`.
+Public: `/`, `/projects`, `/projects/[slug]`, `/about`, `/contact`, `/resume`, `/admin/login`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image` routes, `/api/v1/public/*`.
 Protected: all other `/admin/*` routes and `/api/v1/admin/*`.
 
 ### 3.2 Route specifications
 
 | Route | Purpose | Target visitor | Main content | Functional behaviour | Navigation | SEO | Mobile |
 |---|---|---|---|---|---|---|---|
-| `/` | First impression and routing | All | Hero, selected work (3–4), short intro, currently exploring, experience summary, contact block | Static; revalidated on publish | Header, footer; anchors to `#work`, `#contact` | Title "Haseeb Raza, software developer"; Person JSON-LD | Single column; hero fits 360×740 |
-| `/work` | Browse all published projects | P2, P3, P4 | Filter bar, project list, "Other work" list | Filters via URL query (`tech`, `category`, `status`); static page with client-side filtering of a pre-rendered list | "Work" active | ItemList JSON-LD; canonical without query string | Filters collapse into a horizontally scrollable chip row |
-| `/work/[slug]` | Explain one project in depth | P2, P3 | Header block, sections, media, related projects | Static per slug; 404 for unpublished; draft mode for owner preview | Back to work; previous/next project | Per-project title, description, OG image; CreativeWork JSON-LD | Sidenotes become inline notes; diagrams scroll horizontally if wider than viewport |
+| `/` | First impression and routing | All | Hero, selected work (3–4), short intro, currently exploring, experience summary, contact block | Static; revalidated on publish | Header, footer; anchors to `#projects`, `#contact` | Title "Haseeb Raza, software developer"; Person JSON-LD | Single column; hero fits 360×740 |
+| `/projects` | Browse all published projects | P2, P3, P4 | Filter bar, project list, "Other work" list | Filters via URL query (`tech`, `category`, `status`); static page with client-side filtering of a pre-rendered list | "Work" active | ItemList JSON-LD; canonical without query string | Filters collapse into a horizontally scrollable chip row |
+| `/projects/[slug]` | Explain one project in depth | P2, P3 | Header block, sections, media, related projects | Static per slug; 404 for unpublished; draft mode for owner preview | Back to work; previous/next project | Per-project title, description, OG image; CreativeWork JSON-LD | Sidenotes become inline notes; diagrams scroll horizontally if wider than viewport |
 | `/about` | Background in full | P1, P2 | Bio, experience, education, skills, certifications, currently exploring, colophon | Static | "About" active | ProfilePage + Person JSON-LD | Single column |
 | `/contact` | Dedicated contact page (linked from resume and email signatures) | P1, P4 | Direct channels, form | Form posts to `/api/v1/public/contact` | "Contact" CTA active | Indexable; short description | Form full width; inputs 16 px+ |
 | `/resume` | Stable resume link | P1 | None (redirect) | 302 to signed or public URL of the current PDF; 404 page if none | n/a | `noindex` on the redirect; PDF itself indexable (FR-096) | n/a |
@@ -112,7 +112,7 @@ Protected: all other `/admin/*` routes and `/api/v1/admin/*`.
 | `/admin/messages…` | Inbox | Owner | List with filters, detail view | Read/unread, archive, delete, search | Sidebar with unread count | `noindex` | List then detail as separate screens |
 | `/admin/settings` | Site-wide content | Owner | Grouped forms | Save per group; triggers revalidation | Sidebar | `noindex` | Groups as accordion |
 
-Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`error.tsx`) with links to `/`, `/work` and `/contact`.
+Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`error.tsx`) with links to `/`, `/projects` and `/contact`.
 
 ---
 
@@ -121,7 +121,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 ### 4.1 Public: navigation and home (F-01)
 
 - **FR-001** The system shall render a site header on every public page containing the wordmark (link to `/`), links to Work, About, Resume, and a Contact action.
-- **FR-002** The home page shall display, in its first viewport on a 360×740 screen, the owner's name, the role statement, the status line, and two actions: "View work" (to `#work`) and "Contact" (to `/contact`).
+- **FR-002** The home page shall display, in its first viewport on a 360×740 screen, the owner's name, the role statement, the status line, and two actions: "View work" (to `#projects`) and "Contact" (to `/contact`).
 - **FR-003** The status line shall be composed from settings: current study (programme, institution, expected graduation), location, and availability text; the availability part shall be omitted when availability is "Not looking".
 - **FR-004** The home page shall list featured projects (published and `is_featured = true`) ordered by `featured_order`, showing at most 4; if fewer than 1 is featured, it shall show the 3 most recent published projects.
 - **FR-005** Each featured project entry shall show title, one-line summary, category, status label, period (year or year range), up to 4 primary technologies, and a cover visual; the entire entry title shall link to its case study.
@@ -135,13 +135,13 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 
 ### 4.2 Public: work index (F-02, F-19)
 
-- **FR-013** `/work` shall list all published projects, ordered by `sort_order` ascending then `period_start` descending.
-- **FR-014** `/work` shall provide filters for technology, category and status. Selecting a filter shall update the URL query (`?tech=slug&category=slug&status=value`), update the list without a full reload, and persist on reload and when shared. Multiple values within one group combine with OR (comma-separated in the query, e.g. `?tech=nodejs,react`); groups combine with AND. When no project matches, the page shall show "No projects match these filters" and a "Clear filters" button.
-- **FR-015** (P2) `/work` shall provide a text search over title, summary and technology names, reflected in the URL as `?q=`.
+- **FR-013** `/projects` shall list all published projects, ordered by `sort_order` ascending then `period_start` descending.
+- **FR-014** `/projects` shall provide filters for technology, category and status. Selecting a filter shall update the URL query (`?tech=slug&category=slug&status=value`), update the list without a full reload, and persist on reload and when shared. Multiple values within one group combine with OR (comma-separated in the query, e.g. `?tech=nodejs,react`); groups combine with AND. When no project matches, the page shall show "No projects match these filters" and a "Clear filters" button.
+- **FR-015** (P2) `/projects` shall provide a text search over title, summary and technology names, reflected in the URL as `?q=`.
 
 ### 4.3 Public: case studies (F-03, F-18)
 
-- **FR-016** `/work/[slug]` shall render a header block containing: title, summary, category, status, period, the owner's role, team size (if set), technologies, and links (repository, live demo, other) when present.
+- **FR-016** `/projects/[slug]` shall render a header block containing: title, summary, category, status, period, the owner's role, team size (if set), technologies, and links (repository, live demo, other) when present.
 - **FR-017** Status shall be one of: Shipped, In progress, Prototype, Coursework, Archived; it shall be shown as text (not colour alone).
 - **FR-018** When a repository or demo link is absent, its control shall not render; if the owner set `links_note` (e.g. "Code is private, written under NDA"), that note shall be shown in its place.
 - **FR-019** The case study shall render the project's published sections in `sort_order`. Supported section types: overview, problem, motivation, objectives, solution, features, architecture, process, challenges, decisions, results, lessons, future, gallery, custom. Each section has an optional heading override.
@@ -149,7 +149,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 - **FR-021** A section may include sidenotes using a dedicated syntax `[^n]`-style footnotes; on ≥ 1024 px they render in the right margin aligned to their reference, below that they render inline after the paragraph.
 - **FR-022** Sections may reference project media by ID; images render with their alt text, caption and intrinsic dimensions (no layout shift).
 - **FR-023** (P1) Images of kind `diagram` shall open in a full-screen viewer on activation with zoom (buttons and pinch), pan, and Escape to close; the viewer shall show the image's long description when present.
-- **FR-024** The case study shall end with up to 2 related projects (manually selected, else same category) and previous/next links following `/work` order.
+- **FR-024** The case study shall end with up to 2 related projects (manually selected, else same category) and previous/next links following `/projects` order.
 
 ### 4.4 Public: about (F-04)
 
@@ -184,7 +184,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 
 - **FR-045** (P1) The server shall fetch, for each project with `github_repo` set (format `owner/name`), the repository's description, primary language, stargazer count, fork status, archived status, `pushed_at` and HTML URL using an authenticated server-side token.
 - **FR-046** (P1) The case-study header shall show primary language and "Last updated [Month YYYY]" from `pushed_at`; it shall show stars only when the count is ≥ 5 and shall show "Archived on GitHub" when archived.
-- **FR-047** (P1) `/work` shall include an "On GitHub" list of up to 6 owner-selected repositories (from settings) that are not already case studies, each with name, description, language and last updated.
+- **FR-047** (P1) `/projects` shall include an "On GitHub" list of up to 6 owner-selected repositories (from settings) that are not already case studies, each with name, description, language and last updated.
 - **FR-048** (P1) GitHub data shall be cached for 6 hours and persisted to `github_repo_cache` after each successful fetch.
 - **FR-049** (P1) If a fetch fails or is rate-limited, the system shall use the last persisted snapshot; if none exists, GitHub-derived fields shall be omitted silently (no visitor-facing error).
 - **FR-050** (P1) The admin shall be able to trigger a manual refresh of GitHub data from the dashboard, limited to once per 5 minutes.
@@ -211,7 +211,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 - **FR-065** Each image shall require alt text (≤ 250 chars) unless marked decorative; images of kind `diagram` may also have a long description (Markdown, ≤ 4,000 chars).
 - **FR-066** Projects shall have publication states `draft`, `published`, `archived`. Only `published` projects are publicly reachable; others return 404.
 - **FR-067** The admin shall preview any project in its public layout via Next.js draft mode, with a fixed "Draft preview" bar showing "Exit preview" and "Publish".
-- **FR-068** Publishing, unpublishing, editing a published project, or changing featured status shall revalidate the affected pages (`/`, `/work`, `/work/[slug]`, related projects, sitemap) so that changes are public within 60 seconds.
+- **FR-068** Publishing, unpublishing, editing a published project, or changing featured status shall revalidate the affected pages (`/`, `/projects`, `/projects/[slug]`, related projects, sitemap) so that changes are public within 60 seconds.
 - **FR-069** Publishing shall be blocked with listed reasons if: summary is empty, no section is visible, cover media missing, or any image lacks alt text.
 - **FR-070** The admin shall toggle featured status and set featured order; at most 4 projects can be featured at once.
 - **FR-071** Deleting a project shall require typing its title to confirm; deletion removes its sections, media records and storage objects, and revalidates affected pages.
@@ -224,7 +224,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 - **FR-075** The admin shall create, edit, delete, reorder and hide education entries: degree, field, institution, institution URL, start year, end year, expected flag, coursework (list of strings), description.
 - **FR-076** The admin shall create, edit, delete, reorder and hide skill categories (name, order).
 - **FR-077** The admin shall create, edit, delete, reorder and hide skills: name, slug, category, optional URL; a skill cannot be deleted while linked to projects or experience unless the admin confirms unlinking.
-- **FR-078** Changes in FR-073–FR-077 shall revalidate `/`, `/about` and `/work`.
+- **FR-078** Changes in FR-073–FR-077 shall revalidate `/`, `/about` and `/projects`.
 
 ### 4.11 Admin: messages (F-09)
 
@@ -265,7 +265,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 - **FR-101** (P2) The panel shall show a short notice: answers are generated from the site's published content and may be wrong; for anything important, contact Haseeb.
 - **FR-102** (P2) Visitors shall be able to send questions of 1–500 characters; up to 6 prior turns are sent as history.
 - **FR-103** (P2) The server shall build context exclusively from published content (settings identity, about, experience, education, skills, published projects and sections) serialised as structured text with source labels.
-- **FR-104** (P2) Answers shall cite the source pages used (links to `/work/[slug]` or `/about#…`).
+- **FR-104** (P2) Answers shall cite the source pages used (links to `/projects/[slug]` or `/about#…`).
 - **FR-105** (P2) When the context does not contain the answer, the assistant shall say so and suggest the contact page; it shall not speculate about personal details (age, salary, religion, relationships, address, phone).
 - **FR-106** (P2) The endpoint shall be rate-limited to 10 requests per IP per 10 minutes and 50 per IP per day, and globally capped per day by a configurable budget; when the cap is reached the panel shows that the assistant is unavailable today and offers contact.
 - **FR-107** (P2) Responses shall be streamed; a request shall time out after 20 seconds with a retry option.
@@ -279,7 +279,7 @@ Not-found and error routes: a custom 404 (`not-found.tsx`) and error boundary (`
 
 ### 5.1 Performance
 
-- **NFR-001** Lighthouse mobile (lab, default throttling) Performance score ≥ 90 for `/`, `/work`, one `/work/[slug]` and `/about` at launch.
+- **NFR-001** Lighthouse mobile (lab, default throttling) Performance score ≥ 90 for `/`, `/projects`, one `/projects/[slug]` and `/about` at launch.
 - **NFR-002** Largest Contentful Paint ≤ 2.5 s, Cumulative Layout Shift ≤ 0.1, Interaction to Next Paint ≤ 200 ms at the 75th percentile (field data once available; lab proxies before).
 - **NFR-003** Public pages shall not wait on any third-party API at request time; GitHub, analytics and assistant calls are cached or deferred.
 - **NFR-004** JavaScript shipped to `/` shall be ≤ 120 KB gzipped (excluding Turnstile, which loads only on contact forms when they enter the viewport).

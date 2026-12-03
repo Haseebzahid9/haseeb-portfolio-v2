@@ -1,6 +1,6 @@
 import { categoryLabels, statusLabels, type ProjectSummary } from "@/lib/projects";
 
-/** URL-synced filters on /work (FR-014): OR within a group, AND between groups. */
+/** URL-synced filters on /projects (FR-014): OR within a group, AND between groups. */
 export const filterGroups = ["tech", "category", "status"] as const;
 export type FilterGroup = (typeof filterGroups)[number];
 export type Filters = Record<FilterGroup, string[]>;
