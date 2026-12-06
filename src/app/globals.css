@@ -114,6 +114,132 @@
     text-decoration-thickness: 2px;
   }
 
+  /* Rendered Markdown (FR-020). */
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s4);
+    min-width: 0;
+    font-size: var(--text-body-long);
+    line-height: var(--text-body-long--line-height);
+    overflow-wrap: break-word;
+  }
+  .prose-body > * {
+    max-width: var(--container-reading);
+  }
+  .prose-body :is(h3, h4, h5, h6) {
+    font-size: var(--text-subheading);
+    line-height: var(--text-subheading--line-height);
+    margin-top: var(--spacing-s3);
+  }
+  .prose-body :is(ul, ol) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s2);
+    padding-left: var(--spacing-s5);
+  }
+  .prose-body ul {
+    list-style: disc;
+  }
+  .prose-body ol {
+    list-style: decimal;
+  }
+  .prose-body a {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+  }
+  .prose-body a:hover {
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
+  }
+  .prose-body blockquote {
+    border-left: 2px solid var(--color-rule);
+    padding-left: var(--spacing-s4);
+    color: var(--color-ink-2);
+  }
+  .prose-body hr {
+    border-color: var(--color-rule);
+  }
+  .prose-body :not(pre) > code {
+    background: var(--color-sunken);
+    border-radius: var(--radius-plate);
+    padding-inline: var(--spacing-s1);
+  }
+
+  /* Wide tables scroll inside a bordered box with the first column fixed (UI_UX 14). */
+  .prose-body .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-plate);
+  }
+  .prose-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+  .prose-body :is(th, td) {
+    min-width: calc(var(--spacing-s10) + var(--spacing-s6));
+    padding: var(--spacing-s3) var(--spacing-s4);
+    border-bottom: 1px solid var(--color-rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-body tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose-body :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    background: var(--color-paper);
+  }
+
+  /* Sidenotes: after their paragraph, moved into the right margin from 1024 px (FR-021). */
+  .sidenote-ref {
+    color: var(--color-note);
+    font-weight: 600;
+  }
+  .sidenotes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s2);
+    margin-top: var(--spacing-s2);
+    border-left: 2px solid var(--color-note);
+    padding-left: var(--spacing-s3);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-2);
+  }
+  .sidenote {
+    display: block;
+  }
+  .sidenote-number {
+    color: var(--color-note);
+    font-weight: 600;
+  }
+  @media (min-width: 64rem) {
+    .prose-sidenotes > * {
+      max-width: min(70%, var(--container-reading));
+    }
+    .prose-sidenotes > .has-sidenote {
+      display: grid;
+      grid-template-columns: min(70%, var(--container-reading)) minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--spacing-s6);
+      max-width: none;
+    }
+    .prose-sidenotes .sidenotes {
+      margin-top: 0;
+    }
+  }
+
+  pre.shiki {
+    background: var(--color-sunken);
+    border-radius: var(--radius-plate);
+    padding: var(--spacing-s4);
+  }
+
   /* Page container (UI_UX 6.1, 6.2): content max 1240 px, side margins grow with the breakpoint. */
   .container-page {
     width: 100%;

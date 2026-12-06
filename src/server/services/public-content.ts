@@ -1,6 +1,7 @@
 import "server-only";
-import { and, asc, desc, eq, sql } from "drizzle-orm";
-import type { ProjectSummary } from "@/lib/projects";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import type { Annotation, MediaAsset } from "@/lib/media";
+import { mainProjects, type ProjectSummary } from "@/lib/projects";
 import { publicSettingSchemas, type PublicSettings } from "@/lib/schemas/settings";
 import type { Database } from "@/server/db/client";
 import {
@@ -8,7 +9,10 @@ import {
   education,
   experience,
   experienceSkills,
+  projectMedia,
+  projectRelated,
   projects,
+  projectSections,
   projectSkills,
   siteSettings,
   skillCategories,
@@ -31,44 +35,135 @@ export async function readSettings(db: Database): Promise<PublicSettings> {
   return out as PublicSettings;
 }
 
-/** Published projects in /work order (FR-013). */
-export async function listPublishedProjects(db: Database): Promise<ProjectSummary[]> {
-  const published = eq(projects.publication, "published");
-  const rows = await db
-    .select()
-    .from(projects)
-    .where(published)
-    .orderBy(asc(projects.sortOrder), sql`${projects.periodStart} desc nulls last`);
+export const toMediaAsset = (m: typeof projectMedia.$inferSelect): MediaAsset => ({
+  id: m.id,
+  kind: m.kind,
+  base: m.storageBase,
+  width: m.width,
+  height: m.height,
+  alt: m.alt,
+  isDecorative: m.isDecorative,
+  caption: m.caption,
+  longDescription: m.longDescription,
+  annotations: m.annotations as Annotation[],
+});
 
+type ProjectRow = typeof projects.$inferSelect;
+
+/** Adds technologies and the cover image to project rows, keeping their order. */
+async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSummary[]> {
+  if (!rows.length) return [];
+  const ids = rows.map((p) => p.id);
   const used = await db
     .select({ projectId: projectSkills.projectId, name: skills.name, slug: skills.slug })
     .from(projectSkills)
     .innerJoin(skills, eq(skills.id, projectSkills.skillId))
-    .innerJoin(projects, eq(projects.id, projectSkills.projectId))
-    .where(and(published, eq(skills.isVisible, true)))
+    .where(and(inArray(projectSkills.projectId, ids), eq(skills.isVisible, true)))
     .orderBy(desc(projectSkills.isPrimary), asc(projectSkills.sortOrder), asc(skills.name));
+  const coverIds = rows.flatMap((p) => (p.coverMediaId ? [p.coverMediaId] : []));
+  const covers = coverIds.length ? await db.select().from(projectMedia).where(inArray(projectMedia.id, coverIds)) : [];
 
-  return rows.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    summary: p.summary,
-    category: p.category,
-    status: p.status,
-    role: p.role,
-    teamSize: p.teamSize,
-    periodStart: p.periodStart,
-    periodEnd: p.periodEnd,
-    isOngoing: p.isOngoing,
-    isFeatured: p.isFeatured,
-    featuredOrder: p.featuredOrder,
-    publishedAt: p.publishedAt?.toISOString() ?? null,
-    repoUrl: p.repoUrl,
-    demoUrl: p.demoUrl,
-    showInOtherWork: p.showInOtherWork,
-    otherWorkLine: p.otherWorkLine,
-    technologies: used.filter((t) => t.projectId === p.id).map(({ name, slug }) => ({ name, slug })),
-  }));
+  return rows.map((p) => {
+    const cover = covers.find((m) => m.id === p.coverMediaId);
+    return {
+      slug: p.slug,
+      title: p.title,
+      summary: p.summary,
+      category: p.category,
+      status: p.status,
+      role: p.role,
+      teamSize: p.teamSize,
+      periodStart: p.periodStart,
+      periodEnd: p.periodEnd,
+      isOngoing: p.isOngoing,
+      isFeatured: p.isFeatured,
+      featuredOrder: p.featuredOrder,
+      publishedAt: p.publishedAt?.toISOString() ?? null,
+      repoUrl: p.repoUrl,
+      demoUrl: p.demoUrl,
+      showInOtherWork: p.showInOtherWork,
+      otherWorkLine: p.otherWorkLine,
+      cover: cover ? toMediaAsset(cover) : null,
+      technologies: used.filter((t) => t.projectId === p.id).map(({ name, slug }) => ({ name, slug })),
+    };
+  });
 }
+
+/** Published projects in /projects order (FR-013). */
+export async function listPublishedProjects(db: Database): Promise<ProjectSummary[]> {
+  const rows = await db
+    .select()
+    .from(projects)
+    .where(eq(projects.publication, "published"))
+    .orderBy(asc(projects.sortOrder), sql`${projects.periodStart} desc nulls last`);
+  return toSummaries(db, rows);
+}
+
+/**
+ * One case study (FR-016 to FR-024). Only published projects are readable (FR-066); `includeDraft` is for the
+ * owner's preview, and its callers must have checked the admin session first.
+ */
+export async function readProject(db: Database, slug: string, { includeDraft = false } = {}) {
+  const [row] = await db.select().from(projects).where(eq(projects.slug, slug));
+  if (!row || (!includeDraft && row.publication !== "published")) return null;
+
+  const sections = await db
+    .select({
+      id: projectSections.id,
+      type: projectSections.type,
+      heading: projectSections.heading,
+      bodyMd: projectSections.bodyMd,
+    })
+    .from(projectSections)
+    .where(and(eq(projectSections.projectId, row.id), eq(projectSections.isVisible, true)))
+    .orderBy(asc(projectSections.sortOrder));
+  const media = await db
+    .select()
+    .from(projectMedia)
+    .where(eq(projectMedia.projectId, row.id))
+    .orderBy(asc(projectMedia.sortOrder), asc(projectMedia.createdAt));
+
+  const [summary] = await toSummaries(db, [row]);
+  const all = await listPublishedProjects(db);
+  const others = all.filter((p) => p.slug !== slug);
+
+  // Related: the owner's picks, otherwise the same category (FR-024).
+  const picked = await db
+    .select({ slug: projects.slug })
+    .from(projectRelated)
+    .innerJoin(projects, eq(projects.id, projectRelated.relatedProjectId))
+    .where(and(eq(projectRelated.projectId, row.id), eq(projects.publication, "published")))
+    .orderBy(asc(projectRelated.sortOrder));
+  const related = picked.length
+    ? picked.flatMap(({ slug: other }) => others.filter((p) => p.slug === other))
+    : mainProjects(others).filter((p) => p.category === row.category);
+
+  const ordered = mainProjects(all);
+  const at = ordered.findIndex((p) => p.slug === slug);
+  const neighbour = (index: number) => {
+    const found = at < 0 ? undefined : ordered[index];
+    return found ? { slug: found.slug, title: found.title } : null;
+  };
+
+  return {
+    ...summary,
+    id: row.id,
+    publication: row.publication,
+    links: row.links as { label: string; url: string }[],
+    linksNote: row.linksNote,
+    seoTitle: row.seoTitle,
+    seoDescription: row.seoDescription,
+    ogMedia: media.filter((m) => m.id === row.ogMediaId).map(toMediaAsset)[0] ?? null,
+    updatedAt: row.updatedAt.toISOString(),
+    sections,
+    media: media.map(toMediaAsset),
+    related: related.slice(0, 2),
+    previous: neighbour(at - 1),
+    next: neighbour(at + 1),
+  };
+}
+
+export type ProjectDetail = NonNullable<Awaited<ReturnType<typeof readProject>>>;
 
 /** Visible experience in the owner's order, newest first within the same position (FR-026). */
 export async function listExperience(db: Database) {

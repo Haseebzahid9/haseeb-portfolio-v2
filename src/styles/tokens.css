@@ -83,6 +83,19 @@
   --text-code: 15px;
   --text-code--line-height: 1.55;
 
+  /* Code highlighting (7.12): keywords accent-strong, strings success, comments ink-3. */
+  --shiki-foreground: var(--color-ink);
+  --shiki-background: var(--color-sunken);
+  --shiki-token-keyword: var(--color-accent-strong);
+  --shiki-token-string: var(--color-success);
+  --shiki-token-string-expression: var(--color-success);
+  --shiki-token-comment: var(--color-ink-3);
+  --shiki-token-constant: var(--color-note);
+  --shiki-token-function: var(--color-ink);
+  --shiki-token-parameter: var(--color-ink);
+  --shiki-token-punctuation: var(--color-ink-2);
+  --shiki-token-link: var(--color-accent);
+
   /* Radius (7.3). */
   --radius-control: 6px;
   --radius-plate: 2px;

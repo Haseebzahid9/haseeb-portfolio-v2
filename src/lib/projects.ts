@@ -1,3 +1,5 @@
+import type { MediaAsset } from "@/lib/media";
+
 export const categoryLabels: Record<string, string> = {
   "web-application": "Web application",
   website: "Website",
@@ -36,6 +38,8 @@ export type ProjectSummary = {
   repoUrl: string | null;
   demoUrl: string | null;
   showInOtherWork: boolean;
+  /** The cover image, once one has been uploaded. */
+  cover?: MediaAsset | null;
   otherWorkLine: string | null;
   /** Primary technologies first, in the owner's order. */
   technologies: { name: string; slug: string }[];

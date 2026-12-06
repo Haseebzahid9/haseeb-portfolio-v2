@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getDb, type Database } from "@/server/db/client";
+import { renderMarkdown, type ContentBlock } from "@/server/services/markdown";
 import * as read from "@/server/services/public-content";
 
 /**
@@ -27,6 +28,32 @@ export async function getProjects() {
   cacheTag("projects", "skills");
   cacheLife("hours");
   return withDb(read.listPublishedProjects, []);
+}
+
+export type CaseStudy = Omit<read.ProjectDetail, "sections"> & {
+  sections: (read.ProjectDetail["sections"][number] & { blocks: ContentBlock[] })[];
+};
+
+/** Renders every section's Markdown on the server, so the client receives only sanitised HTML (FR-020). */
+export async function renderCaseStudy(detail: read.ProjectDetail): Promise<CaseStudy> {
+  const sections = await Promise.all(
+    detail.sections.map(async (section) => ({ ...section, blocks: await renderMarkdown(section.bodyMd) })),
+  );
+  return { ...detail, sections };
+}
+
+export async function getProject(slug: string): Promise<CaseStudy | null> {
+  "use cache";
+  cacheTag("projects", `project:${slug}`, "skills");
+  cacheLife("hours");
+  const detail = await withDb((db) => read.readProject(db, slug), null);
+  return detail ? renderCaseStudy(detail) : null;
+}
+
+export async function getMarkdown(source: string): Promise<ContentBlock[]> {
+  "use cache";
+  cacheLife("hours");
+  return renderMarkdown(source);
 }
 
 export async function getExperience() {
