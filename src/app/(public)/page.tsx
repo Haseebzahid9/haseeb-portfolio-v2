@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { CertificateList } from "@/components/public/CertificateList";
@@ -6,6 +7,7 @@ import { Currently } from "@/components/public/Currently";
 import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Hero } from "@/components/public/Hero";
+import { JsonLd } from "@/components/public/JsonLd";
 import { ProjectEntry } from "@/components/public/ProjectEntry";
 import { Section } from "@/components/public/Section";
 import { Tbd } from "@/components/public/Tbd";
@@ -13,6 +15,8 @@ import { TechnologyList } from "@/components/public/TechnologyList";
 import { TextLink } from "@/components/public/TextLink";
 import { homeSections, type HomeSection } from "@/lib/layout-content";
 import { mainProjects, selectFeatured } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
+import { personLd } from "@/lib/structured-data";
 import {
   getCertifications,
   getEducation,
@@ -21,6 +25,14 @@ import {
   getSettings,
   getSkillGroups,
 } from "@/server/content";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Haseeb Raza, software developer",
+  description:
+    "Computer science student at FAST NUCES and full-stack developer based in Lahore. Case studies, experience and contact.",
+  path: "/",
+  type: "profile",
+});
 
 /**
  * Home (Addendum 01 section 3): the hero stays first and contact last; the sections between follow the
@@ -112,6 +124,7 @@ export default async function HomePage() {
 
   return (
     <div className="pb-s8 lg:pb-s9">
+      <JsonLd data={{ "@context": "https://schema.org", ...personLd(settings) }} />
       <Hero settings={settings} />
       {homeSections(settings).map((section) => (
         <Fragment key={section.key}>{render(section)}</Fragment>

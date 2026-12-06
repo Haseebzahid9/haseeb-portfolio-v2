@@ -79,6 +79,7 @@ async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSum
       isFeatured: p.isFeatured,
       featuredOrder: p.featuredOrder,
       publishedAt: p.publishedAt?.toISOString() ?? null,
+      updatedAt: p.updatedAt.toISOString(),
       repoUrl: p.repoUrl,
       demoUrl: p.demoUrl,
       showInOtherWork: p.showInOtherWork,

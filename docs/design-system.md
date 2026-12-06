@@ -50,3 +50,28 @@ so a project unpublished later needs a cover image before it can be published ag
 - Project visuals are marked placeholders until uploads exist (Phase 5).
 - Mobile filter rows scroll horizontally without the fade-out edge in UI_UX 9.1, because a fade needs a gradient (section 16).
 - Tabular numerals are opt-in per spec-block row: this font also widens commas with them.
+
+## Owner decision, 2026-12-06: hybrid Content-Security-Policy (deviates from NFR-034)
+
+NFR-034 asks for a nonce-based CSP. In Next.js 16 a nonce forces every page to render per request and turns off
+static caching and partial prerendering, which would cost NFR-001. The owner chose a hybrid:
+
+- Public pages (`next.config.ts`, `src/lib/csp.ts`): static policy. Scripts from the site itself plus inline scripts
+  (Next.js needs those without a nonce), `'wasm-unsafe-eval'` for pdf.js, and Turnstile. Everything else is strict:
+  `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, images and connections
+  limited to the site and Supabase.
+- Admin pages (`src/proxy.ts`): per-request nonce with `'strict-dynamic'` and the sha256 of the hero script, no
+  `'unsafe-inline'` for scripts. The admin root layout awaits `connection()` with `instant = false`, so no admin
+  shell is prerendered without the nonce. Checked in a production build: zero CSP violations on public and admin
+  pages, sign-in works.
+- All responses: nosniff, `strict-origin-when-cross-origin`, Permissions-Policy, `X-Frame-Options: DENY`, COOP, and
+  HSTS in production. `upgrade-insecure-requests` is sent only when the site URL is https.
+
+## Decisions made in Phase 7
+
+- Page titles follow ROADMAP section 3 and are absolute (no "| Haseeb Raza" suffix twice). A case-study title
+  drops the "case study by" suffix when it would pass 60 characters.
+- Sharing images are generated with the image renderer's default font, because it cannot read the WOFF2 files
+  `next/font` serves. Their colours live in `src/lib/og-palette.ts`, mirroring `tokens.css`.
+- JSON-LD names only facts from the settings; `jobTitle` is left out until the owner confirms one.
+- The site header marks the active link inside a Suspense boundary, so prerendered shells (case studies) build.

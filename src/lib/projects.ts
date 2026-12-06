@@ -35,6 +35,8 @@ export type ProjectSummary = {
   isFeatured: boolean;
   featuredOrder: number | null;
   publishedAt: string | null;
+  /** Last edit, for the sitemap's lastmod (FR-094). */
+  updatedAt?: string | null;
   repoUrl: string | null;
   demoUrl: string | null;
   showInOtherWork: boolean;

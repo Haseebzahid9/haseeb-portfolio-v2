@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 
 // SEC-15: admin pages are never indexed.
 export const metadata: Metadata = {
@@ -6,6 +7,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
+// A blocking route: nothing is prerendered, so every script in the page carries the request's CSP nonce (NFR-034).
+export const instant = false;
+
+export default async function AdminRootLayout({ children }: LayoutProps<"/admin">) {
+  await connection();
   return <>{children}</>;
 }

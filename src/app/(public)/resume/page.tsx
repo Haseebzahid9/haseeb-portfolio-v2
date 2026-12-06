@@ -5,10 +5,15 @@ import { Button } from "@/components/public/Button";
 import { ResumeViewer } from "@/components/public/ResumeViewer";
 import { Tbd } from "@/components/public/Tbd";
 import { monthRange } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 import { getDb } from "@/server/db/client";
 import { readCurrentResume, signResume } from "@/server/services/resume";
 
-export const metadata: Metadata = { title: "Resume of Haseeb Raza", description: "The current CV, to read here or download." };
+export const metadata: Metadata = pageMetadata({
+  title: "Resume of Haseeb Raza",
+  description: "The current CV of Haseeb Raza, to read here or download as a PDF.",
+  path: "/resume",
+});
 
 /** The CV page (FR-116). The signed URL is made per request, so this part is never cached. */
 async function Resume() {

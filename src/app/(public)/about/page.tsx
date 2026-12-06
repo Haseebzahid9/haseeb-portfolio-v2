@@ -7,10 +7,18 @@ import { Section } from "@/components/public/Section";
 import { Tbd } from "@/components/public/Tbd";
 import { TechnologyList } from "@/components/public/TechnologyList";
 import { TextBlocks } from "@/components/public/TextBlocks";
+import { JsonLd } from "@/components/public/JsonLd";
 import { defaultSectionHeadings } from "@/lib/layout-content";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { personLd } from "@/lib/structured-data";
 import { getCertifications, getEducation, getExperience, getSettings, getSkillGroups } from "@/server/content";
 
-export const metadata: Metadata = { title: "About", description: "Background, internships, education and skills." };
+export const metadata: Metadata = pageMetadata({
+  title: "About Haseeb Raza",
+  description: "Background, internships at NexAppra and Amrood Labs, education at FAST NUCES, and the tools I use.",
+  path: "/about",
+  type: "profile",
+});
 
 /** About page (Addendum 01 section 4, FR-025 to FR-030). No portrait until the owner supplies one (CONF-14). */
 export default async function AboutPage() {
@@ -26,6 +34,14 @@ export default async function AboutPage() {
 
   return (
     <div className="pb-s8 lg:pb-s9">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: absoluteUrl("/about"),
+          mainEntity: personLd(settings),
+        }}
+      />
       <div className="container-page pt-s7 md:pt-s9">
         <h1 className="text-title">About</h1>
         <div className="mt-s6 text-body-long">

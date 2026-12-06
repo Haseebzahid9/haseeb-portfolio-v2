@@ -4,14 +4,16 @@ import { ProjectExplorer } from "@/components/public/ProjectExplorer";
 import { Section } from "@/components/public/Section";
 import { Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
+import { JsonLd } from "@/components/public/JsonLd";
 import { facetsOf, filterOptions } from "@/lib/project-filters";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { mainProjects, otherWork } from "@/lib/projects";
 import { getProjects } from "@/server/content";
 
 // Default description proposed in UI_UX 9.1.
 const description = "Projects from internships, coursework and my own time, with notes on how they were built.";
 
-export const metadata: Metadata = { title: "Projects", description };
+export const metadata: Metadata = pageMetadata({ title: "Projects by Haseeb Raza", description, path: "/projects" });
 
 /** Published projects with URL-synced filters, then smaller work as a plain list (FR-013, FR-014). */
 export default async function ProjectsPage() {
@@ -20,6 +22,18 @@ export default async function ProjectsPage() {
   const smaller = otherWork(all);
   return (
     <div className="pb-s8 lg:pb-s9">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: absoluteUrl(`/projects/${project.slug}`),
+            name: project.title,
+          })),
+        }}
+      />
       <div className="container-page pt-s7 md:pt-s9">
         <h1 className="text-title">Projects</h1>
         <p className="mt-s5 max-w-reading text-lead text-ink-2">{description}</p>

@@ -95,8 +95,15 @@ function MoreMenu({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteHeader({ name, items, menuFooter }: { name: string; items: NavItem[]; menuFooter: ReactNode }) {
-  const pathname = usePathname();
+type HeaderProps = { name: string; items: NavItem[]; menuFooter: ReactNode };
+
+/** Reads the current path to mark the active link. Rendered inside Suspense, so static shells can prerender. */
+export function SiteHeader(props: HeaderProps) {
+  return <SiteHeaderView {...props} pathname={usePathname()} />;
+}
+
+/** The header itself. With an empty pathname (the prerendered shell) no link is marked current. */
+export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProps & { pathname: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);

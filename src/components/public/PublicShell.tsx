@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { GridOverlay } from "@/components/public/GridOverlay";
 import { SiteFooter } from "@/components/public/SiteFooter";
-import { SiteHeader } from "@/components/public/SiteHeader";
+import { SiteHeader, SiteHeaderView } from "@/components/public/SiteHeader";
 import { SocialLinks } from "@/components/public/SocialLinks";
 import { navItems, socialLinks } from "@/lib/layout-content";
 import { site } from "@/lib/site";
@@ -10,6 +10,11 @@ import { getSettings } from "@/server/content";
 /** Skip link, header, main and footer, shared by the public layout and the site-wide 404. */
 export async function PublicShell({ children }: { children: ReactNode }) {
   const settings = await getSettings();
+  const header = {
+    name: settings.identity?.displayName ?? site.name,
+    items: navItems(settings),
+    menuFooter: <SocialLinks items={socialLinks(settings)} cv />,
+  };
   return (
     <>
       {/* First focusable element on every page (NFR-023). */}
@@ -19,11 +24,10 @@ export async function PublicShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <SiteHeader
-        name={settings.identity?.displayName ?? site.name}
-        items={navItems(settings)}
-        menuFooter={<SocialLinks items={socialLinks(settings)} cv />}
-      />
+      {/* The active link depends on the URL, which a prerendered shell does not know (Cache Components). */}
+      <Suspense fallback={<SiteHeaderView {...header} pathname="" />}>
+        <SiteHeader {...header} />
+      </Suspense>
       <main id="content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>

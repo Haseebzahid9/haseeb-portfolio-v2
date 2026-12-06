@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { publicCsp, securityHeaders } from "./src/lib/csp";
 
 // Files named page.dev.tsx are routes only outside production, so /dev/tokens is not in the production build.
 const isProduction = process.env.NODE_ENV === "production";
@@ -12,6 +13,24 @@ const nextConfig: NextConfig = {
     { source: "/work/:path*", destination: "/projects/:path*", permanent: true },
   ],
   partialPrefetching: true,
+  poweredByHeader: false,
+  // NFR-034. Admin routes get their nonce policy from src/proxy.ts instead, so they are left out here.
+  headers: async () => [
+    { source: "/:path*", headers: securityHeaders(!isProduction) },
+    {
+      source: "/:path((?!admin(?:/|$)|api/v1/admin(?:/|$)).*)",
+      headers: [
+        {
+          key: "Content-Security-Policy",
+          value: publicCsp({
+            supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+            dev: !isProduction,
+            https: process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://"),
+          }),
+        },
+      ],
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {

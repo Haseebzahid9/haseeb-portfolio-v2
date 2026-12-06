@@ -9,9 +9,16 @@ import { SpecBlock } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
 import { Fact, Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
+import { JsonLd } from "@/components/public/JsonLd";
 import { tbd, yearRange } from "@/lib/format";
+import { imageUrl } from "@/lib/media";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { categoryLabels } from "@/lib/projects";
 import { getProject, getSettings } from "@/server/content";
+
+/** Cuts at the last whole word that fits. */
+const shorten = (text: string, max: number) =>
+  text.length <= max ? text : text.slice(0, text.lastIndexOf(" ", max - 1)).replace(/[,.;:]$/, "");
 
 /** Case studies are rendered on demand and cached by tag, so the list of slugs never has to be known at build. */
 async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,8 +37,34 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   ];
   const email = settings.contact?.publicEmail;
 
+  const url = absoluteUrl(`/projects/${project.slug}`);
+  const author = { "@type": "Person", "@id": `${absoluteUrl("/")}#person`, name: settings.identity?.displayName ?? "Haseeb Raza" };
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              // FR-095: source code when the repository is public, otherwise a creative work.
+              "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
+              name: project.title,
+              url,
+              ...(project.summary ? { description: project.summary } : {}),
+              ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+              ...(project.technologies.length ? { keywords: project.technologies.map((t) => t.name).join(", ") } : {}),
+              author,
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Projects", item: absoluteUrl("/projects") },
+                { "@type": "ListItem", position: 2, name: project.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       <header className="container-page pt-s7 md:pt-s9">
         <nav aria-label="Breadcrumb" className="text-small text-ink-2">
           <ol className="flex flex-wrap gap-x-s2">
@@ -158,11 +191,22 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) return { title: "Project not found" };
-  return {
-    title: project.seoTitle ?? project.title,
-    description: project.seoDescription ?? project.summary ?? undefined,
-  };
+  if (!project) return { title: "Project not found", robots: { index: false } };
+  const og = project.ogMedia ?? null;
+  return pageMetadata({
+    // FR-093: at most 60 characters, cut at a word.
+    title: shorten(
+      project.seoTitle ??
+        (project.title.length + 29 <= 60 ? `${project.title}, case study by Haseeb Raza` : project.title),
+      60,
+    ),
+    description: project.seoDescription ?? project.summary ?? `A case study of ${project.title}.`,
+    path: `/projects/${project.slug}`,
+    type: "article",
+    images: og
+      ? [{ url: imageUrl(og.base, 1280), width: Math.min(og.width, 1280), height: Math.round((og.height * Math.min(og.width, 1280)) / og.width), alt: og.alt ?? project.title }]
+      : undefined,
+  });
 }
 
 export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
