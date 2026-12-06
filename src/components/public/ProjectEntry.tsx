@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MediaImage } from "@/components/public/CaseStudyBody";
 import { DiagramPlate } from "@/components/public/DiagramPlate";
 import { SpecBlock, type SpecItem } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
@@ -56,10 +57,13 @@ export function ProjectEntry({
       {/* The visual repeats the title link, so it is skipped by keyboard and screen readers. */}
       <Link href={href} tabIndex={-1} aria-hidden="true" className={cn("block min-w-0", visualColumns[layout])}>
         <DiagramPlate>
-          {/* Uploaded covers arrive with the admin media tab (Phase 5). */}
-          <div className={cn("flex items-center justify-center", layout === "compact" ? "aspect-4/3" : "aspect-16/10")}>
-            <Tbd className="text-small">Screenshot or diagram</Tbd>
-          </div>
+          {project.cover ? (
+            <MediaImage asset={project.cover} sizes="(min-width: 1024px) 560px, 100vw" />
+          ) : (
+            <div className={cn("flex items-center justify-center", layout === "compact" ? "aspect-4/3" : "aspect-16/10")}>
+              <Tbd className="text-small">Screenshot or diagram</Tbd>
+            </div>
+          )}
         </DiagramPlate>
       </Link>
       <div className={cn("flex min-w-0 flex-col gap-s4", textColumns[layout])}>

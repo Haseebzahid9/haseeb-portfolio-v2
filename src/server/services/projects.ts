@@ -1,7 +1,7 @@
 import "server-only";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Database } from "@/server/db/client";
-import { projects } from "@/server/db/schema";
+import { projects, projectSections } from "@/server/db/schema";
 import { NotFoundError, PublishBlockedError, ValidationError } from "@/server/errors";
 
 /**
@@ -52,13 +52,21 @@ export async function listAdminProjects(db: Database) {
 
 /**
  * Publishes or returns a project to draft (FR-066, FR-068). A project needs a title and a summary to go live.
- * The cover-image rule (FR-069) arrives with uploads. Unpublishing also removes it from the featured list.
+ * The checks are FR-069: a summary, a visible section and a cover image. Unpublishing also removes it from the featured list.
  */
 export async function setPublication(db: Database, id: string, target: "published" | "draft") {
   const [row] = await db.select().from(projects).where(eq(projects.id, id));
   if (!row) throw new NotFoundError("Project not found.");
-  if (target === "published" && !row.summary?.trim()) {
-    throw new PublishBlockedError([{ code: "MISSING_SUMMARY", message: "Add a summary." }]);
+  if (target === "published") {
+    const reasons: { code: string; message: string }[] = [];
+    if (!row.summary?.trim()) reasons.push({ code: "MISSING_SUMMARY", message: "Add a summary." });
+    const [{ visible }] = await db
+      .select({ visible: sql<number>`count(*)::int` })
+      .from(projectSections)
+      .where(and(eq(projectSections.projectId, id), eq(projectSections.isVisible, true)));
+    if (!visible) reasons.push({ code: "NO_SECTIONS", message: "Add at least one visible section." });
+    if (!row.coverMediaId) reasons.push({ code: "MISSING_COVER", message: "Upload a cover image." });
+    if (reasons.length) throw new PublishBlockedError(reasons);
   }
   await db
     .update(projects)

@@ -93,3 +93,59 @@ export const skillsPutSchema = z.object({
 });
 
 export const projectDeleteSchema = z.object({ confirmTitle: z.string() });
+
+/* ---------- Uploads (FR-064, FR-065, FR-090) ---------- */
+
+export const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+export const PDF_MAX_BYTES = 5 * 1024 * 1024;
+export const imageTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
+
+export const uploadRequestSchema = z.object({
+  purpose: z.enum(["project-media", "resume"]),
+  filename: z.string().trim().min(1).max(200),
+  contentType: z.string().max(100),
+  byteSize: z.number().int().positive(),
+});
+
+const mediaKindEnum = z.enum(["cover", "gallery", "diagram", "inline", "og"]);
+
+export const annotationSchema = z.object({
+  n: z.number().int().min(1).max(6),
+  x: z.number().min(0, "x must be between 0 and 1").max(1, "x must be between 0 and 1"),
+  y: z.number().min(0, "y must be between 0 and 1").max(1, "y must be between 0 and 1"),
+  note: z.string().trim().min(1, "Write the note.").max(300, "Keep notes under 300 characters."),
+});
+
+export const mediaCreateSchema = z
+  .object({
+    stagingPath: z.string().regex(/^uploads\/[0-9a-f-]{36}$/, "Upload the file first."),
+    kind: mediaKindEnum,
+    alt: optionalText(250, "The description"),
+    isDecorative: z.boolean().default(false),
+    caption: optionalText(300, "The caption"),
+  })
+  .refine((v) => v.isDecorative || (v.alt ?? "").length > 0, {
+    path: ["alt"],
+    message: "Describe the image, or mark it decorative.",
+  });
+
+export const mediaPatchSchema = z.object({
+  kind: mediaKindEnum.optional(),
+  alt: optionalText(250, "The description"),
+  isDecorative: z.boolean().optional(),
+  caption: optionalText(300, "The caption"),
+  longDescription: optionalText(4000, "The long description"),
+  annotations: z.array(annotationSchema).max(6, "Six notes at most.").optional(),
+  makeCover: z.boolean().optional(),
+});
+
+export const resumeCreateSchema = z.object({
+  stagingPath: z.string().regex(/^staging\/[0-9a-f-]{36}\.pdf$/, "Upload the file first."),
+  label: z.string().trim().min(1, "Enter a label.").max(80, "Keep the label under 80 characters."),
+  downloadFilename: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9._-]{1,100}\.pdf$/, "Use letters, numbers, dots, hyphens and end with .pdf")
+    .optional(),
+  makeCurrent: z.boolean().default(true),
+});

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson, useUnsavedGuard } from "@/components/admin/api";
 import { CheckboxField, FormMessage, SelectField } from "@/components/admin/FormControls";
+import { MediaManager, type AdminMedia } from "@/components/admin/MediaManager";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
 import { categoryLabels } from "@/lib/projects";
@@ -30,6 +31,8 @@ export type EditorProject = {
   publication: string;
   sections: { type: string; heading: string | null; bodyMd: string; isVisible: boolean }[];
   skillIds: string[];
+  coverMediaId: string | null;
+  media: AdminMedia[];
 };
 export type SkillGroupOption = { name: string; skills: { id: string; name: string }[] };
 
@@ -240,6 +243,13 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
           {sErr ? <FormMessage tone={sErr.tone}>{sErr.text}</FormMessage> : null}
         </div>
       </section>
+
+      <MediaManager
+        projectId={project.id}
+        media={project.media}
+        coverId={project.coverMediaId}
+        onStamp={(next) => next && setStamp(next)}
+      />
 
       <section aria-labelledby="tech-heading" className="flex flex-col gap-s4">
         <h2 id="tech-heading" className="text-heading">

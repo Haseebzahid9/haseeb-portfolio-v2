@@ -6,6 +6,7 @@ import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
 import { NotFoundError } from "@/server/errors";
 import { getAdminProject, listSkillsByCategory } from "@/server/services/admin-projects";
+import { listMedia } from "@/server/services/media";
 
 export const metadata = { title: "Edit project" };
 export const instant = false;
@@ -15,12 +16,13 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   const id = z.uuid().safeParse((await params).id);
   if (!id.success) notFound();
   const db = getDb();
-  const [project, skillGroups] = await Promise.all([
+  const [project, skillGroups, media] = await Promise.all([
     getAdminProject(db, id.data).catch((error) => {
       if (error instanceof NotFoundError) notFound();
       throw error;
     }),
     listSkillsByCategory(db),
+    listMedia(db, id.data),
   ]);
   return (
     <>
@@ -63,6 +65,19 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
             publication: project.publication,
             sections: project.sections.map((s) => ({ type: s.type, heading: s.heading, bodyMd: s.bodyMd, isVisible: s.isVisible })),
             skillIds: project.skillIds,
+            coverMediaId: project.coverMediaId,
+            media: media.map((m) => ({
+              id: m.id,
+              kind: m.kind,
+              storageBase: m.storageBase,
+              width: m.width,
+              height: m.height,
+              alt: m.alt,
+              isDecorative: m.isDecorative,
+              caption: m.caption,
+              longDescription: m.longDescription,
+              annotations: m.annotations as never,
+            })),
           }}
         />
       </div>

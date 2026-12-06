@@ -2,8 +2,10 @@ import "server-only";
 import { asc, eq, sql } from "drizzle-orm";
 import type { ProjectPatch } from "@/lib/schemas/admin";
 import type { Database } from "@/server/db/client";
-import { projectSections, projects, projectSkills, skillCategories, skills } from "@/server/db/schema";
+import { mediaWidths } from "@/lib/media";
+import { projectMedia, projectSections, projects, projectSkills, skillCategories, skills } from "@/server/db/schema";
 import { ConflictError, NotFoundError, ValidationError } from "@/server/errors";
+import { BUCKETS, getStorage } from "@/server/storage";
 
 export async function getAdminProject(db: Database, id: string) {
   const [row] = await db.select().from(projects).where(eq(projects.id, id));
@@ -143,6 +145,13 @@ export async function deleteProject(db: Database, id: string, confirmTitle: stri
   const [row] = await db.select({ title: projects.title, slug: projects.slug }).from(projects).where(eq(projects.id, id));
   if (!row) throw new NotFoundError("Project not found.");
   if (confirmTitle !== row.title) throw new ValidationError({ confirmTitle: "Type the project title exactly to delete it." });
+  const files = await db.select({ base: projectMedia.storageBase }).from(projectMedia).where(eq(projectMedia.projectId, id));
   await db.delete(projects).where(eq(projects.id, id));
+  // Stored derivatives go with the project, so deleted work leaves nothing public behind.
+  if (files.length) {
+    await getStorage()
+      .from(BUCKETS.media)
+      .remove(files.flatMap((f) => mediaWidths.map((w) => `${f.base}/${w}.webp`)));
+  }
   return { slug: row.slug };
 }

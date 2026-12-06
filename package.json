@@ -17,6 +17,7 @@
     "db:generate": "node --conditions=react-server ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
     "db:seed": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/seed.ts",
+    "storage:setup": "node --env-file-if-exists=.env.local --import tsx scripts/setup-storage.ts",
     "db:add-admin": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/add-admin.ts",
     "test:supabase": "vitest run --config vitest.supabase.config.ts",
     "test:e2e:supabase": "playwright test --config playwright.supabase.config.ts"
@@ -37,6 +38,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "shiki": "^4.6.0",
     "simple-icons": "^16.39.0",
     "unified": "^11.0.5",

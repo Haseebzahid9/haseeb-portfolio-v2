@@ -86,3 +86,15 @@ export class PublishBlockedError extends AppError {
     super(409, "PUBLISH_BLOCKED", "This project can't be published yet.", undefined, { reasons });
   }
 }
+
+export class PayloadTooLargeError extends AppError {
+  constructor(message = "This file is too large.") {
+    super(413, "PAYLOAD_TOO_LARGE", message);
+  }
+}
+
+export class UnsupportedMediaError extends AppError {
+  constructor(message = "This file type is not allowed.") {
+    super(415, "UNSUPPORTED_MEDIA_TYPE", message);
+  }
+}
