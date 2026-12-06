@@ -74,7 +74,7 @@ describe("public read models", () => {
     const settings = await readSettings(db);
     expect(settings.identity?.location).toBe("Lahore, Pakistan");
     expect(settings.identity?.roleStatement).toBe("I build full-stack applications, with a growing focus on AI and data science.");
-    expect(settings.contact).toEqual({ publicEmail: "haseebzahid4998@gmail.com" });
+    expect(settings.contact?.publicEmail).toBe("haseebzahid4998@gmail.com");`n    expect(settings.contact).not.toHaveProperty("notificationEmail");
     expect(settings.currently).toBeUndefined();
   });
 
