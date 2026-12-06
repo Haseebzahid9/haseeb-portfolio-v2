@@ -1,6 +1,6 @@
 # Haseeb Raza portfolio
 
-Specification: `docs/product-specification/`. Rules for contributors and Claude Code: `CLAUDE.md`. Phase prompts: `docs/PHASE_PROMPTS.md`.
+Specification: `docs/product-specification/`. Rules for contributors and Claude Code: `CLAUDE.md`.
 
 ## Setup
 

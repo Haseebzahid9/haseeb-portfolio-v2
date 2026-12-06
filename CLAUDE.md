@@ -6,7 +6,7 @@ Personal engineering portfolio for Haseeb Raza (CS student, FAST-NUCES Lahore). 
 
 The full specification is in `docs/product-specification/`. Read the relevant section before every task and cite requirement IDs (FR-xxx, NFR-xxx, SEC-xx) in plans, commits and PRs.
 
-- **`SPEC_ADDENDUM_01_CONTENT_MAP.md` overrides the other documents where they differ** (Projects naming, home sections, CV page, certificates, footer icons, everything editable in admin)
+- **`SPEC_ADDENDUM_02_REDESIGN.md` overrides everything** (v2 design, anti-vibe-coded rules in §2, project sheet, AI guide, analytics). Then `SPEC_ADDENDUM_01_CONTENT_MAP.md` overrides the original documents (Projects naming, home sections, CV page, certificates, footer icons, everything editable in admin)
 - What to build: `SRS.md` (FR/NFR), `PRD.md` §11 (MVP scope)
 - How it looks: `UI_UX_SPECIFICATION.md` (tokens §7, sections §8, layouts §9, restrictions §16, checklist §17)
 - How it is built: `SYSTEM_ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_SPECIFICATION.md`
@@ -17,7 +17,7 @@ If the spec is unclear or two documents disagree, stop and ask. Do not guess.
 
 ## Stack (do not add libraries without asking)
 
-Next.js 16.x App Router, React 19, TypeScript strict, Tailwind CSS v4 (tokens as CSS variables in `src/styles/tokens.css`), shadcn/ui for admin only, Lucide icons (UI_UX §7.5), Simple Icons for the GitHub mark only (it ships no LinkedIn mark, so LinkedIn uses a neutral icon with its label), pdfjs-dist on `/resume` (FR-116), @dnd-kit for drag reordering (FR-063), Supabase (Postgres, Auth, Storage) with `@supabase/ssr`, Drizzle ORM + drizzle-kit, Zod, `server-only`, Resend + React Email, Cloudflare Turnstile, sharp, unified/remark/rehype-sanitize/Shiki, Vitest, Playwright, axe-core, Lighthouse CI. Deployed on Vercel.
+Next.js 16.x App Router, React 19, TypeScript strict, Tailwind CSS v4 (tokens as CSS variables in `src/styles/tokens.css`), shadcn/ui for admin only (restyled: 2px radius, no shadows), motion, Phosphor Icons + Simple Icons (never Lucide), pdf.js, Gemini via provider adapter, Supabase (Postgres, Auth, Storage), Drizzle ORM + drizzle-kit, Zod, Resend + React Email, Cloudflare Turnstile, sharp, unified/remark/rehype-sanitize/Shiki, Vitest, Playwright, axe-core, Lighthouse CI. Deployed on Vercel.
 
 This Next.js version differs from older releases (Cache Components, `proxy.ts`, async request APIs). Before using a Next.js API, read the matching guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
@@ -33,7 +33,7 @@ Follow `SYSTEM_ARCHITECTURE.md` §4.2. Key rules:
 
 1. Never invent facts about Haseeb or his projects. No made-up metrics, users, dates, results, testimonials or screenshots. Use `[TBD]` placeholders that are visibly marked.
 2. No emojis anywhere: UI, copy, alt text, code comments, commit messages.
-3. Obey the design restrictions in `UI_UX_SPECIFICATION.md` §16 (no gradients, glows, skill bars, fake terminals, all-caps eyebrows, middle-dot meta strings, arrows appended to links, identical rounded cards, monospace labels).
+3. Obey the 30 anti-vibe-coded rules in `SPEC_ADDENDUM_02_REDESIGN.md` §2 (no gradients, shadows, blur, Lucide, bento grids, em dashes, hover movement, soft radius, sparkle icons; `npm run vibe-check` must pass) and the remaining restrictions in `UI_UX_SPECIFICATION.md` §16 (no gradients, glows, skill bars, fake terminals, all-caps eyebrows, middle-dot meta strings, arrows appended to links, identical rounded cards, monospace labels).
 4. Use design tokens only. No raw hex colours or arbitrary spacing values in components.
 5. Every admin page and admin route handler calls `requireAdmin()`. Never rely on `proxy.ts` alone. Mutations also call `assertSameOrigin()`.
 6. Validate every input with Zod on the server. Parameterised queries only (Drizzle). No raw HTML from Markdown.
@@ -60,7 +60,7 @@ npm run db:seed      # seed verified facts only
 - Start non-trivial tasks in plan mode. Plan lists: files to touch, requirement IDs covered, tests to add.
 - Work in small steps. After each step run lint, typecheck and tests, and fix failures before moving on.
 - For public UI, use the `frontend-design` skill and check the result against UI_UX §17.
-- Run the `web-design-guidelines` review at the end of Phases 3, 4 and 5 (ROADMAP §2), and the phase's testing checkpoint after every phase (ROADMAP §4).
+- At the end of each roadmap phase, run the `web-design-guidelines` review and the phase's testing checkpoint (ROADMAP §4).
 - Commit with conventional messages that reference IDs, e.g. `feat(contact): store and notify messages (FR-033-FR-037)`.
 
 ## Definition of done (every task)
