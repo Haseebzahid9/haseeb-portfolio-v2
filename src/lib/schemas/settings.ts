@@ -112,3 +112,19 @@ export const publicSettingSchemas = {
 export type PublicSettings = {
   [K in keyof typeof publicSettingSchemas]?: z.infer<(typeof publicSettingSchemas)[K]>;
 };
+
+/** The groups the admin can edit. The contact group also holds the private notification address (FR-036). */
+export const adminSettingSchemas = {
+  identity: identitySchema,
+  availability: availabilitySchema,
+  currently: currentlySchema,
+  contact: contactSchema.extend({ notificationEmail: z.email().max(254).optional() }),
+  social: socialSchema,
+  footer: footerSchema,
+  privacy: privacySchema,
+  colophon: colophonSchema,
+  system_messages: systemMessagesSchema,
+} as const;
+
+export type AdminSettingKey = keyof typeof adminSettingSchemas;
+export const adminSettingKeys = Object.keys(adminSettingSchemas) as AdminSettingKey[];

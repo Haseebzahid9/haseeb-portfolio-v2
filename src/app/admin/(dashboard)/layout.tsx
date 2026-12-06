@@ -17,6 +17,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
             ["/admin", "Dashboard"],
             ["/admin/projects", "Projects"],
             ["/admin/messages", "Messages"],
+            ["/admin/settings", "Settings"],
           ].map(([href, label]) => (
             <Link key={href} href={href} className="text-ink hover:underline">
               {label}

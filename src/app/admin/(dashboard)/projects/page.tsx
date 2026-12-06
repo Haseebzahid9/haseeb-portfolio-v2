@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewProjectForm } from "@/components/admin/NewProjectForm";
 import { RowActions } from "@/components/admin/RowActions";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
@@ -14,11 +15,18 @@ export default async function AdminProjectsPage() {
   return (
     <>
       <h1 className="text-title">Projects</h1>
-      <ul className="mt-s5 max-w-3xl divide-y divide-rule border-y border-rule">
+      <div className="mt-s5">
+        <NewProjectForm />
+      </div>
+      <ul className="mt-s6 max-w-3xl divide-y divide-rule border-y border-rule">
         {rows.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-s4 py-s3">
             <div className="min-w-0">
-              <p className="font-medium wrap-break-word">{p.title}</p>
+              <p className="font-medium wrap-break-word">
+                <Link href={`/admin/projects/${p.id}`} className="text-link">
+                  {p.title}
+                </Link>
+              </p>
               <p className="text-small text-ink-2">
                 {p.publication === "published" ? "Published" : p.publication === "draft" ? "Draft" : "Archived"}
                 {p.isFeatured ? ", featured" : ""}.{" "}

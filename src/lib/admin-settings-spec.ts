@@ -1,0 +1,127 @@
+import type { AdminSettingKey } from "@/lib/schemas/settings";
+
+/** What each settings group looks like in the form. Validation lives in the Zod schemas, not here. */
+export type FieldSpec =
+  | { name: string; label: string; kind: "text" | "textarea" | "email" | "url" | "month" | "number"; hint?: string }
+  | { name: string; label: string; kind: "select"; options: { value: string; label: string }[] }
+  | { name: string; label: string; kind: "checkbox" }
+  | { name: string; label: string; kind: "list"; max: number; itemLabel: string; fields: FieldSpec[] };
+
+export type GroupSpec = { title: string; intro: string; fields: FieldSpec[]; stampToday?: string };
+
+export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
+  identity: {
+    title: "Identity",
+    intro: "Your name, the hero statement and the About text.",
+    fields: [
+      { name: "displayName", label: "Display name", kind: "text" },
+      { name: "roleStatement", label: "Hero statement", kind: "text", hint: "Up to 160 characters." },
+      { name: "heroIntro", label: "Hero paragraph", kind: "textarea", hint: "Up to 400 characters." },
+      { name: "intro", label: "Home page About text", kind: "textarea", hint: "Up to 600 characters." },
+      { name: "bioMd", label: "Bio (About page)", kind: "textarea", hint: "Paragraphs separated by a blank line. Up to 4,000 characters." },
+      { name: "programme", label: "Programme", kind: "text" },
+      { name: "institution", label: "Institution", kind: "text" },
+      { name: "graduationYear", label: "Graduation year", kind: "number" },
+      { name: "location", label: "Location", kind: "text" },
+    ],
+  },
+  availability: {
+    title: "Availability",
+    intro: "What you are open to right now.",
+    fields: [
+      {
+        name: "state",
+        label: "Open to",
+        kind: "select",
+        options: [
+          { value: "internships", label: "Internships" },
+          { value: "junior", label: "Junior roles" },
+          { value: "freelance", label: "Freelance work" },
+          { value: "not_looking", label: "Not looking" },
+        ],
+      },
+      { name: "detail", label: "Detail", kind: "text", hint: "Up to 80 characters." },
+      { name: "availableFrom", label: "Available from", kind: "month", hint: "Format YYYY-MM, for example 2027-07." },
+    ],
+  },
+  currently: {
+    title: "Currently exploring",
+    intro: "Up to five things you are working on or learning now.",
+    stampToday: "updatedAt",
+    fields: [
+      {
+        name: "items",
+        label: "Items",
+        kind: "list",
+        max: 5,
+        itemLabel: "Item",
+        fields: [
+          { name: "text", label: "Text", kind: "text" },
+          { name: "url", label: "Link (optional)", kind: "url" },
+        ],
+      },
+    ],
+  },
+  contact: {
+    title: "Contact",
+    intro: "The public email, the private address that receives notifications, and the contact sentence.",
+    fields: [
+      { name: "publicEmail", label: "Public email", kind: "email" },
+      { name: "notificationEmail", label: "Notification email (private)", kind: "email", hint: "Never shown on the site." },
+      { name: "sentence", label: "Contact sentence", kind: "textarea", hint: "Up to 300 characters." },
+      { name: "replyTimeText", label: "Reply time", kind: "text", hint: "Shown after a message is sent." },
+    ],
+  },
+  social: {
+    title: "Social links",
+    intro: "Links shown in the hero, contact section and footer.",
+    fields: [
+      {
+        name: "items",
+        label: "Links",
+        kind: "list",
+        max: 10,
+        itemLabel: "Link",
+        fields: [
+          {
+            name: "platform",
+            label: "Platform",
+            kind: "select",
+            options: ["github", "linkedin", "email", "website", "x", "other"].map((v) => ({ value: v, label: v })),
+          },
+          { name: "label", label: "Label", kind: "text" },
+          { name: "url", label: "Address", kind: "text", hint: "https://… or mailto:…" },
+          { name: "visible", label: "Show on the site", kind: "checkbox" },
+        ],
+      },
+    ],
+  },
+  footer: {
+    title: "Footer",
+    intro: "The lines in the site footer.",
+    fields: [
+      { name: "roleLine", label: "Role line", kind: "text" },
+      { name: "locationLine", label: "Location line", kind: "text" },
+      { name: "showNav", label: "Show navigation links", kind: "checkbox" },
+      { name: "showCvLink", label: "Show the resume link", kind: "checkbox" },
+    ],
+  },
+  privacy: {
+    title: "Privacy note",
+    intro: "What the contact form stores and for how long.",
+    fields: [{ name: "contactNote", label: "Contact form note", kind: "textarea", hint: "Up to 600 characters." }],
+  },
+  colophon: {
+    title: "Colophon",
+    intro: "How this site is built.",
+    fields: [{ name: "bodyMd", label: "Text", kind: "textarea", hint: "Up to 2,000 characters." }],
+  },
+  system_messages: {
+    title: "System messages",
+    intro: "The short lines on the 404 and error pages.",
+    fields: [
+      { name: "notFound", label: "Page not found", kind: "text" },
+      { name: "error", label: "Something went wrong", kind: "text" },
+    ],
+  },
+};
