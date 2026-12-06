@@ -69,3 +69,19 @@ Open:
 - Secure Document Management System is still featured in the existing local database (position 2) although it has no media. Task 8 enforces that plates need media.
 - The CV PDF served at /resume still contains a phone number.
 - Demo video upload route and UI belong to Task 19; Task 2 only added the database kind.
+
+## Task 3 log
+
+Done:
+- scripts/vibe-check.ts and npm run vibe-check: style rules on code, copy rules on strings and JSX text, database text, package.json. Flags --no-db, --require-db, --rule, --json. Ignore comment `vibe-ignore: <reason>`. 9 tests. CI step added in report-only mode (remove continue-on-error in Task 14).
+- npm run shots extended with --pages, --widths, --viewport.
+- /dev/concepts (dev only, real database content): heroes A and B, plates 1 and 2, four display fonts with a switch for the heroes and plates. Two review rounds (audit/shots/t3-r1, t3-r2). Round 2 fixes: removed the repeated title from generated covers, shorter strip cover, smaller portrait on phones.
+- docs/design-direction-v2.md written.
+- google-fonts skill: added the missing src/google_fonts_mcp files; registry corrected.
+
+Recommendation: hero B, plate 1, Newsreader.
+
+Open:
+- npm run vibe-check reports 32 findings, all in v1 code (radius 14, lucide 8, shadow 4, check-icon 4, border-left 2). Tasks 5 and 6 clear them.
+- Portrait is a placeholder disc (portrait.jpg missing). Covers are generated navy panels.
+- Navy band tokens do not exist yet; concepts use ink as navy.

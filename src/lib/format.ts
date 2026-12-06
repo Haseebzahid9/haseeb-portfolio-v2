@@ -1,6 +1,7 @@
 import type { PublicSettings } from "@/lib/schemas/settings";
 
 /** A fact the owner has not supplied yet. Rendered visibly, never replaced by invented copy. */
+// vibe-ignore: internal marker; components turn it into nothing and never print it (Addendum 02 section 1)
 export const tbd = (what: string) => `[TBD] ${what}`;
 
 const MONTHS = [

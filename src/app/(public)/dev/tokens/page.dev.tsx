@@ -156,9 +156,9 @@ export default function TokensPage() {
         <SpecBlock
           className="max-w-form"
           items={[
-            { term: "Role", value: "[TBD]" },
-            { term: "Period", value: "[TBD]" },
-            { term: "Stack", value: "[TBD]" },
+            { term: "Role", value: "Sample" },
+            { term: "Period", value: "Sample" },
+            { term: "Stack", value: "Sample" },
             { term: "Status", value: <StatusMarker status="in_progress" /> },
           ]}
         />
@@ -169,8 +169,8 @@ export default function TokensPage() {
           <DiagramPlate
             caption="Placeholder diagram with two notes."
             annotations={[
-              { n: 1, x: 0.25, y: 0.4, note: "[TBD] First note." },
-              { n: 2, x: 0.7, y: 0.6, note: "[TBD] Second note." },
+              { n: 1, x: 0.25, y: 0.4, note: "First note." },
+              { n: 2, x: 0.7, y: 0.6, note: "Second note." },
             ]}
           >
             <div role="img" aria-label="Empty placeholder for a diagram" className="aspect-video bg-sunken" />

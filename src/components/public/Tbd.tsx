@@ -7,4 +7,5 @@ export function Tbd(_props: { children?: string; className?: string }) {
 }
 
 /** The value, or null when it is a placeholder marker, so callers can leave the row out. */
+// vibe-ignore: this only tests for the internal marker so the row can be left out; nothing is printed
 export const fact = (value: string): string | null => (value.startsWith("[TBD]") ? null : value);

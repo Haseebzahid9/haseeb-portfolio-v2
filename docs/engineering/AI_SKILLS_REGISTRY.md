@@ -25,7 +25,7 @@ Install method used for every copy: shallow `git clone --depth 1` into a scratch
 | Skill folder | Source | Purpose | Notes |
 |---|---|---|---|
 | `ui-ux-pro-max` | 1 | Searchable UX, palette, font and chart data for research and checks | Python 3 scripts. On this machine use `python`, not `python3`. Do not use `--persist` (it writes `design-system/`, which would compete with `docs/design-system.md`). Test folder removed. |
-| `google-fonts` | 2 | Display font candidates and type scales | Copied `SKILL.md`, `data/`, `references/`, `scripts/` only (about 1.2 MB). `showcase/` (17 MB), `src/`, `tests/` skipped. MCP server not installed. Fonts must still be loaded through `next/font` and must avoid the excluded list. |
+| `google-fonts` | 2 | Display font candidates and type scales | Copied `SKILL.md`, `data/`, `references/`, `scripts/` only (about 1.2 MB). `showcase/` (17 MB), `tests/` skipped. Later added `src/google_fonts_mcp/` (3 small files) because the scripts import it; run them with `python`, not `python3`, on Windows. MCP server not installed. Fonts must still be loaded through `next/font` and must avoid the excluded list. |
 | `frontend-design` | 3 | Distinctive visual direction for public UI | Already present. |
 | `webapp-testing` | 3 | Playwright helpers for local app checks | Already present. |
 | `vercel-react-best-practices` | 4 | React and Next.js performance rules | Folder named after its frontmatter name. |

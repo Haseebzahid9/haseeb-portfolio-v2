@@ -3,6 +3,11 @@
  *
  *   npm run shots -- <label>
  *
+ * Options after the label:
+ *   --pages /dev/concepts,/about    capture only these paths (default: the nine standard pages)
+ *   --widths 390,1440               capture only these widths (default: 390, 834, 1440)
+ *   --viewport                      first screen only, not the full page
+ *
  * Needs a running site (npm run dev, or npm run start after a build). The address comes from SHOTS_BASE_URL and
  * defaults to http://localhost:3000. Files go to audit/shots/<label>/<page>-<width>.png.
  *
@@ -16,7 +21,13 @@ import { chromium, type Page } from "@playwright/test";
 
 const baseUrl = (process.env.SHOTS_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const label = process.argv[2];
-const widths = [390, 834, 1440];
+const option = (name: string) => {
+  const at = process.argv.indexOf(`--${name}`);
+  return at > 0 ? process.argv[at + 1] : null;
+};
+const widths = (option("widths") ?? "390,834,1440").split(",").map(Number).filter((n) => n > 0);
+const onlyPages = option("pages")?.split(",").filter(Boolean) ?? null;
+const viewportOnly = process.argv.includes("--viewport");
 
 if (!label || !/^[\w.-]+$/.test(label)) {
   console.error("Usage: npm run shots -- <label>   (letters, digits, dot, dash, underscore)");
@@ -54,7 +65,7 @@ async function main() {
     await probe.context().close();
     if (!projectPath) console.warn("No project link found on /projects; skipping the project page.");
 
-    const pages: { name: string; url: string; admin?: boolean }[] = [
+    const standard: { name: string; url: string; admin?: boolean }[] = [
       { name: "home", url: "/" },
       { name: "projects", url: "/projects" },
       ...(projectPath ? [{ name: "project", url: projectPath }] : []),
@@ -65,6 +76,13 @@ async function main() {
       { name: "terms", url: "/terms" },
       { name: "admin", url: "/admin", admin: true },
     ];
+    const pages = onlyPages
+      ? onlyPages.map((raw) => {
+          // Git Bash on Windows rewrites a leading slash into a drive path, so the slash is optional here.
+          const url = `/${raw.replace(/^\/+/, "")}`;
+          return { name: url.replace(/^\/|\/$/g, "").replace(/[^\w-]+/g, "-") || "home", url, admin: false };
+        })
+      : standard;
 
     for (const width of widths) {
       const context = await browser.newContext({
@@ -86,7 +104,7 @@ async function main() {
         await page.waitForTimeout(800);
         const suffix = target.admin && !signedIn ? "-signed-out" : "";
         const file = path.join(out, `${target.name}${suffix}-${width}.png`);
-        await page.screenshot({ path: file, fullPage: true });
+        await page.screenshot({ path: file, fullPage: !viewportOnly });
         written.push(`${response.status()} ${file}`);
       }
       await context.close();
