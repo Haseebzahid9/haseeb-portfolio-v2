@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getDb, type Database } from "@/server/db/client";
 import { renderMarkdown, type ContentBlock } from "@/server/services/markdown";
+import * as cv from "@/server/cv-content";
 import * as read from "@/server/services/public-content";
 
 /**
@@ -11,8 +12,10 @@ import * as read from "@/server/services/public-content";
  * scripts/check-env.ts fails their build when DATABASE_URL is missing.
  * With a database configured, a failed read throws, so a stale page is kept rather than blanked.
  */
-function withDb<T>(query: (db: Database) => Promise<T>, empty: T): Promise<T> {
-  if (process.env.CONTENT_FALLBACK === "empty" || !process.env.DATABASE_URL) return Promise.resolve(empty);
+function withDb<T>(query: (db: Database) => Promise<T>, empty: T, fromCv: () => T = () => empty): Promise<T> {
+  if (process.env.CONTENT_FALLBACK === "empty") return Promise.resolve(empty);
+  // No database configured: show the content as the CV states it (src/server/cv-content.ts).
+  if (!process.env.DATABASE_URL || process.env.CONTENT_FALLBACK === "cv") return Promise.resolve(fromCv());
   return query(getDb());
 }
 
@@ -20,14 +23,14 @@ export async function getSettings() {
   "use cache";
   cacheTag("settings");
   cacheLife("hours");
-  return withDb(read.readSettings, {});
+  return withDb(read.readSettings, {}, () => cv.cvSettings);
 }
 
 export async function getProjects() {
   "use cache";
   cacheTag("projects", "skills");
   cacheLife("hours");
-  return withDb(read.listPublishedProjects, []);
+  return withDb(read.listPublishedProjects, [], cv.cvProjects);
 }
 
 export type CaseStudy = Omit<read.ProjectDetail, "sections"> & {
@@ -46,7 +49,7 @@ export async function getProject(slug: string): Promise<CaseStudy | null> {
   "use cache";
   cacheTag("projects", `project:${slug}`, "skills");
   cacheLife("hours");
-  const detail = await withDb((db) => read.readProject(db, slug), null);
+  const detail = await withDb((db) => read.readProject(db, slug), null, () => cv.cvProject(slug));
   return detail ? renderCaseStudy(detail) : null;
 }
 
@@ -60,26 +63,26 @@ export async function getExperience() {
   "use cache";
   cacheTag("experience", "skills");
   cacheLife("hours");
-  return withDb(read.listExperience, []);
+  return withDb(read.listExperience, [], () => cv.cvExperience);
 }
 
 export async function getEducation() {
   "use cache";
   cacheTag("education");
   cacheLife("hours");
-  return withDb(read.listEducation, []);
+  return withDb(read.listEducation, [], () => cv.cvEducation);
 }
 
 export async function getSkillGroups() {
   "use cache";
   cacheTag("skills", "projects");
   cacheLife("hours");
-  return withDb(read.listSkillGroups, []);
+  return withDb(read.listSkillGroups, [], cv.cvSkillGroups);
 }
 
 export async function getCertifications() {
   "use cache";
   cacheTag("certifications");
   cacheLife("hours");
-  return withDb(read.listCertifications, []);
+  return withDb(read.listCertifications, [], () => cv.cvCertificates);
 }
