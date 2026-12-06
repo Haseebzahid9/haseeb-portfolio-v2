@@ -16,6 +16,10 @@ async function AdminShell({ children }: { children: ReactNode }) {
           {[
             ["/admin", "Dashboard"],
             ["/admin/projects", "Projects"],
+            ["/admin/experience", "Experience"],
+            ["/admin/education", "Education"],
+            ["/admin/skills", "Skills"],
+            ["/admin/certificates", "Certificates"],
             ["/admin/messages", "Messages"],
             ["/admin/resume", "Resume"],
             ["/admin/settings", "Settings"],

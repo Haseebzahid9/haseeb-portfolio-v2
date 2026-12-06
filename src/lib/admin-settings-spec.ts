@@ -1,11 +1,17 @@
 import type { AdminSettingKey } from "@/lib/schemas/settings";
 
 /** What each settings group looks like in the form. Validation lives in the Zod schemas, not here. */
+type Common = { name: string; label: string; hint?: string; /** Hidden while this boolean field is true (FR-074). */ hideIf?: string };
+
 export type FieldSpec =
-  | { name: string; label: string; kind: "text" | "textarea" | "email" | "url" | "month" | "number"; hint?: string }
-  | { name: string; label: string; kind: "select"; options: { value: string; label: string }[] }
-  | { name: string; label: string; kind: "checkbox" }
-  | { name: string; label: string; kind: "list"; max: number; itemLabel: string; fields: FieldSpec[] };
+  | (Common & { kind: "text" | "textarea" | "email" | "url" | "month" | "number" })
+  | (Common & { kind: "select"; options: { value: string; label: string }[]; blank?: string })
+  | (Common & { kind: "checkbox" })
+  /** A list of short strings, one per line, such as coursework. */
+  | (Common & { kind: "lines" })
+  /** Technologies picked from the skills list. */
+  | (Common & { kind: "skills" })
+  | (Common & { kind: "list"; max: number; itemLabel: string; fields: FieldSpec[] });
 
 export type GroupSpec = { title: string; intro: string; fields: FieldSpec[]; stampToday?: string };
 

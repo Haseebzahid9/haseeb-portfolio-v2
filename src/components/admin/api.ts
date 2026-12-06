@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 export type SaveResult<T = Record<string, unknown>> =
   | { ok: true; data: T }
-  | { ok: false; message: string; fields: Record<string, string> };
+  | { ok: false; status: number; message: string; fields: Record<string, string>; details?: Record<string, unknown> };
 
 /** Sends JSON to the admin API and turns the error envelope into a message plus field errors. */
 export async function sendJson<T = Record<string, unknown>>(
@@ -20,16 +20,18 @@ export async function sendJson<T = Record<string, unknown>>(
     });
     const json = (await response.json().catch(() => null)) as {
       data?: T;
-      error?: { message?: string; fields?: Record<string, string>; details?: { reasons?: { message: string }[] } };
+      error?: { message?: string; fields?: Record<string, string>; details?: Record<string, unknown> };
     } | null;
     if (response.ok && json?.data) return { ok: true, data: json.data };
     return {
       ok: false,
+      status: response.status,
       message: json?.error?.message ?? "That did not work. Try again.",
       fields: json?.error?.fields ?? {},
+      details: json?.error?.details,
     };
   } catch {
-    return { ok: false, message: "Could not reach the server.", fields: {} };
+    return { ok: false, status: 0, message: "Could not reach the server.", fields: {} };
   }
 }
 

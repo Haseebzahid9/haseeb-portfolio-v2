@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson, useUnsavedGuard } from "@/components/admin/api";
-import { CheckboxField, FormMessage, SelectField } from "@/components/admin/FormControls";
+import { FormMessage } from "@/components/admin/FormControls";
+import { SpecFields } from "@/components/admin/SpecFields";
 import { Button } from "@/components/public/Button";
-import { Field, TextareaField } from "@/components/public/Field";
 import type { FieldSpec, GroupSpec } from "@/lib/admin-settings-spec";
 
 type Value = Record<string, unknown>;
@@ -27,90 +27,6 @@ function clean(fields: FieldSpec[], value: Value): Value {
     } else if (typeof raw === "string" && raw.trim() !== "") out[field.name] = raw.trim();
   }
   return out;
-}
-
-function Fields({
-  fields,
-  value,
-  onChange,
-  errors,
-  path,
-}: {
-  fields: FieldSpec[];
-  value: Value;
-  onChange: (next: Value) => void;
-  errors: Record<string, string>;
-  path: string;
-}) {
-  const set = (name: string, v: unknown) => onChange({ ...value, [name]: v });
-  return (
-    <>
-      {fields.map((field) => {
-        const here = path ? `${path}.${field.name}` : field.name;
-        const error = errors[here];
-        const current = value[field.name];
-        switch (field.kind) {
-          case "textarea":
-            return (
-              <TextareaField key={field.name} label={field.label} hint={field.hint} error={error} value={String(current ?? "")} onChange={(e) => set(field.name, e.target.value)} />
-            );
-          case "select":
-            return (
-              <SelectField key={field.name} label={field.label} options={field.options} error={error} value={String(current ?? field.options[0].value)} onChange={(v) => set(field.name, v)} />
-            );
-          case "checkbox":
-            return <CheckboxField key={field.name} label={field.label} checked={Boolean(current)} onChange={(v) => set(field.name, v)} />;
-          case "list": {
-            const rows = (current as Value[] | undefined) ?? [];
-            return (
-              <fieldset key={field.name} className="flex flex-col gap-s4">
-                <legend className="text-label font-medium text-ink">{field.label}</legend>
-                {rows.map((row, index) => (
-                  <div key={index} className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
-                    <p className="text-small font-medium">
-                      {field.itemLabel} {index + 1}
-                    </p>
-                    <Fields
-                      fields={field.fields}
-                      value={row}
-                      errors={errors}
-                      path={`${here}.${index}`}
-                      onChange={(next) => set(field.name, rows.map((r, i) => (i === index ? next : r)))}
-                    />
-                    <div>
-                      <Button variant="quiet" onClick={() => set(field.name, rows.filter((_, i) => i !== index))}>
-                        Remove {field.itemLabel.toLowerCase()} {index + 1}
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-                {rows.length < field.max ? (
-                  <div>
-                    <Button variant="secondary" onClick={() => set(field.name, [...rows, field.fields.some((f) => f.kind === "checkbox") ? { visible: true } : {}])}>
-                      Add {field.itemLabel.toLowerCase()}
-                    </Button>
-                  </div>
-                ) : null}
-                {errors[here] ? <FormMessage tone="error">{errors[here]}</FormMessage> : null}
-              </fieldset>
-            );
-          }
-          default:
-            return (
-              <Field
-                key={field.name}
-                label={field.label}
-                hint={field.hint}
-                error={error}
-                type={field.kind === "email" ? "email" : field.kind === "number" ? "number" : field.kind === "url" ? "url" : "text"}
-                value={String(current ?? "")}
-                onChange={(e) => set(field.name, e.target.value)}
-              />
-            );
-        }
-      })}
-    </>
-  );
 }
 
 /** Edits one settings group and saves it with PUT (FR-086 to FR-089). */
@@ -163,7 +79,7 @@ export function SettingsForm({
       }}
       className="flex max-w-form flex-col gap-s5"
     >
-      <Fields
+      <SpecFields
         fields={spec.fields}
         value={value}
         errors={errors}
