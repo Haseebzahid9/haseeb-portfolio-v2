@@ -1,3 +1,4 @@
+import { ContactForm } from "@/components/public/ContactForm";
 import { CopyEmail } from "@/components/public/CopyEmail";
 import { SocialLinks } from "@/components/public/SocialLinks";
 import { Tbd } from "@/components/public/Tbd";
@@ -6,7 +7,7 @@ import type { PublicSettings } from "@/lib/schemas/settings";
 
 /**
  * Contact, shared by the home page and /contact (FR-009, FR-119): channels on columns 1 to 5, the form on
- * 7 to 12. The form and its endpoint are built in Phase 6, so its place is marked until then.
+ * 7 to 12 (FR-031).
  */
 export function ContactSection({
   settings,
@@ -41,9 +42,9 @@ export function ContactSection({
             </p>
           ) : null}
         </div>
-        <p className="max-w-form lg:col-span-6 lg:col-start-7">
-          <Tbd>The message form is not available yet. Please use email</Tbd>
-        </p>
+        <div className="min-w-0 lg:col-span-6 lg:col-start-7">
+          <ContactForm email={contact?.publicEmail} replyTimeText={contact?.replyTimeText} />
+        </div>
       </div>
     </section>
   );

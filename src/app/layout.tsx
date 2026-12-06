@@ -18,6 +18,7 @@ const jetbrains = JetBrains_Mono({
 
 // Title and description use only facts verified in RESEARCH_REFERENCES section 1.
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Haseeb Raza", template: "%s | Haseeb Raza" },
   description: "Computer science student at FAST-NUCES in Lahore.",
 };

@@ -14,6 +14,11 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().min(1).startsWith("postgres"),
   IP_HASH_SALT: z.string().min(16),
   CRON_SECRET: z.string().min(16),
+  // Phase 6. Optional so the site runs without them: no Turnstile key skips the check outside production,
+  // and no Resend key leaves the notification marked failed while the message is still stored (FR-037).
+  TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  NOTIFY_FROM_EMAIL: z.string().min(3).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
