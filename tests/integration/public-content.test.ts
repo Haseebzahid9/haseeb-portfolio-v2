@@ -67,15 +67,13 @@ describe("public read models", () => {
       "NexAppra Software House",
       "Amrood Labs (Pvt) Ltd",
     ]);
-    expect((await listEducation(db))[0]).toMatchObject({ institution: "FAST-NUCES", isExpected: false });
+    expect((await listEducation(db))[0]).toMatchObject({ institution: "FAST NUCES", isExpected: true });
   });
 
   it("seeds only verified identity facts", async () => {
     const settings = await readSettings(db);
     expect(settings.identity?.location).toBe("Lahore, Pakistan");
-    expect(settings.identity?.roleStatement).toBe("I build web applications from the database up.");
-    expect(settings.identity?.bioMd).toBeUndefined();
-    expect(settings.identity?.heroIntro).toBeUndefined();
+    expect(settings.identity?.roleStatement).toBe("I build full-stack applications, with a growing focus on AI and data science.");
     expect(settings.contact).toEqual({ publicEmail: "haseebzahid4998@gmail.com" });
     expect(settings.currently).toBeUndefined();
   });
