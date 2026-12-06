@@ -12,7 +12,9 @@ if (!url) {
 
 const client = postgres(url, { max: 1 });
 const db = drizzle(client, { schema });
-runSeed(db as never)
+// --refresh-drafts: update settings groups that are still flagged needs_review (never ones the owner confirmed).
+const refreshDrafts = process.argv.includes("--refresh-drafts");
+runSeed(db as never, { refreshDrafts })
   .then((result) => console.log(`Seed complete: ${result.categories} categories, ${result.skills} skills.`))
   .catch((error) => {
     console.error(error instanceof Error ? error.message : error);

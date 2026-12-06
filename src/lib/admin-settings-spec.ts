@@ -113,9 +113,33 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
     ],
   },
   privacy: {
-    title: "Privacy note",
-    intro: "What the contact form stores and for how long.",
-    fields: [{ name: "contactNote", label: "Contact form note", kind: "textarea", hint: "Up to 600 characters." }],
+    title: "Privacy",
+    intro: "The privacy page and the short note beside the contact form.",
+    stampToday: "updatedAt",
+    fields: [
+      { name: "contactNote", label: "Contact form note", kind: "textarea", hint: "Up to 600 characters." },
+      { name: "bodyMd", label: "Privacy page (Markdown)", kind: "textarea", hint: "Up to 12,000 characters." },
+    ],
+  },
+  terms: {
+    title: "Terms",
+    intro: "The terms page.",
+    stampToday: "updatedAt",
+    fields: [{ name: "bodyMd", label: "Terms page (Markdown)", kind: "textarea", hint: "Up to 12,000 characters." }],
+  },
+  hero_labels: {
+    title: "Hero labels",
+    intro: "The short labels that point to the portrait.",
+    fields: [
+      {
+        name: "items",
+        label: "Labels",
+        kind: "list",
+        max: 4,
+        itemLabel: "Label",
+        fields: [{ name: "text", label: "Text", kind: "text" }],
+      },
+    ],
   },
   colophon: {
     title: "Colophon",

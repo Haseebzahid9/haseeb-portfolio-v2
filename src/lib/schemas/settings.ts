@@ -92,8 +92,12 @@ export const homeSectionsSchema = z.object({
 });
 
 export const systemMessagesSchema = z.object({ notFound: text(120), error: text(120) });
-export const privacySchema = z.object({ contactNote: text(600) });
+/** The privacy page (Markdown) and the short note shown beside the contact form. */
+export const privacySchema = z.object({ contactNote: text(600), bodyMd: text(12000), updatedAt: z.iso.date().optional() });
+export const termsSchema = z.object({ bodyMd: text(12000), updatedAt: z.iso.date().optional() });
 export const colophonSchema = z.object({ bodyMd: text(2000) });
+/** The leader-line labels around the portrait (Addendum 02 section 5.3). */
+export const heroLabelsSchema = z.object({ items: z.array(z.object({ text: z.string().trim().min(1).max(60) })).max(4) });
 
 export const publicSettingSchemas = {
   identity: identitySchema,
@@ -106,6 +110,8 @@ export const publicSettingSchemas = {
   home_sections: homeSectionsSchema,
   system_messages: systemMessagesSchema,
   privacy: privacySchema,
+  terms: termsSchema,
+  hero_labels: heroLabelsSchema,
   colophon: colophonSchema,
 } as const;
 
@@ -122,6 +128,8 @@ export const adminSettingSchemas = {
   social: socialSchema,
   footer: footerSchema,
   privacy: privacySchema,
+  terms: termsSchema,
+  hero_labels: heroLabelsSchema,
   colophon: colophonSchema,
   system_messages: systemMessagesSchema,
 } as const;

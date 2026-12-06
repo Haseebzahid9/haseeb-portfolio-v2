@@ -57,7 +57,16 @@ export const sectionType = pgEnum("section_type", [
   "gallery",
   "custom",
 ]);
-export const mediaKind = pgEnum("media_kind", ["cover", "gallery", "diagram", "inline", "og"]);
+// demo_video and fullpage_screenshot: Addendum 02 section 5.4 (the sheet shows the screenshot scrolling in a browser frame).
+export const mediaKind = pgEnum("media_kind", [
+  "cover",
+  "gallery",
+  "diagram",
+  "inline",
+  "og",
+  "demo_video",
+  "fullpage_screenshot",
+]);
 export const employmentType = pgEnum("employment_type", [
   "internship",
   "part_time",
@@ -96,6 +105,8 @@ export const settingKeys = [
   "footer",
   "system_messages",
   "privacy",
+  "terms",
+  "hero_labels",
 ] as const;
 
 const slugPattern = sql.raw(`'^[a-z0-9]+(-[a-z0-9]+)*$'`);
@@ -135,6 +146,8 @@ export const projects = pgTable(
     showInOtherWork: boolean("show_in_other_work").notNull().default(false),
     otherWorkLine: text("other_work_line"),
     isFeatured: boolean("is_featured").notNull().default(false),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
     featuredOrder: smallint("featured_order"),
     sortOrder: integer("sort_order").notNull().default(0),
     coverMediaId: uuid("cover_media_id"), // deferrable FK to project_media in the hand-written migration
@@ -162,7 +175,7 @@ export const projects = pgTable(
     check("projects_links_note_length", sql`${t.linksNote} is null or char_length(${t.linksNote}) <= 200`),
     check(
       "projects_featured_order_rule",
-      sql`(${t.isFeatured} and ${t.featuredOrder} between 1 and 4) or (not ${t.isFeatured} and ${t.featuredOrder} is null)`,
+      sql`(${t.isFeatured} and ${t.featuredOrder} between 1 and 2) or (not ${t.isFeatured} and ${t.featuredOrder} is null)`,
     ),
     check("projects_seo_title_length", sql`${t.seoTitle} is null or char_length(${t.seoTitle}) <= 60`),
     check(
@@ -225,8 +238,15 @@ export const projectMedia = pgTable(
   },
   (t) => [
     check("project_media_width_range", sql`${t.width} > 0 and ${t.width} <= 6000`),
-    check("project_media_height_range", sql`${t.height} > 0 and ${t.height} <= 6000`),
-    check("project_media_byte_size", sql`${t.byteSize} <= 8388608`),
+    // Full-page screenshots are tall; demo videos are larger than images.
+    check(
+      "project_media_height_range",
+      sql`${t.height} > 0 and (${t.height} <= 6000 or (${t.kind}::text = 'fullpage_screenshot' and ${t.height} <= 16383))`,
+    ),
+    check(
+      "project_media_byte_size",
+      sql`${t.byteSize} <= 8388608 or (${t.kind}::text = 'demo_video' and ${t.byteSize} <= 52428800)`,
+    ),
     check("project_media_alt_length", sql`${t.alt} is null or char_length(${t.alt}) <= 250`),
     check("project_media_alt_required", sql`${t.isDecorative} or ${t.alt} is not null`),
     check("project_media_caption_length", sql`${t.caption} is null or char_length(${t.caption}) <= 300`),
@@ -291,6 +311,8 @@ export const skills = pgTable(
     url: text("url"),
     sortOrder: integer("sort_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
   },
   (t) => [
     check("skills_name_length", sql`char_length(${t.name}) <= 60`),
@@ -333,6 +355,8 @@ export const experience = pgTable(
     descriptionMd: text("description_md").notNull().default(""),
     sortOrder: integer("sort_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -382,6 +406,8 @@ export const education = pgTable(
     descriptionMd: text("description_md").notNull().default(""),
     sortOrder: integer("sort_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -437,6 +463,8 @@ export const siteSettings = pgTable(
   {
     key: text("key").primaryKey(),
     value: jsonb("value").notNull(),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
     updatedAt: updatedAt(),
     updatedBy: uuid("updated_by").references(() => adminUsers.userId, { onDelete: "set null" }),
   },
@@ -503,6 +531,8 @@ export const certifications = pgTable(
     imageAlt: text("image_alt"),
     sortOrder: integer("sort_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),
+    // Drafted content stays flagged until the owner has read and confirmed it (Addendum 02 section 9).
+    needsReview: boolean("needs_review").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

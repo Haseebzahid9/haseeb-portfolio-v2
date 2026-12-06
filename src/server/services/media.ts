@@ -78,7 +78,14 @@ export async function addMedia(db: Database, projectId: string, input: MediaInpu
   const width = swap ? meta.height : meta.width;
   const height = swap ? meta.width : meta.height;
   if (!width || !height) throw new UnsupportedMediaError("This image could not be read.");
-  if (Math.max(width, height) > 6000) throw new ValidationError({ file: "Images can be 6000 pixels on the longest side at most." });
+  // A full-page screenshot is tall: its height may reach the WebP limit, its width stays within 6000.
+  const tall = input.kind === "fullpage_screenshot";
+  if (tall ? width > 6000 || height > 16_383 : Math.max(width, height) > 6000)
+    throw new ValidationError({
+      file: tall
+        ? "A full-page screenshot can be 6000 pixels wide and 16383 pixels high at most."
+        : "Images can be 6000 pixels on the longest side at most.",
+    });
 
   const mediaId = randomUUID();
   const base = `projects/${projectId}/${mediaId}`;
@@ -109,7 +116,7 @@ export async function addMedia(db: Database, projectId: string, input: MediaInpu
     })
     .returning();
   let projectUpdatedAt: string | null = null;
-  if (input.kind === "cover" || (!project.cover && input.kind !== "og")) {
+  if (input.kind === "cover" || (!project.cover && input.kind !== "og" && input.kind !== "fullpage_screenshot")) {
     const [p] = await db.update(projects).set({ coverMediaId: mediaId, updatedAt: new Date() }).where(eq(projects.id, projectId)).returning({ u: projects.updatedAt });
     projectUpdatedAt = p.u.toISOString();
   }

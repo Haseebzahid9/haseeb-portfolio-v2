@@ -9,11 +9,18 @@ import {
   experienceSkills,
   projects,
   projectSections,
+  siteSettings,
   skillCategories,
   skills,
 } from "@/server/db/schema";
 import { runSeed } from "@/server/db/seed";
-import { educationSeed, experienceSeed, projectsSeed, skillCategoriesSeed } from "@/server/db/seed-data";
+import {
+  educationSeed,
+  experienceSeed,
+  projectsSeed,
+  settingsSeed,
+  skillCategoriesSeed,
+} from "@/server/db/seed-data";
 import { RateLimitError, ValidationError } from "@/server/errors";
 import { addAdmin, findAdminByUserId } from "@/server/services/admin-users";
 import { setFeaturedProjects } from "@/server/services/projects";
@@ -110,7 +117,7 @@ describe("seed (verified facts only)", () => {
 
   it("publishes the CV projects and leaves unconfirmed facts empty", async () => {
     const rows = await db.select().from(projects).where(eq(projects.publication, "published"));
-    expect(rows.map((p) => p.title).sort()).toEqual(projectsSeed.map((p) => p.title).sort());
+    expect(rows.map((p) => p.title).sort()).toEqual(projectsSeed.filter((p) => !p.draft).map((p) => p.title).sort());
     for (const p of rows) {
       expect(p.summary).not.toBeNull();
       expect(p.status).toBeNull();
@@ -131,6 +138,84 @@ describe("seed (verified facts only)", () => {
   });
 });
 
+describe("seed drafts (Addendum 02 sections 5.4 and 9)", () => {
+  it("flags every drafted row as needing review", async () => {
+    for (const [name, table] of [
+      ["skills", skills],
+      ["education", education],
+      ["experience", experience],
+      ["certifications", certifications],
+      ["projects", projects],
+      ["site_settings", siteSettings],
+    ] as const) {
+      const rows = await db.select({ flag: table.needsReview }).from(table);
+      expect(rows.length, name).toBeGreaterThan(0);
+      expect(rows.every((r) => r.flag), name).toBe(true);
+    }
+  });
+
+  it("seeds at most two featured plates, numbered 1 and 2", async () => {
+    const featured = await db.select().from(projects).where(eq(projects.isFeatured, true));
+    expect(featured.length).toBeLessThanOrEqual(2);
+    expect(featured.map((p) => p.featuredOrder).sort()).toEqual([1, 2].slice(0, featured.length));
+  });
+
+  it("lists the small GitHub projects as other work, without links nobody confirmed", async () => {
+    const rows = await db.select().from(projects).where(eq(projects.showInOtherWork, true));
+    expect(rows).toHaveLength(8);
+    for (const p of rows) {
+      expect(p.otherWorkLine, p.slug).toBeTruthy();
+      expect(p.otherWorkLine!.length).toBeLessThanOrEqual(140);
+      expect(p.repoUrl).toBeNull();
+      expect(p.isFeatured).toBe(false);
+    }
+  });
+
+  it("keeps the NexAppra website out of the public list until permission is confirmed", async () => {
+    const [row] = await db.select().from(projects).where(eq(projects.slug, "nexappra-software-house-website"));
+    expect(row.publication).toBe("draft");
+    expect(row.publishedAt).toBeNull();
+  });
+
+  it("stores the confirmed hero statement, hero labels, privacy and terms", async () => {
+    const value = async (key: string) =>
+      (await db.select().from(siteSettings).where(eq(siteSettings.key, key)))[0]?.value as Record<string, unknown>;
+    expect((await value("identity")).roleStatement).toBe("I build web applications from the database up.");
+    expect(((await value("hero_labels")).items as unknown[]).length).toBe(2);
+    expect(String((await value("privacy")).bodyMd)).toContain("Cloudflare Turnstile");
+    expect(String((await value("terms")).bodyMd)).toContain("No warranty");
+  });
+
+  it("writes drafts in the house voice: no em dashes, emojis, exclamation marks or banned words", () => {
+    const banned =
+      /(passionate|innovative|cutting-edge|seamless|leverage|robust|crafting|journey|unlock|elevate|delve|empower|world-class)/i;
+    const texts = JSON.stringify([settingsSeed, projectsSeed]);
+    // Written with code points so this file itself holds no dash or emoji character.
+    const dashes = new RegExp(`[${String.fromCharCode(0x2014, 0x2013)}]`);
+    const emoji = new RegExp(`${String.fromCharCode(0x5c)}p{Extended_Pictographic}`, "u");
+    expect(texts).not.toMatch(dashes);
+    expect(texts).not.toMatch(emoji);
+    expect(texts).not.toContain("!");
+    expect(texts).not.toMatch(banned);
+    expect(texts).not.toContain("[TBD]");
+    expect(texts).not.toContain("FAST NUCES");
+  });
+
+  it("refreshes a flagged settings group only when asked, and never a confirmed one", async () => {
+    const identity = () => db.select().from(siteSettings).where(eq(siteSettings.key, "identity"));
+    const stale = { displayName: "Haseeb Raza", roleStatement: "Old statement." };
+    await db.update(siteSettings).set({ value: stale }).where(eq(siteSettings.key, "identity"));
+    await runSeed(db);
+    expect((await identity())[0].value).toEqual(stale);
+    await db.update(siteSettings).set({ needsReview: false }).where(eq(siteSettings.key, "identity"));
+    await runSeed(db, { refreshDrafts: true });
+    expect((await identity())[0].value).toEqual(stale);
+    await db.update(siteSettings).set({ needsReview: true }).where(eq(siteSettings.key, "identity"));
+    await runSeed(db, { refreshDrafts: true });
+    expect((await identity())[0].value).toMatchObject({ roleStatement: "I build web applications from the database up." });
+  });
+});
+
 describe("featured projects (FR-070)", () => {
   let ids: string[] = [];
   beforeAll(async () => {
@@ -144,19 +229,19 @@ describe("featured projects (FR-070)", () => {
     );
 
   it("sets positions in the given order", async () => {
-    await setFeaturedProjects(db, [ids[0], ids[1], ids[2]]);
-    expect(await order()).toEqual([ids[0], ids[1], ids[2]]);
+    await setFeaturedProjects(db, [ids[0], ids[1]]);
+    expect(await order()).toEqual([ids[0], ids[1]]);
   });
 
   it("swaps and reorders without tripping the unique index", async () => {
-    await setFeaturedProjects(db, [ids[2], ids[1], ids[0]]);
-    expect(await order()).toEqual([ids[2], ids[1], ids[0]]);
+    await setFeaturedProjects(db, [ids[1], ids[0]]);
+    expect(await order()).toEqual([ids[1], ids[0]]);
     await setFeaturedProjects(db, [ids[1], ids[3]]);
     expect(await order()).toEqual([ids[1], ids[3]]);
   });
 
-  it("rejects more than 4, duplicates and unpublished projects, leaving the list unchanged", async () => {
-    await expect(setFeaturedProjects(db, [...ids, ids[0]])).rejects.toBeInstanceOf(ValidationError);
+  it("rejects more than 2, duplicates and unpublished projects, leaving the list unchanged", async () => {
+    await expect(setFeaturedProjects(db, [ids[0], ids[1], ids[2]])).rejects.toBeInstanceOf(ValidationError);
     await expect(setFeaturedProjects(db, [ids[0], ids[0]])).rejects.toBeInstanceOf(ValidationError);
     await db.update(projects).set({ publication: "draft" }).where(eq(projects.id, ids[2]));
     await expect(setFeaturedProjects(db, [ids[2]])).rejects.toMatchObject({ code: "VALIDATION_FAILED" });

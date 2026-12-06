@@ -11,7 +11,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 ## Tasks
 
 - [x] 1 Clean the project, screenshot loop (knip skipped by owner; stray audit files removed)
-- [ ] 2 Real draft content and media fields
+- [x] 2 Real draft content and media fields
 - [ ] 3 Design direction, vibe check, concepts (LOOP)
 - [ ] 4 H logo and brand assets
 - [ ] 5 Design system v2
@@ -49,3 +49,23 @@ Open:
 - Plates show empty media boxes and the hero headline is 4 lines at 1440 px (Tasks 7 and 8).
 
 Checks: lint 0 errors (1 warning, Tbd.tsx unused _props), typecheck pass, npm test 139 of 139 pass.
+
+## Task 2 log
+
+Done:
+- Migration drizzle/0005_v2_review_media_settings.sql: needs_review (default false, backfilled true for everything drafted so far) on projects, experience, education, skills, certifications, site_settings; media kinds demo_video and fullpage_screenshot (screenshot height up to 16383, the WebP limit; video up to 50 MiB); featured_order limited to 1 and 2; settings keys terms and hero_labels; FAST NUCES corrected to FAST-NUCES in stored data.
+- Settings shapes: privacy now holds contactNote, bodyMd, updatedAt; terms and hero_labels added with admin form specs.
+- Seed: every row it writes is flagged needs_review. > haseeb-portfolio@0.1.0 db:seed
+> node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/seed.ts --refresh-drafts
+Seed complete: 9 categories, 61 skills. updates settings groups that are still flagged and never a confirmed one.
+- Draft content: confirmed hero statement, hero intro, hero labels, colophon, privacy and terms drafts, 8 Other work entries (GitHub profile facts), NexAppra website as an unpublished draft. Local database migrated and seeded.
+- Upload pipeline accepts tall full-page screenshots (not used as covers). Featured limit is 2 in the service, selection helper and tests.
+- content/DRAFT_CONTENT_REVIEW.md written (generated from the seed content).
+- Tests: 149 of 149 pass (new: media limits, setting keys, needs_review columns, seed draft rules, refresh behaviour, house-voice check on drafts).
+
+Open:
+- No images or videos exist in content/assets (only the CV), so nothing was imported through the upload pipeline.
+- Currently building left empty (no source). RAG Document Assistant not created (no source).
+- Secure Document Management System is still featured in the existing local database (position 2) although it has no media. Task 8 enforces that plates need media.
+- The CV PDF served at /resume still contains a phone number.
+- Demo video upload route and UI belong to Task 19; Task 2 only added the database kind.

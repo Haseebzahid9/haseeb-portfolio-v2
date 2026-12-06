@@ -96,11 +96,11 @@ describe("constraints", () => {
     await expect(pg.exec(addProject("banking-management-system"))).rejects.toThrow(/unique/i);
   });
 
-  it("allow at most four featured positions and no duplicates (FR-070)", async () => {
-    for (let i = 1; i <= 4; i++) {
+  it("allow at most two featured positions and no duplicates (FR-070, Addendum 02 section 5.4)", async () => {
+    for (let i = 1; i <= 2; i++) {
       await pg.exec(addProject(`featured-${i}`, ", is_featured, featured_order", `, true, ${i}`));
     }
-    await expect(pg.exec(addProject("featured-5", ", is_featured, featured_order", ", true, 5"))).rejects.toThrow(
+    await expect(pg.exec(addProject("featured-3", ", is_featured, featured_order", ", true, 3"))).rejects.toThrow(
       /featured_order_rule/,
     );
     await expect(pg.exec(addProject("featured-dup", ", is_featured, featured_order", ", true, 2"))).rejects.toThrow(
@@ -120,6 +120,35 @@ describe("constraints", () => {
     await pg.exec(insert(", alt", ", 'Schema of the banking database'"));
     await pg.exec(insert(", is_decorative", ", true"));
     await expect(pg.exec(insert(", is_decorative", ", true", 7000))).rejects.toThrow(/width_range/);
+  });
+
+  it("allow tall full-page screenshots and demo videos, and nothing else that large", async () => {
+    const { rows } = await pg.query<{ id: string }>("SELECT id FROM projects WHERE slug = 'banking-management-system'");
+    const id = rows[0].id;
+    const insert = (kind: string, height: number, bytes: number) =>
+      `INSERT INTO project_media (project_id, kind, storage_base, width, height, byte_size, alt) VALUES ('${id}', '${kind}', 'p/y', 1440, ${height}, ${bytes}, 'Alt text')`;
+    await pg.exec(insert("fullpage_screenshot", 12000, 2_000_000));
+    await pg.exec(insert("demo_video", 720, 30_000_000));
+    await expect(pg.exec(insert("fullpage_screenshot", 16500, 2_000_000))).rejects.toThrow(/height_range/);
+    await expect(pg.exec(insert("diagram", 12000, 2_000_000))).rejects.toThrow(/height_range/);
+    await expect(pg.exec(insert("diagram", 700, 30_000_000))).rejects.toThrow(/byte_size/);
+    await expect(pg.exec(insert("demo_video", 720, 60_000_000))).rejects.toThrow(/byte_size/);
+  });
+
+  it("accept the privacy, terms and hero label settings and reject unknown keys", async () => {
+    for (const key of ["privacy", "terms", "hero_labels"]) {
+      await pg.exec(`INSERT INTO site_settings (key, value) VALUES ('${key}', '{}')`);
+    }
+    await expect(pg.exec("INSERT INTO site_settings (key, value) VALUES ('made_up', '{}')")).rejects.toThrow(/key_list/);
+  });
+
+  it("carry a needs_review flag that defaults to false on every content table", async () => {
+    for (const table of ["projects", "experience", "education", "skills", "certifications", "site_settings"]) {
+      const { rows } = await pg.query<{ column_default: string; is_nullable: string }>(
+        `SELECT column_default, is_nullable FROM information_schema.columns WHERE table_name = '${table}' AND column_name = 'needs_review'`,
+      );
+      expect(rows, table).toEqual([{ column_default: "false", is_nullable: "NO" }]);
+    }
   });
 
   it("allow only one current resume (FR-091)", async () => {

@@ -71,6 +71,10 @@ export type CvProject = {
   overview: string;
   points: string[];
   results?: string;
+  /** Shown in the "Other work" list with this one line (Addendum 01 section 9) instead of as a case study. */
+  otherWorkLine?: string;
+  /** Kept out of the public site until the owner confirms it. */
+  draft?: boolean;
 };
 
 export const projectsCv: CvProject[] = [
@@ -116,7 +120,7 @@ export const projectsCv: CvProject[] = [
     category: "ai",
     summary:
       "A data science project that predicts used car prices in Pakistan from about 90,000 PakWheels listings.",
-    featured: true,
+    featured: false,
     tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "TF-IDF", "Matplotlib", "Seaborn"],
     overview:
       "I analysed approximately 90,000 PakWheels listings to predict used car prices in Pakistan. The work included data cleaning, feature engineering and TF-IDF analysis.",
@@ -133,7 +137,7 @@ export const projectsCv: CvProject[] = [
     category: "ai",
     summary:
       "A full-stack application that analyses GitHub repositories with the GitHub API and the Google Gemini API.",
-    featured: true,
+    featured: false,
     tech: ["React.js", "FastAPI", "Google Gemini", "GitHub API", "SQLite"],
     overview:
       "A full-stack AI-powered application built with React.js and FastAPI. It integrates the Google Gemini API and the GitHub API to analyse repositories.",
@@ -194,6 +198,108 @@ export const projectsCv: CvProject[] = [
       "Stored procedures and triggers for deposits, withdrawals, automatic balance updates and transaction tracking",
     ],
   },
+  // Small GitHub projects for the "Other work" list. Facts: the GitHub profile as read on 2026-12 (RESEARCH_REFERENCES 1.2).
+  // Repository links stay empty until the owner confirms the exact repository names.
+  {
+    slug: "sudoku-in-cpp",
+    title: "Sudoku in C++",
+    category: "game",
+    summary: "A Sudoku program written in C++.",
+    featured: false,
+    tech: ["C++"],
+    overview: "A Sudoku program written in C++.",
+    points: [],
+    otherWorkLine: "A Sudoku program written in C++.",
+  },
+  {
+    slug: "dynamic-word-search",
+    title: "Dynamic Word Search",
+    category: "game",
+    summary: "A two-dimensional word guess game written in C++.",
+    featured: false,
+    tech: ["C++"],
+    overview: "A two-dimensional word guess game written in C++.",
+    points: [],
+    otherWorkLine: "A two-dimensional word guess game written in C++.",
+  },
+  {
+    slug: "ping-pong-in-assembly",
+    title: "Ping pong in assembly language",
+    category: "game",
+    summary: "A ping pong game written in assembly language.",
+    featured: false,
+    tech: [],
+    overview: "A ping pong game written in assembly language.",
+    points: [],
+    otherWorkLine: "A ping pong game written in assembly language.",
+  },
+  {
+    slug: "tic-tac-toe-ai",
+    title: "Tic-Tac-Toe AI",
+    category: "ai",
+    summary: "A Tic-Tac-Toe opponent that uses minimax with alpha-beta pruning.",
+    featured: false,
+    tech: [],
+    overview: "A Tic-Tac-Toe opponent that uses minimax with alpha-beta pruning.",
+    points: [],
+    otherWorkLine: "A Tic-Tac-Toe opponent that uses minimax with alpha-beta pruning.",
+  },
+  {
+    slug: "ai-chatbot-custom-personality",
+    title: "AI chatbot with a custom personality",
+    category: "ai",
+    summary: "A chatbot with a custom personality, written in Python.",
+    featured: false,
+    tech: ["Python"],
+    overview: "A chatbot with a custom personality, written in Python.",
+    points: [],
+    otherWorkLine: "A chatbot with a custom personality, written in Python.",
+  },
+  {
+    slug: "networking-toolkit",
+    title: "Networking toolkit",
+    category: "systems",
+    summary: "A networking toolkit with a socket-based client and server.",
+    featured: false,
+    tech: [],
+    overview: "A networking toolkit with a socket-based client and server.",
+    points: [],
+    otherWorkLine: "A networking toolkit with a socket-based client and server.",
+  },
+  {
+    slug: "shopease-ecommerce",
+    title: "ShopEase",
+    category: "web-application",
+    summary: "An e-commerce project; its main language on GitHub is CSS.",
+    featured: false,
+    tech: ["CSS"],
+    overview: "An e-commerce project; its main language on GitHub is CSS.",
+    points: [],
+    otherWorkLine: "An e-commerce project; its main language on GitHub is CSS.",
+  },
+  {
+    slug: "student-activity-portal-2026",
+    title: "Student activity portal 2026",
+    category: "web-application",
+    summary: "A Bootstrap 5 portal for the FAST-NU CFD campus.",
+    featured: false,
+    tech: ["HTML","Bootstrap"],
+    overview: "A Bootstrap 5 portal for the FAST-NU CFD campus.",
+    points: [],
+    otherWorkLine: "A Bootstrap 5 portal for the FAST-NU CFD campus.",
+  },
+  {
+    // Draft only. Facts: the earlier CV (RESEARCH_REFERENCES 1.1). Permission to show it is still open (CONF-12).
+    slug: "nexappra-software-house-website",
+    title: "NexAppra Software House website",
+    category: "website",
+    summary: "A responsive website with sections for services, projects, team and a contact form.",
+    featured: false,
+    tech: ["HTML", "CSS", "JavaScript"],
+    overview: "A responsive website for NexAppra Software House, built with HTML, CSS and JavaScript. It has sections for services, projects, the team and a contact form.",
+    points: [],
+    draft: true,
+  },
 ];
 
 export const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
@@ -211,34 +317,35 @@ function toSummary(project: CvProject, index: number): ProjectSummary {
     periodEnd: null,
     isOngoing: false,
     isFeatured: project.featured,
-    featuredOrder: project.featured ? index : null,
+    featuredOrder: project.featured ? index + 1 : null,
     publishedAt: new Date(Date.UTC(2026, 0, 1) - index * 1000).toISOString(),
     repoUrl: null,
     demoUrl: null,
-    showInOtherWork: false,
-    otherWorkLine: null,
+    showInOtherWork: Boolean(project.otherWorkLine),
+    otherWorkLine: project.otherWorkLine ?? null,
     cover: null,
     technologies: project.tech.map((name) => ({ name, slug: slugify(name) })),
   };
 }
 
 export function cvProjects(): ProjectSummary[] {
-  return projectsCv.map(toSummary);
+  return projectsCv.filter((p) => !p.draft).map(toSummary);
 }
 
 /** The sections of a project's case study, in order. The CV's wording only. */
 export function cvSections(project: CvProject): { type: "overview" | "features" | "results"; heading: string | null; bodyMd: string }[] {
   return [
     { type: "overview", heading: null, bodyMd: project.overview },
-    { type: "features", heading: "What it does", bodyMd: list(project.points) },
+    ...(project.points.length ? [{ type: "features" as const, heading: "What it does", bodyMd: list(project.points) }] : []),
     ...(project.results ? [{ type: "results" as const, heading: null, bodyMd: project.results }] : []),
   ];
 }
 
 export function cvProject(slug: string): ProjectDetail | null {
-  const index = projectsCv.findIndex((p) => p.slug === slug);
+  const visible = projectsCv.filter((p) => !p.draft);
+  const index = visible.findIndex((p) => p.slug === slug);
   if (index < 0) return null;
-  const project = projectsCv[index];
+  const project = visible[index];
   const all = cvProjects();
   const pair = (i: number) => (all[i] ? { slug: all[i].slug, title: all[i].title } : null);
   const sections: ProjectDetail["sections"] = cvSections(project).map((section, i) => ({
@@ -370,12 +477,55 @@ export function cvSkillGroups(): SkillGroup[] {
 const summary =
   "Computer Science student at FAST-NUCES with practical experience in frontend and backend development, along with a growing focus on AI and Data Science. Skilled in React.js, Node.js, Python, SQL, and MongoDB, with experience building full-stack applications, RESTful APIs, machine learning models, and computer vision systems.";
 
+/** Draft privacy page. It describes the contact form, the first-party analytics (Task 15) and the guide (Task 17) as specified in Addendum 02; the owner must confirm it against what is live. */
+function privacyDraft() {
+  return [
+    "## Who runs this site",
+    "This site belongs to Haseeb Raza, Lahore, Pakistan. You can write to me at haseebzahid4998@gmail.com.",
+    "## The contact form",
+    "If you send a message, I store the name, email address and message you type, and the company and enquiry type if you fill them in. I use them only to read and answer your message. A copy is sent to my inbox through Resend. The form is protected by Cloudflare Turnstile, which checks that a person is sending it and may set its own cookies while the form is on screen.",
+    "Messages are deleted automatically after 18 months unless I archive one to continue a conversation. If you want yours deleted sooner, write to me and I will do it.",
+    "## Visit statistics",
+    "I count visits with my own analytics, without third-party trackers or advertising cookies. For each visit I record the pages you view, the time you spend on them, how far you scroll, which projects you open, whether you play a demo, view or download the CV, the site you came from, your browser, operating system and device type, and your country and city as given by my host.",
+    "I do not store your IP address. It is turned into a hash with a salt that changes every day, and the hash is used only to count unique visitors. A random identifier is kept in your browser's local storage so that I can tell a returning visit from a new one. Detailed records are kept for 13 months.",
+    "I respect the Do Not Track and Global Privacy Control signals. You can also choose Don't track me in the footer, which turns this off for your browser.",
+    "## The portfolio guide",
+    "When you ask the guide a question, your question and the published content of this site are sent to Google Gemini to write an answer. Conversations are kept for 90 days so that I can check and improve the answers. Please do not type personal information into the guide.",
+    "## Cookies",
+    "This site sets no cookies of its own. Cloudflare Turnstile may set cookies when the contact form loads.",
+    "## Your choices",
+    "You can ask me what I hold about you, or ask me to delete it, by email.",
+  ].join("\n\n");
+}
+
+/** Draft terms page. Plain wording; the owner should have it read before launch. */
+function termsDraft() {
+  return [
+    "## Using this site",
+    "This is my personal portfolio. You are welcome to read it and to link to it. Please do not copy its text, designs or code and present them as your own.",
+    "## What it says",
+    "I describe my projects and experience as accurately as I can, and I correct mistakes when I find them. Project pages describe work as it was when I wrote them. They are not offers of services unless I confirm that in writing.",
+    "## The contact form",
+    "Use the form to write to me. Please do not send spam, advertising or anything unlawful. I may delete messages that are, and I am not obliged to reply to every message.",
+    "## The portfolio guide",
+    "The guide answers from the published content of this site and can be wrong or out of date. Do not rely on it for decisions. If something matters, ask me directly.",
+    "## Links to other sites",
+    "I link to GitHub, LinkedIn and other sites. I do not control them and I am not responsible for their content.",
+    "## No warranty",
+    "The site is provided as it is, without any promise that it will always be available or free of errors.",
+    "## Changes",
+    "I may update these terms. The date at the top of the page shows when they last changed.",
+  ].join("\n\n");
+}
+
 export const cvSettings: PublicSettings = {
   identity: {
     displayName: "Haseeb Raza",
-    roleStatement: "I build full-stack applications, with a growing focus on AI and data science.",
+    // Confirmed by the owner (content/confirmation.md CONF-06).
+    roleStatement: "I build web applications from the database up.",
+    // Draft, from the CV: two sentences.
     heroIntro:
-      "Computer Science student at FAST-NUCES in Lahore, with internships in backend and React development.",
+      "I am a Computer Science student at FAST-NUCES in Lahore. I have worked as a backend intern at NexAppra Software House and as a React intern at Amrood Labs.",
     intro: summary,
     bioMd: [
       summary,
@@ -406,5 +556,19 @@ export const cvSettings: PublicSettings = {
     showNav: true,
     showCvLink: true,
   },
+  // Addendum 02 section 5.3.
+  hero_labels: { items: [{ text: "Haseeb Raza, software developer" }, { text: "Lahore, Pakistan (PKT)" }] },
+  // Facts: the stack in CLAUDE.md. Draft wording.
+  colophon: {
+    bodyMd:
+      "This site is built with Next.js and React in TypeScript, and styled with Tailwind CSS. Its content, including this text, lives in a Postgres database on Supabase and is edited through an admin area I wrote myself. Contact messages are sent with Resend, and the form is protected by Cloudflare Turnstile. The site is hosted on Vercel.",
+  },
+  privacy: {
+    contactNote:
+      "Your name, email address and message are used only to answer you. Messages are deleted after 18 months unless I archive one to continue a conversation. Write to me and I will delete yours sooner.",
+    updatedAt: "2026-12-07",
+    bodyMd: privacyDraft(),
+  },
+  terms: { updatedAt: "2026-12-07", bodyMd: termsDraft() },
 };
 

@@ -27,6 +27,7 @@ const kinds = [
   { value: "gallery", label: "Gallery" },
   { value: "diagram", label: "Diagram" },
   { value: "inline", label: "Inside the text" },
+  { value: "fullpage_screenshot", label: "Full-page screenshot" },
 ];
 
 /** Uploads straight to storage with a signed URL, then asks the server to process the file (FR-064, FR-065). */

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { imageMediaKinds } from "@/lib/media";
 import { categoryLabels } from "@/lib/projects";
 import { sectionTypes } from "@/lib/sections";
 
@@ -107,7 +108,7 @@ export const uploadRequestSchema = z.object({
   byteSize: z.number().int().positive(),
 });
 
-const mediaKindEnum = z.enum(["cover", "gallery", "diagram", "inline", "og"]);
+const mediaKindEnum = z.enum(imageMediaKinds);
 
 export const annotationSchema = z.object({
   n: z.number().int().min(1).max(6),

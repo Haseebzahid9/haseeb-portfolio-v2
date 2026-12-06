@@ -58,6 +58,8 @@ export const projectsSeed = projectsCv.map((project) => ({
   category: project.category,
   summary: project.summary,
   featured: project.featured,
+  draft: project.draft ?? false,
+  otherWorkLine: project.otherWorkLine ?? null,
   sections: cvSections(project),
   skills: project.tech.map(slugify),
 }));

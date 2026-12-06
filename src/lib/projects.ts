@@ -52,11 +52,11 @@ export const mainProjects = (all: ProjectSummary[]) => all.filter((p) => !p.show
 export const otherWork = (all: ProjectSummary[]) => all.filter((p) => p.showInOtherWork);
 
 /**
- * Home page selection (FR-004): featured projects in the owner's order, at most 4. With none featured,
- * the 3 most recently published.
+ * Home page selection (FR-004, Addendum 02 section 5.4): the two featured plates in the owner's order. With none
+ * featured, the 2 most recently published. Task 8 adds the rule that a plate needs real media.
  */
 export function selectFeatured(all: ProjectSummary[]): ProjectSummary[] {
   const featured = all.filter((p) => p.isFeatured).sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
-  if (featured.length > 0) return featured.slice(0, 4);
-  return [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")).slice(0, 3);
+  if (featured.length > 0) return featured.slice(0, 2);
+  return [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")).slice(0, 2);
 }

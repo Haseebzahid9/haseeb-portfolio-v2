@@ -5,12 +5,12 @@ import { projects, projectSections } from "@/server/db/schema";
 import { NotFoundError, PublishBlockedError, ValidationError } from "@/server/errors";
 
 /**
- * Sets the featured list in order (FR-070, API PUT /admin/projects/featured). At most 4 published projects.
+ * Sets the featured list in order (FR-070, API PUT /admin/projects/featured). At most 2 published projects (the two plates, Addendum 02 section 5.4).
  * The unique index on featured_order cannot be deferred, so all positions are cleared first inside one
  * transaction and then assigned, which allows any reordering including swaps.
  */
 export async function setFeaturedProjects(db: Database, ids: string[]): Promise<void> {
-  if (ids.length > 4) throw new ValidationError({ ids: "Feature at most 4 projects." });
+  if (ids.length > 2) throw new ValidationError({ ids: "Feature at most 2 projects." });
   if (new Set(ids).size !== ids.length) throw new ValidationError({ ids: "Each project can be featured once." });
 
   await db.transaction(async (tx) => {

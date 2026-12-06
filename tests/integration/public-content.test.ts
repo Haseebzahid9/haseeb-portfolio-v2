@@ -29,7 +29,10 @@ afterAll(async () => {
 describe("public read models", () => {
   it("lists the seeded CV projects with no status claimed", async () => {
     const seeded = await listPublishedProjects(db);
-    expect(seeded).toHaveLength(7);
+    // Seven CV projects and eight small GitHub projects; the NexAppra website stays a draft.
+    expect(seeded).toHaveLength(15);
+    expect(seeded.filter((p) => p.showInOtherWork)).toHaveLength(8);
+    expect(seeded.map((p) => p.slug)).not.toContain("nexappra-software-house-website");
     expect(seeded.every((p) => p.status === null && p.role === null)).toBe(true);
   });
 
@@ -73,7 +76,10 @@ describe("public read models", () => {
   it("seeds only verified identity facts", async () => {
     const settings = await readSettings(db);
     expect(settings.identity?.location).toBe("Lahore, Pakistan");
-    expect(settings.identity?.roleStatement).toBe("I build full-stack applications, with a growing focus on AI and data science.");
+    expect(settings.identity?.roleStatement).toBe("I build web applications from the database up.");
+    expect(settings.hero_labels?.items.map((i) => i.text)).toEqual(["Haseeb Raza, software developer", "Lahore, Pakistan (PKT)"]);
+    expect(settings.privacy?.bodyMd).toBeTruthy();
+    expect(settings.terms?.bodyMd).toBeTruthy();
     expect(settings.contact?.publicEmail).toBe("haseebzahid4998@gmail.com");
     expect(settings.contact).not.toHaveProperty("notificationEmail");
     expect(settings.currently).toBeUndefined();

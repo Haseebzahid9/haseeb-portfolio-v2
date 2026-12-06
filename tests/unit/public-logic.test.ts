@@ -118,14 +118,14 @@ describe("home sections and navigation (FR-111, FR-121)", () => {
 });
 
 describe("featured selection (FR-004)", () => {
-  it("uses featured projects in the owner's order, at most 4", () => {
+  it("uses featured projects in the owner's order, at most 2", () => {
     const all = [5, 3, 1, 4, 2].map((n) => project(`p${n}`, { isFeatured: true, featuredOrder: n }));
-    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p1", "p2", "p3", "p4"]);
+    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p1", "p2"]);
   });
 
-  it("falls back to the 3 most recently published", () => {
+  it("falls back to the 2 most recently published", () => {
     const all = [1, 2, 3, 4].map((n) => project(`p${n}`, { publishedAt: `2026-0${n}-01T00:00:00.000Z` }));
-    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p4", "p3", "p2"]);
+    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p4", "p3"]);
   });
 });
 

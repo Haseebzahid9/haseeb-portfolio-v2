@@ -1,7 +1,9 @@
 /** Uploaded images: three WebP derivatives under one immutable path (FR-064, SYSTEM_ARCHITECTURE 8). */
 export const mediaWidths = [640, 1280, 1920] as const;
 
-export const mediaKinds = ["cover", "gallery", "diagram", "inline", "og"] as const;
+/** Image kinds go through the WebP pipeline. demo_video is a video file and needs its own upload route (Task 19). */
+export const imageMediaKinds = ["cover", "gallery", "diagram", "inline", "og", "fullpage_screenshot"] as const;
+export const mediaKinds = [...imageMediaKinds, "demo_video"] as const;
 export type MediaKind = (typeof mediaKinds)[number];
 
 /** A numbered note placed on a diagram by fractions of its size (DATABASE_SCHEMA 3.4). */
