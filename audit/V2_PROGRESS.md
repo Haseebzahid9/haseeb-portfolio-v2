@@ -85,3 +85,10 @@ Open:
 - npm run vibe-check reports 32 findings, all in v1 code (radius 14, lucide 8, shadow 4, check-icon 4, border-left 2). Tasks 5 and 6 clear them.
 - Portrait is a placeholder disc (portrait.jpg missing). Covers are generated navy panels.
 - Navy band tokens do not exist yet; concepts use ink as navy.
+
+## Task 4 log (part 1: concepts, waiting for the owner's pick)
+
+- content/assets/logo.svg does not exist, so three H monogram variants are on /dev/brand (dev only): A plain bar, B heavy strokes with a thin line, C jogged trace. Each is shown on paper and on navy at 16, 32, 56 and 128 px with the name beside it (audit/shots/t4-r1).
+- Crispness at 16 px: A thins to hairlines and loses the node, C turns muddy, B stays legible. Recommendation: B.
+- Not yet done (after the pick): src/components/brand/Logo.tsx, app/icon.svg, 32 px PNG favicon, app/apple-icon.png, Open Graph template, admin logo, guide launcher mark, replacing old logo uses.
+- Navy tone uses a stand-in teal until Task 5 adds the navy tokens.
