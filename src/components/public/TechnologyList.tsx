@@ -28,7 +28,7 @@ export function TechnologyList({ groups }: { groups: SkillGroup[] }) {
                   <Link href={`/projects?tech=${skill.slug}`} className="group relative text-link">
                     {skill.name}
                     {/* Clipped to a pixel until shown: an invisible full-width label would widen a narrow page. */}
-                    <span className="pointer-events-none absolute top-full left-0 z-10 size-px overflow-hidden rounded-popover bg-surface text-small whitespace-nowrap text-ink-2 opacity-0 shadow-float group-hover:size-auto group-hover:px-s2 group-hover:py-s1 group-hover:opacity-100 group-focus-visible:size-auto group-focus-visible:px-s2 group-focus-visible:py-s1 group-focus-visible:opacity-100 pointer-coarse:static pointer-coarse:ml-s2 pointer-coarse:size-auto pointer-coarse:bg-transparent pointer-coarse:opacity-100 pointer-coarse:shadow-none">
+                    <span className="pointer-events-none absolute top-full left-0 z-10 size-px overflow-hidden border border-rule bg-surface text-small whitespace-nowrap text-ink-2 opacity-0 group-hover:size-auto group-hover:px-s2 group-hover:py-s1 group-hover:opacity-100 group-focus-visible:size-auto group-focus-visible:px-s2 group-focus-visible:py-s1 group-focus-visible:opacity-100 pointer-coarse:static pointer-coarse:ml-s2 pointer-coarse:size-auto pointer-coarse:bg-transparent pointer-coarse:opacity-100">
                       <span className="sr-only">, </span>
                       {count(skill.projects.length)}
                     </span>

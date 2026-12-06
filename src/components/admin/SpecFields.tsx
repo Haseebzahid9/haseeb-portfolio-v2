@@ -111,7 +111,7 @@ export function SpecFields({
                       onChange={(next) => set(field.name, rows.map((r, i) => (i === index ? next : r)))}
                     />
                     <div>
-                      <Button variant="quiet" onClick={() => set(field.name, rows.filter((_, i) => i !== index))}>
+                      <Button variant="text" onClick={() => set(field.name, rows.filter((_, i) => i !== index))}>
                         Remove {field.itemLabel.toLowerCase()} {index + 1}
                       </Button>
                     </div>
@@ -120,7 +120,7 @@ export function SpecFields({
                 {rows.length < field.max ? (
                   <div>
                     <Button
-                      variant="secondary"
+                      variant="outline"
                       onClick={() => set(field.name, [...rows, field.fields.some((f) => f.kind === "checkbox") ? { visible: true } : {}])}
                     >
                       Add {field.itemLabel.toLowerCase()}

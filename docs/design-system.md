@@ -75,3 +75,18 @@ static caching and partial prerendering, which would cost NFR-001. The owner cho
   `next/font` serves. Their colours live in `src/lib/og-palette.ts`, mirroring `tokens.css`.
 - JSON-LD names only facts from the settings; `jobTitle` is left out until the owner confirms one.
 - The site header marks the active link inside a Suspense boundary, so prerendered shells (case studies) build.
+
+
+## Design system v2 (Task 5, 2026-12)
+
+Supersedes the radius, shadow, colour-count and icon notes above. Contract: SPEC_ADDENDUM_02 sections 2 and 3.
+
+- Colour: the Harbour blue set stays; navy band tokens added (`navy`, `on-navy`, `on-navy-2`, `teal-on-navy`, `navy-rule`). `ink-3` darkened to #526278 so it passes 4.5:1 on `sunken`. `npm run contrast` prints every text and background pair and fails on a miss (30 of 30 pass).
+- Radius: `rounded-plate` is 0 (images, plates, panels, sections), `rounded-control` is 2 px (buttons, inputs, tags), `rounded-full` only for the portrait and the guide launcher. The 6, 8 and 10 px radii are gone.
+- Shadows: none. `shadow-float` removed; floating layers use a 1 px border and a background step.
+- Fonts: Newsreader (display, opsz axis) for headings on the public site through `.display-headings` on main, Schibsted Grotesk for body, JetBrains Mono for code and plate numbers. The admin stays in the sans face.
+- Icons: lucide-react removed. `@phosphor-icons/react` through `components/ui/Icon.tsx` (light 20 px for controls, regular 16 px inline; import from `/dist/ssr`). Brand and technology marks from Simple Icons through `components/ui/TechLogo.tsx` (monochrome, monogram fallback, optional uploaded logo). New marks are added in `components/ui/tech-icons.ts`.
+- Motion: the `motion` library for `TabSwitch` (opacity cross-fade) and the shared-layout helpers for the project sheet. `Reveal` is CSS only and hydration-safe. Values in `components/motion/timing.ts` mirror the CSS tokens. All of it is off with reduced motion.
+- Components (`components/ui`): Icon, Skeleton, SkeletonText, Tag, Tabs, Dialog (dialog and sheet on the native element), Lightbox, Tooltip, TechLogo. `components/public`: Button (variants primary, outline, text, danger; `tone="on-navy"`), Section (`tone` paper, surface, navy).
+- Button variants renamed: secondary is now outline, quiet is now text.
+- The `emil-design-eng` and `animate` skills named in the build prompt are not installed; curves and timings follow ease-out for entrances and presses, ease-in-out for movement, 100 to 320 ms.

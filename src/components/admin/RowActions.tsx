@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/public/Button";
 
-type Action = { label: string; url: string; method: "POST" | "PATCH" | "DELETE"; body?: unknown; confirm?: string; after?: string; variant?: "primary" | "secondary" | "quiet" | "danger" };
+type Action = { label: string; url: string; method: "POST" | "PATCH" | "DELETE"; body?: unknown; confirm?: string; after?: string; variant?: "primary" | "outline" | "text" | "danger" };
 
 /** A row of admin buttons that call the API, show its error message, and refresh the page (SEC-05 Origin is set by the browser). */
 export function RowActions({ actions }: { actions: Action[] }) {
@@ -37,7 +37,7 @@ export function RowActions({ actions }: { actions: Action[] }) {
     <div className="flex flex-col gap-s2">
       <div className="flex flex-wrap gap-s2">
         {actions.map((action) => (
-          <Button key={action.label} variant={action.variant ?? "secondary"} loading={busy === action.label} onClick={() => run(action)}>
+          <Button key={action.label} variant={action.variant ?? "outline"} loading={busy === action.label} onClick={() => run(action)}>
             {action.label}
           </Button>
         ))}

@@ -10,7 +10,7 @@
   --color-sunken: #dce4ef;
   --color-ink: #1b2b4b;
   --color-ink-2: #46597a;
-  --color-ink-3: #56677f;
+  --color-ink-3: #526278;
   --color-rule: #c6d2e2;
   --color-control: #72829c;
   --color-accent: #1f6f8b;
@@ -20,6 +20,13 @@
   --color-success: #1d6a43;
   --color-danger: #a8261d;
   --color-on-accent: #ffffff;
+
+  /* Navy band (Addendum 02 section 3). The band itself is --color-navy; text and accents on it use the on-navy set. */
+  --color-navy: #1b2b4b;
+  --color-on-navy: #e9eff7;
+  --color-on-navy-2: #b9c7dc;
+  --color-teal-on-navy: #6cc3db;
+  --color-navy-rule: #3a4d70;
 
   /* Spacing scale (6.4), 4 px base. Used as p-s4, gap-s5, mt-s8 and so on. */
   --spacing-s1: 4px;
@@ -96,14 +103,15 @@
   --shiki-token-punctuation: var(--color-ink-2);
   --shiki-token-link: var(--color-accent);
 
-  /* Radius (7.3). */
-  --radius-control: 6px;
-  --radius-plate: 2px;
-  --radius-popover: 10px;
-  --radius-panel: 8px;
+  /* Radius (Addendum 02 section 2, row 9). Three values only: square for images, plates, panels and sections,
+     2 px for buttons, inputs and tags, and full for the portrait and the guide launcher (rounded-full). */
+  --radius-plate: 0px;
+  --radius-control: 2px;
 
-  /* Elevation (7.4). Only floating layers use a shadow. */
-  --shadow-float: 0 1px 2px rgb(27 43 75 / 0.08), 0 8px 24px rgb(27 43 75 / 0.12);
+  /* No shadows anywhere (Addendum 02 section 2, row 3). Surfaces are separated by borders and background steps. */
+
+  /* Display face: the chosen serif for statements and titles. Body stays Schibsted Grotesk. */
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 
   /* Motion (12). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

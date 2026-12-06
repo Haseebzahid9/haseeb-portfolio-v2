@@ -120,7 +120,7 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
         <p className="text-body">{replyTimeText ?? "Thank you. I will reply as soon as I can."}</p>
         <div>
           <Button
-            variant="secondary"
+            variant="outline"
             onClick={() => {
               setValues(empty);
               setSubmitted(false);

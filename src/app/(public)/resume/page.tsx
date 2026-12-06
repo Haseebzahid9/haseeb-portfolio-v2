@@ -38,7 +38,7 @@ async function Resume() {
       {resume ? <p className="mt-s3 text-body text-ink-2">Last updated {monthRange(month, null, false)}</p> : null}
       <p className="mt-s5 flex flex-wrap gap-s3">
         <Button href="/resume/download">Download PDF</Button>
-        <Button variant="secondary" href={url} target="_blank" rel="noopener noreferrer">
+        <Button variant="outline" href={url} target="_blank" rel="noopener noreferrer">
           Open in new tab
         </Button>
       </p>

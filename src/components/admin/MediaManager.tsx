@@ -130,7 +130,7 @@ function MediaItem({
                 </div>
                 <Field label="Text" value={n.note} onChange={(e) => setV({ ...v, notes: v.notes.map((m, j) => (j === i ? { ...m, note: e.target.value } : m)) })} />
                 <div>
-                  <Button variant="quiet" onClick={() => setV({ ...v, notes: v.notes.filter((_, j) => j !== i) })}>
+                  <Button variant="text" onClick={() => setV({ ...v, notes: v.notes.filter((_, j) => j !== i) })}>
                     Remove note {i + 1}
                   </Button>
                 </div>
@@ -138,7 +138,7 @@ function MediaItem({
             ))}
             {v.notes.length < 6 ? (
               <div>
-                <Button variant="secondary" onClick={() => setV({ ...v, notes: [...v.notes, { x: "50", y: "50", note: "" }] })}>
+                <Button variant="outline" onClick={() => setV({ ...v, notes: [...v.notes, { x: "50", y: "50", note: "" }] })}>
                   Add note
                 </Button>
               </div>
@@ -152,7 +152,7 @@ function MediaItem({
           Save image
         </Button>
         {!isCover ? (
-          <Button variant="secondary" loading={busy === "cover"} onClick={() => save(true)}>
+          <Button variant="outline" loading={busy === "cover"} onClick={() => save(true)}>
             Make cover
           </Button>
         ) : null}

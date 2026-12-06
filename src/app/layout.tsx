@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { heroSeenScript } from "@/lib/hero";
 import "./globals.css";
 
-// NFR-005: self-hosted through next/font, Latin subset, swap, two families.
+// NFR-005: self-hosted through next/font, Latin subset, swap, three families.
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
   subsets: ["latin"],
@@ -13,6 +13,14 @@ const schibsted = Schibsted_Grotesk({
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Display face for statements and titles (Task 3 choice). Variable font with the optical size axis.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -32,7 +40,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The inline script may add an attribute to <html> before React loads.
-    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: heroSeenScript }} />
       </head>

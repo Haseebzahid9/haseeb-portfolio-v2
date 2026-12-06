@@ -1,7 +1,8 @@
 import { useId } from "react";
-import { CircleAlert } from "lucide-react";
+import { WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import { Icon } from "@/components/ui/Icon";
 
 type ShellProps = {
   label: string;
@@ -14,7 +15,7 @@ type ShellProps = {
 // UI_UX 7.9: surface fill, 1 px control border, 6 px radius, 48 px height, 16 px or larger text.
 const control =
   "w-full rounded-control border bg-surface px-s3 text-body text-ink placeholder:text-ink-3 " +
-  "transition-[border-color,box-shadow] duration-(--dur-2) ease-out " +
+  "transition-[border-color] duration-(--dur-2) ease-out " +
   "focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
 
 function Shell({
@@ -43,7 +44,7 @@ function Shell({
       {children({ describedBy, invalid: Boolean(error) })}
       {error ? (
         <p id={errorId} className="flex items-start gap-s2 text-small text-danger">
-          <CircleAlert aria-hidden="true" size={16} strokeWidth={1.5} className="mt-s1 shrink-0" />
+          <Icon icon={WarningCircle} size="inline" className="mt-s1" />
           <span>{error}</span>
         </p>
       ) : null}

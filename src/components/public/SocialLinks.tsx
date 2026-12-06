@@ -1,13 +1,13 @@
-import { Download, Globe, Link2, Mail } from "lucide-react";
+import { DownloadSimple, EnvelopeSimple, Globe, LinkSimple } from "@phosphor-icons/react/dist/ssr";
 import type { ReactNode } from "react";
 import { siGithub } from "simple-icons";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import type { PublicSettings } from "@/lib/schemas/settings";
 
 type SocialItem = NonNullable<PublicSettings["social"]>["items"][number];
 
-function Icon({ platform }: { platform: SocialItem["platform"] }) {
-  const common = { "aria-hidden": true, size: 20, strokeWidth: 1.5 } as const;
+function PlatformIcon({ platform }: { platform: SocialItem["platform"] }) {
   // Simple Icons ships no LinkedIn mark, so LinkedIn takes the neutral link icon beside its name.
   if (platform === "github") {
     return (
@@ -16,9 +16,9 @@ function Icon({ platform }: { platform: SocialItem["platform"] }) {
       </svg>
     );
   }
-  if (platform === "email") return <Mail {...common} />;
-  if (platform === "website") return <Globe {...common} />;
-  return <Link2 {...common} />;
+  if (platform === "email") return <Icon icon={EnvelopeSimple} />;
+  if (platform === "website") return <Icon icon={Globe} />;
+  return <Icon icon={LinkSimple} />;
 }
 
 const linkClass =
@@ -54,7 +54,7 @@ export function SocialLinks({
         return (
           <li key={`${item.platform}-${item.url}`}>
             <a href={item.url} className={linkClass} {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-              <IconLabel icon={<Icon platform={item.platform} />}>
+              <IconLabel icon={<PlatformIcon platform={item.platform} />}>
                 {item.label}
                 {web ? <span className="sr-only"> (opens in new tab)</span> : null}
               </IconLabel>
@@ -66,7 +66,7 @@ export function SocialLinks({
         <li>
           {/* A file download, so a plain link rather than client navigation. */}
           <a href="/resume/download" className={linkClass}>
-            <IconLabel icon={<Download aria-hidden="true" size={20} strokeWidth={1.5} />}>Download CV</IconLabel>
+            <IconLabel icon={<Icon icon={DownloadSimple} />}>Download CV</IconLabel>
           </a>
         </li>
       ) : null}

@@ -108,7 +108,7 @@ function ItemForm({
             Delete
           </Button>
         ) : (
-          <Button variant="quiet" onClick={onDone}>
+          <Button variant="text" onClick={onDone}>
             Cancel
           </Button>
         )}
@@ -202,10 +202,10 @@ export function ResourceEditor({
                   </div>
                 </details>
                 <div className="flex gap-s2 border-t border-rule px-s4 py-s2">
-                  <Button variant="quiet" disabled={index === 0} onClick={() => move(index, -1)}>
+                  <Button variant="text" disabled={index === 0} onClick={() => move(index, -1)}>
                     Move up<span className="sr-only">: {titleOf(item)}</span>
                   </Button>
-                  <Button variant="quiet" disabled={index === ordered.length - 1} onClick={() => move(index, 1)}>
+                  <Button variant="text" disabled={index === ordered.length - 1} onClick={() => move(index, 1)}>
                     Move down<span className="sr-only">: {titleOf(item)}</span>
                   </Button>
                 </div>

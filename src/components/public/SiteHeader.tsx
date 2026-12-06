@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { CaretDown, List, X } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
 import type { NavItem } from "@/lib/layout-content";
 import { Logo } from "@/components/brand/Logo";
+import { Icon } from "@/components/ui/Icon";
 
 const HIDE_AFTER = 64; // px scrolled before the header hides on small screens (UI_UX 8.1)
 const SCROLLED_AT = 8; // px scrolled before the bottom rule appears
@@ -83,12 +84,12 @@ function MoreMenu({ children }: { children: ReactNode }) {
         className="inline-flex min-h-target items-center gap-s1 text-small text-ink-2 hover:text-ink"
       >
         More
-        <ChevronDown aria-hidden="true" size={16} strokeWidth={1.5} />
+        <Icon icon={CaretDown} size="inline" />
       </button>
       <div
         hidden={!open}
         onClick={() => setOpen(false)}
-        className="absolute top-full right-0 flex min-w-full flex-col gap-s4 rounded-popover bg-surface p-s4 whitespace-nowrap shadow-float [&[hidden]]:hidden"
+        className="absolute top-full right-0 flex min-w-full flex-col gap-s4 border border-rule bg-surface p-s4 whitespace-nowrap [&[hidden]]:hidden"
       >
         {children}
       </div>
@@ -176,7 +177,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
           {others.map((item) => link(item, inMore(item) ? "hidden lg:inline" : undefined))}
           {more.length ? <MoreMenu>{more.map((item) => link(item))}</MoreMenu> : null}
           {contact ? (
-            <Button variant="secondary" href={contact.href} aria-current={current(contact)}>
+            <Button variant="outline" href={contact.href} aria-current={current(contact)}>
               {contact.label}
             </Button>
           ) : null}
@@ -187,7 +188,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
           onClick={openMenu}
           className="inline-flex min-h-target items-center gap-s2 rounded-control px-s2 text-small font-medium text-ink md:hidden"
         >
-          <Menu aria-hidden="true" size={20} strokeWidth={1.5} />
+          <Icon icon={List} />
           Menu
         </button>
       </div>
@@ -207,7 +208,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
               onClick={closeMenu}
               className="inline-flex min-h-target items-center gap-s2 rounded-control px-s2 text-small font-medium"
             >
-              <X aria-hidden="true" size={20} strokeWidth={1.5} />
+              <Icon icon={X} />
               Close
             </button>
           </div>

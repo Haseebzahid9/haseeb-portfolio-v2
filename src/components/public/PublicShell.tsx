@@ -28,7 +28,7 @@ export async function PublicShell({ children }: { children: ReactNode }) {
       <Suspense fallback={<SiteHeaderView {...header} pathname="" />}>
         <SiteHeader {...header} />
       </Suspense>
-      <main id="content" tabIndex={-1} className="flex-1 outline-none">
+      <main id="content" tabIndex={-1} className="display-headings flex-1 outline-none">
         {children}
       </main>
       <SiteFooter settings={settings} />

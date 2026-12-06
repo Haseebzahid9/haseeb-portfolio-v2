@@ -58,10 +58,10 @@ test("home sections follow the order in Addendum 01", async ({ page }) => {
   ]);
 });
 
-test("unconfirmed facts are visibly marked", async ({ page }) => {
+test("facts the owner has not supplied are left out, never shown as placeholders", async ({ page }) => {
+  // Addendum 02 section 1, item 2: visitors never see placeholder text. The admin lists what is missing.
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("[TBD] Hero statement");
-  await expect(page.getByRole("main").getByText("[TBD] Public email address")).toBeVisible();
+  await expect(page.getByText(String.fromCharCode(91) + "TBD", { exact: false })).toHaveCount(0);
 });
 
 test("the header lists the navigation, with a More menu between 768 and 1023 px (FR-111)", async ({ page }) => {

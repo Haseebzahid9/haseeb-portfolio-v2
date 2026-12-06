@@ -18,7 +18,7 @@ export function ConceptFrame({ options, children }: { options: DisplayOption[]; 
           {options.map((option) => (
             <label
               key={option.key}
-              className="inline-flex min-h-target cursor-pointer items-center gap-s2 rounded-plate border border-control px-s3 text-small has-[:checked]:border-ink has-[:checked]:bg-surface has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
+              className="inline-flex min-h-target cursor-pointer items-center gap-s2 rounded-control border border-control px-s3 text-small has-[:checked]:border-ink has-[:checked]:bg-surface has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
             >
               <input type="radio" name="display-font" className="size-s4 accent-accent" checked={key === option.key} onChange={() => setKey(option.key)} />
               {option.name}

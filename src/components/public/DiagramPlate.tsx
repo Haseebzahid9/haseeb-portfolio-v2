@@ -21,14 +21,14 @@ export function DiagramPlate({
 }) {
   return (
     <figure className={cn("m-0", className)}>
-      <div className="rounded-plate border border-ink bg-surface p-s5">
+      <div className="border border-ink bg-surface p-s5">
         <div className="relative">
           {children}
           {annotations.map((a) => (
             <span
               key={a.n}
               aria-hidden="true"
-              className="tabular absolute flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-note bg-surface text-label font-medium text-note"
+              className="tabular absolute flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-[1.5px] border-note bg-surface text-label font-medium text-note"
               style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%` }}
             >
               {a.n}

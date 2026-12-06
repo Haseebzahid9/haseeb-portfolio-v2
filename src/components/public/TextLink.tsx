@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ArrowSquareOut } from "@phosphor-icons/react/dist/ssr";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 
 type TextLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children"> & {
@@ -24,7 +25,7 @@ export function TextLink({ href, external = false, className, children, ...rest 
         <span>
           {children} <span className="sr-only">(opens in new tab)</span>
         </span>
-        <ExternalLink aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0 self-center" />
+        <Icon icon={ArrowSquareOut} size="inline" className="self-center" />
       </a>
     );
   }

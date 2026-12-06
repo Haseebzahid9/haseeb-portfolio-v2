@@ -47,6 +47,35 @@
     text-wrap: pretty;
   }
 
+  /* The display serif is for the public site's statements and titles. The admin stays in the sans face. */
+  .display-headings :is(h1, h2, .text-display, .text-title, .text-heading) {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  /* Skeleton: an opacity pulse, off with reduced motion. No gradient shimmer. */
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton-pulse {
+      animation: skeleton-pulse 1.4s var(--ease-in-out) infinite;
+    }
+  }
+  @keyframes skeleton-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  /* Reveal (components/motion/Reveal.tsx): hidden state set after mount, then one 320 ms transition. */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .reveal-shown {
+    transition:
+      opacity var(--dur-4) var(--ease-out),
+      transform var(--dur-4) var(--ease-out);
+  }
+
   /* Tabular numerals only where numbers line up (dates, specs). */
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -154,8 +183,9 @@
     text-decoration-thickness: 2px;
   }
   .prose-body blockquote {
-    border-left: 2px solid var(--color-rule);
-    padding-left: var(--spacing-s4);
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    padding-block: var(--spacing-s3);
     color: var(--color-ink-2);
   }
   .prose-body hr {
@@ -205,8 +235,8 @@
     flex-direction: column;
     gap: var(--spacing-s2);
     margin-top: var(--spacing-s2);
-    border-left: 2px solid var(--color-note);
-    padding-left: var(--spacing-s3);
+    border-top: 1px solid var(--color-note);
+    padding-top: var(--spacing-s3);
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);
     color: var(--color-ink-2);

@@ -6,6 +6,13 @@ import { ScreenshotMat } from "@/components/public/ScreenshotMat";
 import { SpecBlock } from "@/components/public/SpecBlock";
 import { StatusMarker, type ProjectStatus } from "@/components/public/StatusMarker";
 import { TextLink } from "@/components/public/TextLink";
+import { Reveal } from "@/components/motion/Reveal";
+import { Icon } from "@/components/ui/Icon";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
+import { Tag } from "@/components/ui/Tag";
+import { TechLogo } from "@/components/ui/TechLogo";
+import { ArrowSquareOut, DownloadSimple, EnvelopeSimple, List, X } from "@phosphor-icons/react/dist/ssr";
+import { Demos } from "./Demos";
 
 export const metadata = { title: "Design tokens", robots: { index: false, follow: false } };
 
@@ -24,6 +31,11 @@ const colours = [
   ["note", "bg-note"],
   ["success", "bg-success"],
   ["danger", "bg-danger"],
+  ["navy", "bg-navy"],
+  ["on-navy", "bg-on-navy"],
+  ["on-navy-2", "bg-on-navy-2"],
+  ["teal-on-navy", "bg-teal-on-navy"],
+  ["navy-rule", "bg-navy-rule"],
 ] as const;
 
 const spacing = [
@@ -112,20 +124,18 @@ export default function TokensPage() {
         </ul>
       </Section>
 
-      <Section title="Radius and elevation">
+      <Section title="Radius (no shadows)">
         <ul className="flex flex-wrap gap-s6 text-small">
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-control border border-control">6</li>
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-plate border border-control">2</li>
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-popover bg-surface shadow-float">10</li>
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-panel border border-control">8</li>
+          <li className="flex h-s9 w-s9 items-center justify-center rounded-plate border border-control">0</li>
+          <li className="flex h-s9 w-s9 items-center justify-center rounded-control border border-control">2</li>
         </ul>
       </Section>
 
       <Section title="Buttons">
         <div className="flex flex-wrap items-center gap-s4">
           <Button>View projects</Button>
-          <Button variant="secondary">Contact</Button>
-          <Button variant="quiet">Copy email</Button>
+          <Button variant="outline">Contact</Button>
+          <Button variant="text">Copy email</Button>
           <Button variant="danger">Delete</Button>
           <Button loading>Sending…</Button>
           <Button disabled>Disabled</Button>
@@ -186,6 +196,67 @@ export default function TokensPage() {
           <Field label="Name" required hint="Two to 100 characters." autoComplete="name" />
           <Field label="Email" required type="email" error="Enter a valid email address." defaultValue="sara@" />
           <TextareaField label="Message" required />
+        </div>
+      </Section>
+      <Section title="Icons (Phosphor)">
+        <ul className="flex flex-wrap items-center gap-s6 text-small">
+          {[List, X, EnvelopeSimple, DownloadSimple, ArrowSquareOut].map((glyph, i) => (
+            <li key={i} className="flex items-center gap-s3">
+              <Icon icon={glyph} />
+              <Icon icon={glyph} size="inline" />
+            </li>
+          ))}
+          <li className="text-ink-2">Left: light, 20 px. Right: regular, 16 px.</li>
+        </ul>
+      </Section>
+
+      <Section title="Technology logos (Simple Icons, monogram fallback)">
+        <ul className="flex flex-wrap gap-x-s5 gap-y-s3">
+          {["Python", "Flask", "React.js", "SQLite", "FastAPI", "YOLO11s", "BoT-SORT", "SHA-256"].map((name) => (
+            <li key={name}>
+              <TechLogo name={name} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Tags, tabs, dialog, sheet and tooltip">
+        <div className="mb-s5 flex flex-wrap gap-s2">
+          <Tag>Computer vision</Tag>
+          <Tag>Web application</Tag>
+          <div className="bg-navy p-s2">
+            <Tag tone="on-navy">On navy</Tag>
+          </div>
+        </div>
+        <Demos />
+      </Section>
+
+      <Section title="Skeleton and reveal">
+        <div className="grid max-w-form gap-s5">
+          <Skeleton className="h-s8 w-full" />
+          <SkeletonText lines={3} />
+          <Reveal>
+            <p className="text-body">This block fades in and rises 12 px once. With reduced motion it is just there.</p>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section title="Section bands">
+        <div className="border border-rule">
+          <div className="bg-paper p-s5 text-body">Paper</div>
+          <div className="bg-surface p-s5 text-body">Surface</div>
+          <div className="bg-navy p-s5 text-body text-on-navy">
+            Navy band with <a className="text-teal-on-navy underline" href="#">a link</a>
+            <div className="mt-s4 flex gap-s3">
+              <Button tone="on-navy">Primary</Button>
+              <Button tone="on-navy" variant="outline">
+                Outline
+              </Button>
+              <Button tone="on-navy" variant="text">
+                Text
+              </Button>
+            </div>
+          </div>
         </div>
       </Section>
     </div>

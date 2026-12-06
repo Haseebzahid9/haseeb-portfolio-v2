@@ -112,3 +112,19 @@ Open:
 - The owner rejected the square H as generic and asked for a more unique mark like a supplied picture (a forward-leaning, blade-like H). Redrawn as two tapered leaning blades with a slanted teal bar behind them (original drawing, not a copy of the picture). This departs from Addendum 02 section 3 (square ends, no rounding) on the owner's instruction; Addendum 02 should be updated to match.
 - Updated Logo.tsx, the favicon script (icons regenerated) and the OG card. Screens: audit/shots/t4-r3 and t4-r4.
 - 16 px: the blades keep the H shape; the bar is hard to see at that size.
+
+## Task 5 log
+
+Done:
+- Tokens: navy band set added; radii reduced to 0 and 2 px (full only for portrait and launcher); shadow token removed; ink-3 darkened to pass on sunken. `npm run contrast` prints the pair table: 30 of 30 pass AA (navy-rule border on navy is decorative, 1.66:1).
+- Fonts: Newsreader added through next/font (display), applied to public headings with .display-headings. Fluid type scale kept.
+- Icons: lucide-react uninstalled and removed from 7 files; Phosphor through components/ui/Icon.tsx; TechLogo with Simple Icons registry and monogram fallback; check-icon only where it confirms the copy action (vibe-ignore with reason). ProjectExplorer selected filter shows by border, fill and weight, not a tick.
+- Motion (motion library): Reveal (CSS, 12 px, 320 ms, once), TabSwitch, shared-layout helpers. Fixed a hydration mismatch found in the dev log (reduced-motion branches rendered different trees).
+- Components: Skeleton, Tag, Tabs, Dialog and sheet, Lightbox, Tooltip, Section tones, Button variants primary/outline/text/danger with on-navy tone.
+- /dev/tokens updated. Checks: npm run vibe-check 0 findings (was 32), lint 0 errors, typecheck pass, 158 unit tests pass, Playwright shell and public specs 40 of 40 (axe included, /dev/tokens with navy demos).
+- e2e test "unconfirmed facts are visibly marked" was stale since Task 1 (placeholders are no longer shown); replaced with a test that no placeholder text appears.
+
+Open:
+- emil-design-eng and animate skills are not installed; motion rules applied by hand.
+- Lightbox and Dialog have no e2e test yet; they are used first in Tasks 7 and 11.
+- npm install reports audit warnings (not reviewed here).

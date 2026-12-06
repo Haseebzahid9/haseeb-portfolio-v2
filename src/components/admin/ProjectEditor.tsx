@@ -209,14 +209,14 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
             <TextareaField label="Text" value={s.bodyMd} onChange={(e) => editSection(index, { bodyMd: e.target.value })} />
             <CheckboxField label="Visible on the page" checked={s.isVisible} onChange={(v) => editSection(index, { isVisible: v })} />
             <div className="flex flex-wrap gap-s2">
-              <Button variant="secondary" disabled={index === 0} onClick={() => move(index, -1)}>
+              <Button variant="outline" disabled={index === 0} onClick={() => move(index, -1)}>
                 Move up
               </Button>
-              <Button variant="secondary" disabled={index === sections.length - 1} onClick={() => move(index, 1)}>
+              <Button variant="outline" disabled={index === sections.length - 1} onClick={() => move(index, 1)}>
                 Move down
               </Button>
               <Button
-                variant="quiet"
+                variant="text"
                 onClick={() => {
                   setSections((prev) => prev.filter((_, i) => i !== index));
                   setDirty(true);
@@ -229,7 +229,7 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
         ))}
         <div className="flex flex-wrap items-center gap-s4">
           <Button
-            variant="secondary"
+            variant="outline"
             onClick={() => {
               setSections((prev) => [...prev, { type: "custom", heading: "", bodyMd: "", isVisible: true }]);
               setDirty(true);

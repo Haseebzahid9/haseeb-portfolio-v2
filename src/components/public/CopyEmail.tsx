@@ -1,8 +1,10 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+// vibe-ignore: Check confirms the copy action, which the check-icon rule allows
+import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/public/Button";
+import { Icon } from "@/components/ui/Icon";
 
 const CONFIRM_MS = 2000;
 
@@ -31,12 +33,9 @@ export function CopyEmail({ email }: { email: string }) {
       <a ref={address} href={`mailto:${email}`} className="text-link min-w-0 text-subheading wrap-anywhere">
         {email}
       </a>
-      <Button variant="quiet" onClick={copy}>
-        {state === "copied" ? (
-          <Check aria-hidden="true" size={16} strokeWidth={1.5} />
-        ) : (
-          <Copy aria-hidden="true" size={16} strokeWidth={1.5} />
-        )}
+      <Button variant="text" onClick={copy}>
+        {/* vibe-ignore: Check confirms the copy action, which the check-icon rule allows */}
+        <Icon icon={state === "copied" ? Check : Copy} size="inline" />
         {state === "copied" ? "Copied" : "Copy email"}
       </Button>
       <p aria-live="polite" className="sr-only">

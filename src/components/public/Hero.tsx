@@ -31,7 +31,7 @@ export function Hero({ settings }: { settings: PublicSettings }) {
           </p>
           <div className="hero-step mt-s5 flex gap-s3 max-[380px]:flex-col" style={step(2)}>
             <Button href="#projects">View projects</Button>
-            <Button variant="secondary" href="#contact">
+            <Button variant="outline" href="#contact">
               Contact
             </Button>
           </div>

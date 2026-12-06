@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
@@ -72,9 +71,8 @@ export function ProjectExplorer({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => apply(toggleFilter(filters, group, option.value))}
-                      className="inline-flex min-h-target shrink-0 items-center gap-s2 rounded-control border border-control px-s3 text-label whitespace-nowrap text-ink hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-wash pointer-fine:min-h-chip"
+                      className="inline-flex min-h-target shrink-0 items-center gap-s2 rounded-control border border-control px-s3 text-label whitespace-nowrap text-ink hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-wash aria-pressed:font-medium pointer-fine:min-h-chip"
                     >
-                      {selected ? <Check aria-hidden="true" size={14} strokeWidth={1.5} /> : null}
                       {option.label} <span className="tabular text-ink-3">{option.count}</span>
                     </button>
                   );
@@ -84,7 +82,7 @@ export function ProjectExplorer({
           ) : null,
         )}
         <Button
-          variant="quiet"
+          variant="text"
           className="self-start md:hidden"
           aria-expanded={showAll}
           onClick={() => setShowAll(!showAll)}
@@ -108,7 +106,7 @@ export function ProjectExplorer({
       ) : (
         <div className="mt-s4 flex flex-col items-center gap-s4 border-t border-rule py-s8 text-center">
           <p className="text-lead">No projects match these filters</p>
-          <Button variant="secondary" onClick={() => apply(emptyFilters())}>
+          <Button variant="outline" onClick={() => apply(emptyFilters())}>
             Clear filters
           </Button>
         </div>

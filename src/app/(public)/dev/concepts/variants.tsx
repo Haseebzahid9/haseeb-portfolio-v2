@@ -28,7 +28,7 @@ function ConceptButton({ href, children, primary = false }: { href: string; chil
     <a
       href={href}
       className={
-        "inline-flex min-h-target items-center justify-center gap-s2 rounded-plate px-s4 text-small font-medium " +
+        "inline-flex min-h-target items-center justify-center gap-s2 rounded-control px-s4 text-small font-medium " +
         "transition-colors duration-(--dur-1) " +
         (primary
           ? "bg-accent text-on-accent hover:bg-accent-strong"
@@ -187,7 +187,7 @@ function OpenButton({ project }: { project: ProjectSummary }) {
   return (
     <a
       href={`/projects/${project.slug}`}
-      className="inline-flex min-h-target items-center gap-s2 rounded-plate border border-control px-s4 text-small font-medium text-ink transition-colors duration-(--dur-1) hover:border-ink"
+      className="inline-flex min-h-target items-center gap-s2 rounded-control border border-control px-s4 text-small font-medium text-ink transition-colors duration-(--dur-1) hover:border-ink"
     >
       Open project
       <ArrowUpRight />

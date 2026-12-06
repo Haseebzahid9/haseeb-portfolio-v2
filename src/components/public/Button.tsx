@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { LoaderCircle } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react/dist/ssr";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
+export type ButtonVariant = "primary" | "outline" | "text" | "danger";
 
 type Common = {
   variant?: ButtonVariant;
+  /** Set on a navy band. */
+  tone?: "default" | "on-navy";
   /** Shows a spinner before the label and disables the control. The label stays. */
   loading?: boolean;
   className?: string;
@@ -32,26 +35,34 @@ const base =
   "duration-(--dur-1) ease-out active:scale-[0.98] lg:pointer-fine:min-h-target-fine " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
 
+// On a navy band the accent colours change to the on-navy set (Addendum 02 section 3).
+const onNavy: Partial<Record<ButtonVariant, string>> = {
+  primary: "bg-teal-on-navy text-navy hover:bg-on-navy active:bg-on-navy",
+  outline: "border-navy-rule text-on-navy hover:border-on-navy",
+  text: "text-teal-on-navy hover:text-on-navy",
+};
+
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-strong active:bg-accent-strong",
-  secondary: "border border-control bg-transparent text-ink hover:border-ink",
-  quiet: "px-s2 text-accent hover:text-accent-strong hover:underline",
+  outline: "border border-control bg-transparent text-ink hover:border-ink",
+  text: "px-s2 text-accent hover:text-accent-strong hover:underline",
   danger: "bg-danger text-on-accent hover:bg-danger/90",
 };
 
 export function Button(props: ButtonProps) {
-  const { variant = "primary", loading = false, className, children } = props;
-  const classes = cn(base, variants[variant], className);
+  const { variant = "primary", tone = "default", loading = false, className, children } = props;
+  const classes = cn(base, tone === "on-navy" ? (onNavy[variant] ?? variants[variant]) : variants[variant], className);
   const content = (
     <>
-      {loading ? <LoaderCircle aria-hidden="true" size={16} strokeWidth={1.5} className="animate-spin" /> : null}
+      {loading ? <Icon icon={CircleNotch} size="inline" className="animate-spin" /> : null}
       {children}
     </>
   );
 
   if (props.href !== undefined) {
-    const { href, variant: _v, loading: _l, className: _c, children: _ch, ...rest } = props;
+    const { href, variant: _v, tone: _t, loading: _l, className: _c, children: _ch, ...rest } = props;
     void _v;
+    void _t;
     void _l;
     void _c;
     void _ch;
@@ -67,8 +78,9 @@ export function Button(props: ButtonProps) {
     );
   }
 
-  const { variant: _v, loading: _l, className: _c, children: _ch, type = "button", disabled, ...rest } = props;
+  const { variant: _v, tone: _t, loading: _l, className: _c, children: _ch, type = "button", disabled, ...rest } = props;
   void _v;
+  void _t;
   void _l;
   void _c;
   void _ch;

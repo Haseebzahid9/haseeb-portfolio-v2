@@ -18,10 +18,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
-      # Anti-vibe-coded rules (Addendum 02 section 2). The old v1 components still break some of them until Tasks 5 and 6
-      # replace them, so this step reports without failing the build until then. Remove continue-on-error in Task 14.
+      # Anti-vibe-coded rules (Addendum 02 section 2). Clean since Task 5, so a finding now fails the build.
       - run: npm run vibe-check -- --no-db
-        continue-on-error: true
 
   # Real Supabase stack in Docker: migrations from empty, anon key via PostgREST, services as portfolio_app,
   # and real sign-in end to end (roadmap Phase 2 definition of done).

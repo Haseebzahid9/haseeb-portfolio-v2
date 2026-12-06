@@ -14,7 +14,7 @@ export function SignOutButton() {
     router.refresh();
   }
   return (
-    <Button variant="quiet" onClick={signOut} loading={busy}>
+    <Button variant="text" onClick={signOut} loading={busy}>
       Sign out
     </Button>
   );
