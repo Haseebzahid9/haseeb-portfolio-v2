@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <rect width="48" height="48" fill="#e9eff7"/>
 <g transform="translate(0 0)">
-<rect x="6" y="4" width="7" height="40" fill="#1b2b4b"/>
-<rect x="35" y="4" width="7" height="40" fill="#1b2b4b"/>
-<rect x="13" y="23" width="22" height="2" fill="#1b2b4b"/>
-<rect x="19" y="19" width="10" height="10" fill="#1f6f8b"/>
+<path d="M10 36L36 21V27L10 42Z" fill="#1f6f8b"/>
+<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="#1b2b4b"/>
+<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="#1b2b4b"/>
 </g>
 </svg>

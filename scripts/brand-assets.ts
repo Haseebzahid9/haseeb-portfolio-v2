@@ -18,13 +18,12 @@ const paper = "#e9eff7";
 function svg(inset: number) {
   // The mark is 48 units; inset leaves room around it on the tile.
   const total = 48 + inset * 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${total}" height="${total}" shape-rendering="crispEdges">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${total}" height="${total}">
 <rect width="${total}" height="${total}" fill="${paper}"/>
 <g transform="translate(${inset} ${inset})">
-<rect x="6" y="4" width="7" height="40" fill="${ink}"/>
-<rect x="35" y="4" width="7" height="40" fill="${ink}"/>
-<rect x="13" y="23" width="22" height="2" fill="${ink}"/>
-<rect x="19" y="19" width="10" height="10" fill="${accent}"/>
+<path d="M10 36L36 21V27L10 42Z" fill="${accent}"/>
+<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="${ink}"/>
+<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="${ink}"/>
 </g>
 </svg>
 `;

@@ -106,3 +106,9 @@ Open:
 - Navy-tone node uses accent-wash until Task 5 adds teal-on-navy (#6CC3DB).
 - The icon PNG files are generated; rerun npm run brand-assets if the geometry changes (it exists in Logo.tsx, icon.svg via the script, and OgCard).
 - The launcher is not yet wired to a button (Task 16).
+
+## Task 4 log (part 3: logo redrawn)
+
+- The owner rejected the square H as generic and asked for a more unique mark like a supplied picture (a forward-leaning, blade-like H). Redrawn as two tapered leaning blades with a slanted teal bar behind them (original drawing, not a copy of the picture). This departs from Addendum 02 section 3 (square ends, no rounding) on the owner's instruction; Addendum 02 should be updated to match.
+- Updated Logo.tsx, the favicon script (icons regenerated) and the OG card. Screens: audit/shots/t4-r3 and t4-r4.
+- 16 px: the blades keep the H shape; the bar is hard to see at that size.

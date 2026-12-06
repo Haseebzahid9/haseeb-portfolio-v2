@@ -11,7 +11,7 @@ export default function BrandPage() {
     <div className="container-page py-s8">
       <h1 className="text-title">H logo</h1>
       <p className="mt-s4 max-w-reading text-body-long text-ink-2">
-        Variant B: heavy strokes, a thin connection line and a square node. Shown on paper and on navy at 16, 32, 56 and
+        Two forward-leaning blades with a slanted teal bar behind them. Shown on paper and on navy at 16, 32, 56 and
         128 px, then as the wordmark, the launcher face and the browser icons.
       </p>
 

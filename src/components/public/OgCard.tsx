@@ -13,10 +13,9 @@ export function OgCard({ title, label, name }: { title: string; label?: string; 
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           {/* The H logo, drawn with the same geometry as the Logo component (the renderer cannot use CSS classes). */}
           <svg width="56" height="56" viewBox="0 0 48 48">
-            <rect x="6" y="4" width="7" height="40" fill={c.ink} />
-            <rect x="35" y="4" width="7" height="40" fill={c.ink} />
-            <rect x="13" y="23" width="22" height="2" fill={c.ink} />
-            <rect x="19" y="19" width="10" height="10" fill={c.accent} />
+            <path d="M10 36L36 21V27L10 42Z" fill={c.accent} />
+            <path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill={c.ink} />
+            <path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill={c.ink} />
           </svg>
           <div style={{ fontSize: 36, fontWeight: 700 }}>{name}</div>
         </div>
