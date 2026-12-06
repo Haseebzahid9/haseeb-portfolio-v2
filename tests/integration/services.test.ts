@@ -94,12 +94,12 @@ describe("seed (verified facts only)", () => {
   it("records education and the two internships as in the CV", async () => {
     const [edu] = await db.select().from(education);
     expect(edu).toMatchObject({
-      degree: "BS Computer Science",
-      institution: "FAST-NUCES",
+      degree: "Bachelor of Science in Computer Science",
+      institution: "FAST NUCES",
       startYear: 2023,
       endYear: 2027,
     });
-    expect(edu.isExpected).toBe(false);
+    expect(edu.isExpected).toBe(true);
     expect(edu.coursework).toEqual(educationSeed.coursework);
     const roles = (await db.select().from(experience)).map((e) => `${e.role} at ${e.organisation}`).sort();
     expect(roles).toEqual([
@@ -108,7 +108,7 @@ describe("seed (verified facts only)", () => {
     ]);
   });
 
-  it("publishes the four CV projects and leaves unconfirmed facts empty", async () => {
+  it("publishes the CV projects and leaves unconfirmed facts empty", async () => {
     const rows = await db.select().from(projects).where(eq(projects.publication, "published"));
     expect(rows.map((p) => p.title).sort()).toEqual(projectsSeed.map((p) => p.title).sort());
     for (const p of rows) {
@@ -120,7 +120,7 @@ describe("seed (verified facts only)", () => {
       expect(p.demoUrl).toBeNull();
       expect(p.periodStart).toBeNull();
     }
-    expect(await db.select().from(projectSections)).toHaveLength(projectsSeed.length);
+    expect(await db.select().from(projectSections)).toHaveLength(projectsSeed.flatMap((p) => p.sections).length);
   });
 
   it("does not overwrite owner edits when run again", async () => {

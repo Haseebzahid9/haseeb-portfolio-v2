@@ -16,7 +16,7 @@ import type {
  * give (project status, period, role, links, images) stay null and show as [TBD].
  */
 
-const slugify = (name: string) =>
+export const slugify = (name: string) =>
   name
     .toLowerCase()
     .replace(/\+/g, "p")
@@ -25,10 +25,10 @@ const slugify = (name: string) =>
 
 /* ---------- Skills (CV: Professional Skills) ---------- */
 
-const skillGroupsCv: { name: string; skills: string[] }[] = [
+export const skillGroupsCv: { name: string; skills: string[] }[] = [
   { name: "Languages", skills: ["JavaScript", "Python", "C++", "SQL", "HTML", "CSS"] },
   { name: "Frontend", skills: ["React.js", "React Native", "Vite", "Tailwind CSS", "Bootstrap", "Figma"] },
-  { name: "Backend", skills: ["Node.js", "Express.js", "FastAPI", "Flask", "RESTful APIs"] },
+  { name: "Backend", skills: ["Node.js", "Express.js", "FastAPI", "Flask", "RESTful APIs", "GitHub API"] },
   { name: "Databases", skills: ["MongoDB", "MySQL", "SQLite"] },
   {
     name: "AI and machine learning",
@@ -43,6 +43,7 @@ const skillGroupsCv: { name: string; skills: string[] }[] = [
       "LangChain",
       "LLM integration",
       "Prompt engineering",
+      "Google Gemini",
       "FAISS",
       "Embeddings",
     ],
@@ -52,13 +53,13 @@ const skillGroupsCv: { name: string; skills: string[] }[] = [
   { name: "Data science", skills: ["Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn", "TF-IDF"] },
   {
     name: "Tools",
-    skills: ["Git", "GitHub", "Docker", "CI/CD", "VS Code", "Pytest", "Streamlit", "MySQL Workbench", "MS Excel"],
+    skills: ["Git", "GitHub", "Docker", "CI/CD", "VS Code", "Pytest", "Streamlit", "MySQL Workbench", "MS Excel", "Cloudinary"],
   },
 ];
 
 /* ---------- Projects (CV: Projects) ---------- */
 
-type CvProject = {
+export type CvProject = {
   slug: string;
   title: string;
   category: string;
@@ -72,7 +73,7 @@ type CvProject = {
   results?: string;
 };
 
-const projectsCv: CvProject[] = [
+export const projectsCv: CvProject[] = [
   {
     slug: "eyeon-cctv-threat-detection",
     title: "EYEON: AI-Powered CCTV Threat Detection System",
@@ -195,7 +196,7 @@ const projectsCv: CvProject[] = [
   },
 ];
 
-const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
+export const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
 function toSummary(project: CvProject, index: number): ProjectSummary {
   return {
@@ -225,19 +226,25 @@ export function cvProjects(): ProjectSummary[] {
   return projectsCv.map(toSummary);
 }
 
+/** The sections of a project's case study, in order. The CV's wording only. */
+export function cvSections(project: CvProject): { type: "overview" | "features" | "results"; heading: string | null; bodyMd: string }[] {
+  return [
+    { type: "overview", heading: null, bodyMd: project.overview },
+    { type: "features", heading: "What it does", bodyMd: list(project.points) },
+    ...(project.results ? [{ type: "results" as const, heading: null, bodyMd: project.results }] : []),
+  ];
+}
+
 export function cvProject(slug: string): ProjectDetail | null {
   const index = projectsCv.findIndex((p) => p.slug === slug);
   if (index < 0) return null;
   const project = projectsCv[index];
   const all = cvProjects();
   const pair = (i: number) => (all[i] ? { slug: all[i].slug, title: all[i].title } : null);
-  const sections: ProjectDetail["sections"] = [
-    { id: `${slug}-overview`.padEnd(36, "0"), type: "overview", heading: null, bodyMd: project.overview },
-    { id: `${slug}-features`.padEnd(36, "0"), type: "features", heading: "What it does", bodyMd: list(project.points) },
-    ...(project.results
-      ? [{ id: `${slug}-results`.padEnd(36, "0"), type: "results" as const, heading: null, bodyMd: project.results }]
-      : []),
-  ];
+  const sections: ProjectDetail["sections"] = cvSections(project).map((section, i) => ({
+    ...section,
+    id: `${slug}-${i}`.padEnd(36, "0"),
+  }));
   return {
     ...all[index],
     id: slug,
@@ -257,6 +264,11 @@ export function cvProject(slug: string): ProjectDetail | null {
 }
 
 /* ---------- Experience, education, certificates (CV) ---------- */
+
+export const experienceCvSkills = {
+  "exp-nexappra": ["Node.js", "Express.js", "RESTful APIs", "SQL"],
+  "exp-amrood": ["React.js", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+};
 
 export const cvExperience: ExperienceEntry[] = [
   {
@@ -395,3 +407,4 @@ export const cvSettings: PublicSettings = {
     showCvLink: true,
   },
 };
+

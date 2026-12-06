@@ -29,7 +29,7 @@ afterAll(async () => {
 describe("public read models", () => {
   it("lists the seeded CV projects with no status claimed", async () => {
     const seeded = await listPublishedProjects(db);
-    expect(seeded).toHaveLength(4);
+    expect(seeded).toHaveLength(7);
     expect(seeded.every((p) => p.status === null && p.role === null)).toBe(true);
   });
 

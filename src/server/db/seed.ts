@@ -69,7 +69,7 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
     }
   }
 
-  for (const [index, { overviewMd, skills: used, ...entry }] of projectsSeed.entries()) {
+  for (const [index, { sections, skills: used, featured, ...entry }] of projectsSeed.entries()) {
     // Only a newly inserted project gets its section and technologies, so later owner edits survive.
     const [row] = await db
       .insert(projects)
@@ -77,14 +77,16 @@ export async function runSeed(db: Database): Promise<{ categories: number; skill
         ...entry,
         publication: "published",
         publishedAt: new Date(),
-        isFeatured: true,
-        featuredOrder: index + 1,
+        isFeatured: featured,
+        featuredOrder: featured ? index + 1 : null,
         sortOrder: index,
       })
       .onConflictDoNothing()
       .returning({ id: projects.id });
     if (!row) continue;
-    await db.insert(projectSections).values({ projectId: row.id, type: "overview", bodyMd: overviewMd, sortOrder: 0 });
+    for (const [order, section] of sections.entries()) {
+      await db.insert(projectSections).values({ projectId: row.id, ...section, sortOrder: order });
+    }
     for (const [order, slug] of used.entries()) {
       const [skill] = await db.select({ id: skills.id }).from(skills).where(eq(skills.slug, slug));
       await db
