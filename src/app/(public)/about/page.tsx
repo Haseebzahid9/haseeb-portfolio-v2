@@ -15,7 +15,7 @@ import { getCertifications, getEducation, getExperience, getSettings, getSkillGr
 
 export const metadata: Metadata = pageMetadata({
   title: "About Haseeb Raza",
-  description: "Background, internships at NexAppra and Amrood Labs, education at FAST NUCES, and the tools I use.",
+  description: "Background, internships at NexAppra and Amrood Labs, education at FAST-NUCES, and the tools I use.",
   path: "/about",
   type: "profile",
 });

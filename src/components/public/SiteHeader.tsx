@@ -162,7 +162,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
       ref={headerRef}
       className={cn(
         "sticky top-0 z-40 transition-transform duration-(--dur-3) ease-out",
-        scrolled ? "border-b border-rule bg-paper/92" : "border-b border-transparent bg-paper",
+        scrolled ? "border-b border-rule bg-paper" : "border-b border-transparent bg-paper",
         hidden && "max-md:-translate-y-full",
       )}
     >

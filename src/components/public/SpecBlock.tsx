@@ -8,7 +8,10 @@ export type SpecItem = { term: string; value: ReactNode; numeric?: boolean };
  * Aligned definition list for Role, Team, Period, Stack, Status (UI_UX 4, 8.4).
  * Terms use the label size in ink-3, values the small size in ink. Dates line up with tabular numerals.
  */
-export function SpecBlock({ items, className }: { items: SpecItem[]; className?: string }) {
+export function SpecBlock({ items: all, className }: { items: SpecItem[]; className?: string }) {
+  // Rows without a value are left out, never shown empty.
+  const items = all.filter((item) => item.value !== null && item.value !== undefined && item.value !== false);
+  if (!items.length) return null;
   return (
     <dl className={cn("grid grid-cols-[max-content_1fr] gap-x-s5 gap-y-s2", className)}>
       {items.map((item) => (

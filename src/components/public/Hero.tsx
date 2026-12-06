@@ -3,7 +3,7 @@ import { Button } from "@/components/public/Button";
 import { HeroSeen } from "@/components/public/HeroSeen";
 import { SocialLinks } from "@/components/public/SocialLinks";
 import { SpecBlock } from "@/components/public/SpecBlock";
-import { Fact, Tbd } from "@/components/public/Tbd";
+import { fact, Tbd } from "@/components/public/Tbd";
 import { statusItems } from "@/lib/format";
 import { socialLinks } from "@/lib/layout-content";
 import type { PublicSettings } from "@/lib/schemas/settings";
@@ -41,7 +41,7 @@ export function Hero({ settings }: { settings: PublicSettings }) {
             className="md:grid-cols-[max-content_1fr_max-content_1fr] lg:grid-cols-[max-content_1fr]"
             items={statusItems(settings).map(({ term, value }) => ({
               term,
-              value: <Fact value={value} />,
+              value: fact(value),
               numeric: term === "Graduating",
             }))}
           />

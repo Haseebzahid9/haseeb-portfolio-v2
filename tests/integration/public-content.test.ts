@@ -67,7 +67,7 @@ describe("public read models", () => {
       "NexAppra Software House",
       "Amrood Labs (Pvt) Ltd",
     ]);
-    expect((await listEducation(db))[0]).toMatchObject({ institution: "FAST NUCES", isExpected: true });
+    expect((await listEducation(db))[0]).toMatchObject({ institution: "FAST-NUCES", isExpected: true });
   });
 
   it("seeds only verified identity facts", async () => {

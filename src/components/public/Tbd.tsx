@@ -1,20 +1,10 @@
-import { cn } from "@/lib/cn";
-
-/** A fact the owner has not supplied, marked so nobody reads it as real copy. */
-export function Tbd({ children, className }: { children: string; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "box-decoration-clone rounded-plate border border-dashed border-control px-s1 text-ink-2",
-        className,
-      )}
-    >
-      {children.startsWith("[TBD]") ? children : `[TBD] ${children}`}
-    </span>
-  );
+/**
+ * Facts the owner has not supplied are never shown to visitors (Addendum 02 section 1, item 2): empty fields
+ * and placeholder sentences are simply left out. The admin lists what is missing (Needs review, Task 19).
+ */
+export function Tbd(_props: { children?: string; className?: string }) {
+  return null;
 }
 
-/** Shows a value, or marks it when it is a placeholder. */
-export function Fact({ value }: { value: string }) {
-  return value.startsWith("[TBD]") ? <Tbd>{value}</Tbd> : <>{value}</>;
-}
+/** The value, or null when it is a placeholder marker, so callers can leave the row out. */
+export const fact = (value: string): string | null => (value.startsWith("[TBD]") ? null : value);

@@ -69,3 +69,6 @@ npm run db:seed      # seed verified facts only
 - Lint, typecheck, unit and relevant E2E tests pass.
 - Works at 360 px and 1280 px widths; keyboard-only check done for new interactive UI.
 - No item from UI_UX §16 introduced.
+
+
+Skills per task type, testing and security review process: `docs/engineering/CLAUDE_WORKFLOW.md`.

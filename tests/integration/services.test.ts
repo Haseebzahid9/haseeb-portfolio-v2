@@ -95,7 +95,7 @@ describe("seed (verified facts only)", () => {
     const [edu] = await db.select().from(education);
     expect(edu).toMatchObject({
       degree: "Bachelor of Science in Computer Science",
-      institution: "FAST NUCES",
+      institution: "FAST-NUCES",
       startYear: 2023,
       endYear: 2027,
     });

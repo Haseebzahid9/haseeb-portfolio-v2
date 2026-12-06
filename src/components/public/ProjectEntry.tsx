@@ -3,7 +3,7 @@ import { MediaImage } from "@/components/public/CaseStudyBody";
 import { DiagramPlate } from "@/components/public/DiagramPlate";
 import { SpecBlock, type SpecItem } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
-import { Fact, Tbd } from "@/components/public/Tbd";
+import { fact, Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
 import { cn } from "@/lib/cn";
 import { tbd, yearRange } from "@/lib/format";
@@ -31,12 +31,12 @@ function specItems(p: ProjectSummary, layout: EntryLayout): SpecItem[] {
     .join(", ");
   const period = yearRange(p.periodStart, p.periodEnd, p.isOngoing) ?? tbd("Period");
   return [
-    { term: "Role", value: <Fact value={p.role ?? tbd("Role")} /> },
-    ...(layout === "lead" ? [{ term: "Team", value: <Fact value={team} /> }] : []),
+    { term: "Role", value: fact(p.role ?? tbd("Role")) },
+    ...(layout === "lead" ? [{ term: "Team", value: fact(team) }] : []),
     { term: "Category", value: categoryLabels[p.category] ?? p.category },
-    { term: "Period", numeric: true, value: <Fact value={period} /> },
-    { term: "Stack", value: <Fact value={stack || tbd("Stack")} /> },
-    { term: "Status", value: p.status ? <StatusMarker status={p.status} /> : <Fact value={tbd("Status")} /> },
+    { term: "Period", numeric: true, value: fact(period) },
+    { term: "Stack", value: fact(stack || tbd("Stack")) },
+    { term: "Status", value: p.status ? <StatusMarker status={p.status} /> : null },
   ];
 }
 

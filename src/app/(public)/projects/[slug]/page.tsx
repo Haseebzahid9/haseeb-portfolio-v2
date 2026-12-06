@@ -7,7 +7,7 @@ import { ProjectEntry } from "@/components/public/ProjectEntry";
 import { Section } from "@/components/public/Section";
 import { SpecBlock } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
-import { Fact, Tbd } from "@/components/public/Tbd";
+import { fact, Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
 import { JsonLd } from "@/components/public/JsonLd";
 import { tbd, yearRange } from "@/lib/format";
@@ -100,14 +100,14 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
           <SpecBlock
             className="lg:col-span-4 lg:self-end"
             items={[
-              { term: "Role", value: <Fact value={project.role ?? tbd("Role")} /> },
-              { term: "Team", value: <Fact value={team} /> },
+              { term: "Role", value: fact(project.role ?? tbd("Role")) },
+              { term: "Team", value: fact(team) },
               { term: "Category", value: categoryLabels[project.category] ?? project.category },
-              { term: "Period", numeric: true, value: <Fact value={period} /> },
-              { term: "Stack", value: <Fact value={stack || tbd("Stack")} /> },
+              { term: "Period", numeric: true, value: fact(period) },
+              { term: "Stack", value: fact(stack || tbd("Stack")) },
               {
                 term: "Status",
-                value: project.status ? <StatusMarker status={project.status} /> : <Fact value={tbd("Status")} />,
+                value: project.status ? <StatusMarker status={project.status} /> : null,
               },
             ]}
           />

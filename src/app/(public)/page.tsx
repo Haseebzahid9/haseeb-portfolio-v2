@@ -29,7 +29,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: "Haseeb Raza, software developer",
   description:
-    "Computer science student at FAST NUCES and full-stack developer based in Lahore. Case studies, experience and contact.",
+    "Computer science student at FAST-NUCES and full-stack developer based in Lahore. Case studies, experience and contact.",
   path: "/",
   type: "profile",
 });

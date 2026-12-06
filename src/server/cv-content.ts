@@ -314,7 +314,7 @@ export const cvEducation: EducationEntry[] = [
     id: "edu-fast",
     degree: "Bachelor of Science in Computer Science",
     field: null,
-    institution: "FAST NUCES",
+    institution: "FAST-NUCES",
     startYear: 2023,
     endYear: 2027,
     isExpected: true,
@@ -368,23 +368,23 @@ export function cvSkillGroups(): SkillGroup[] {
 /* ---------- Settings ---------- */
 
 const summary =
-  "Computer Science student at FAST NUCES with practical experience in frontend and backend development, along with a growing focus on AI and Data Science. Skilled in React.js, Node.js, Python, SQL, and MongoDB, with experience building full-stack applications, RESTful APIs, machine learning models, and computer vision systems.";
+  "Computer Science student at FAST-NUCES with practical experience in frontend and backend development, along with a growing focus on AI and Data Science. Skilled in React.js, Node.js, Python, SQL, and MongoDB, with experience building full-stack applications, RESTful APIs, machine learning models, and computer vision systems.";
 
 export const cvSettings: PublicSettings = {
   identity: {
     displayName: "Haseeb Raza",
     roleStatement: "I build full-stack applications, with a growing focus on AI and data science.",
     heroIntro:
-      "Computer Science student at FAST NUCES in Lahore, with internships in backend and React development.",
+      "Computer Science student at FAST-NUCES in Lahore, with internships in backend and React development.",
     intro: summary,
     bioMd: [
       summary,
       "I have a strong foundation in Data Structures and Algorithms, Database Management Systems, and software engineering. I am interested in building practical software solutions and applying technology to real-world problems.",
-      "Societies and activities: Lead of the Cyber Security Society at FAST NUCES. Member of Google Developer Groups on Campus (GDGoC) and the Photography Society (FPS), both at FAST NUCES.",
+      "Societies and activities: Lead of the Cyber Security Society at FAST-NUCES. Member of Google Developer Groups on Campus (GDGoC) and the Photography Society (FPS), both at FAST-NUCES.",
       "Languages: English (fluent), Urdu (native), Punjabi (fluent).",
     ].join("\n\n"),
     programme: "BS Computer Science",
-    institution: "FAST NUCES",
+    institution: "FAST-NUCES",
     graduationYear: 2027,
     location: "Lahore, Pakistan",
   },

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   ],
   partialPrefetching: true,
   poweredByHeader: false,
+  // Addendum 02 section 1 item 4: bottom-right belongs to the guide launcher, not the Next.js dev badge.
+  devIndicators: false,
   // NFR-034. Admin routes get their nonce policy from src/proxy.ts instead, so they are left out here.
   headers: async () => [
     { source: "/:path*", headers: securityHeaders(!isProduction) },
