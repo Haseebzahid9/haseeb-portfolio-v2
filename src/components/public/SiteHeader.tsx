@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
 import type { NavItem } from "@/lib/layout-content";
+import { Logo } from "@/components/brand/Logo";
 
 const HIDE_AFTER = 64; // px scrolled before the header hides on small screens (UI_UX 8.1)
 const SCROLLED_AT = 8; // px scrolled before the bottom rule appears
@@ -167,8 +168,8 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
       )}
     >
       <div className="container-page flex h-header items-center justify-between gap-s4 md:h-header-md">
-        <Link href="/" translate="no" className="text-subheading font-semibold whitespace-nowrap text-ink">
-          {name}
+        <Link href="/" aria-label={`${name}, home`}>
+          <Logo variant="wordmark" name={name} size={28} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-s5 md:flex xl:gap-s6">
@@ -200,9 +201,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
       >
         <div className="container-page flex min-h-full flex-col">
           <div className="flex h-header shrink-0 items-center justify-between">
-            <span translate="no" className="text-subheading font-semibold">
-              {name}
-            </span>
+            <Logo variant="wordmark" name={name} size={28} />
             <button
               type="button"
               onClick={closeMenu}

@@ -10,7 +10,16 @@ export function OgCard({ title, label, name }: { title: string; label?: string; 
         <div style={{ fontSize: title.length > 48 ? 60 : 72, fontWeight: 700, lineHeight: 1.1, maxWidth: 1000 }}>{title}</div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderTop: `2px solid ${c.rule}`, paddingTop: 28 }}>
-        <div style={{ fontSize: 36, fontWeight: 700 }}>{name}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          {/* The H logo, drawn with the same geometry as the Logo component (the renderer cannot use CSS classes). */}
+          <svg width="56" height="56" viewBox="0 0 48 48">
+            <rect x="6" y="4" width="7" height="40" fill={c.ink} />
+            <rect x="35" y="4" width="7" height="40" fill={c.ink} />
+            <rect x="13" y="23" width="22" height="2" fill={c.ink} />
+            <rect x="19" y="19" width="10" height="10" fill={c.accent} />
+          </svg>
+          <div style={{ fontSize: 36, fontWeight: 700 }}>{name}</div>
+        </div>
       </div>
     </div>
   );

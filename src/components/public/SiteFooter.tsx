@@ -4,6 +4,7 @@ import { Tbd } from "@/components/public/Tbd";
 import { navItems, socialLinks } from "@/lib/layout-content";
 import type { PublicSettings } from "@/lib/schemas/settings";
 import { site } from "@/lib/site";
+import { Logo } from "@/components/brand/Logo";
 
 // Cached so the year is computed once per build and revalidation (FR-011), not per request.
 async function Year() {
@@ -20,9 +21,7 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
       <div className="container-page flex flex-col gap-s7">
         <div className="grid gap-s6 md:grid-cols-3 md:gap-s5">
           <div className="flex flex-col gap-s1">
-            <p translate="no" className="text-subheading font-semibold">
-              {name}
-            </p>
+            <Logo variant="wordmark" name={name} size={28} />
             <p className="text-small text-ink-2">{footer?.roleLine ?? <Tbd>Role line</Tbd>}</p>
             <p className="text-small text-ink-2">{footer?.locationLine ?? <Tbd>Location</Tbd>}</p>
           </div>

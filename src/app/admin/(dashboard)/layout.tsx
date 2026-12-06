@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { SignOutButton } from "@/components/admin/SignOutButton";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
+import { Logo } from "@/components/brand/Logo";
 
 // Admin content depends on the signed-in session, so navigations wait for the server.
 export const instant = false;
@@ -12,6 +13,9 @@ async function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <aside className="flex flex-col gap-s5 border-b border-rule bg-surface p-s5 lg:w-62 lg:shrink-0 lg:border-r lg:border-b-0">
+        <Link href="/admin" aria-label="Admin dashboard">
+          <Logo variant="wordmark" name="Admin" size={28} />
+        </Link>
         <nav aria-label="Admin" className="flex flex-col gap-s2 text-small">
           {[
             ["/admin", "Dashboard"],

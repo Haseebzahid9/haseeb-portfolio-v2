@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "prebuild": "node --env-file-if-exists=.env.local --import tsx scripts/check-env.ts",
     "vibe-check": "node --env-file-if-exists=.env.local --import tsx scripts/vibe-check.ts",
+    "brand-assets": "node --import tsx scripts/brand-assets.ts",
     "shots": "node --env-file-if-exists=.env.local --import tsx scripts/shots.ts",
     "db:generate": "node --conditions=react-server ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",

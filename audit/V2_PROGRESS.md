@@ -92,3 +92,17 @@ Open:
 - Crispness at 16 px: A thins to hairlines and loses the node, C turns muddy, B stays legible. Recommendation: B.
 - Not yet done (after the pick): src/components/brand/Logo.tsx, app/icon.svg, 32 px PNG favicon, app/apple-icon.png, Open Graph template, admin logo, guide launcher mark, replacing old logo uses.
 - Navy tone uses a stand-in teal until Task 5 adds the navy tokens.
+
+## Task 4 log (part 2: variant B built)
+
+Done:
+- Owner picked B. src/components/brand/Logo.tsx (variant mark or wordmark, tone default or on-navy, size), LauncherMark.tsx (56 px navy disc, no sparkle).
+- Favicon set from scripts/brand-assets.ts (npm run brand-assets): src/app/icon.svg, icon.png (32), favicon.ico (replaced the old file), apple-icon.png (180, padded).
+- Open Graph card carries the logo next to the name. Admin sidebar and login show the logo. Header, mobile menu and footer use the wordmark (there was no earlier logo, only the name as text).
+- /dev/brand now shows the final logo at 16, 32, 56 and 128 px on paper and navy, the launcher face and the icons. Concept variants A and C removed (marks.tsx).
+- Crispness checked in audit/shots/t4-r2: the 16 px mark keeps both strokes and a visible node.
+
+Open:
+- Navy-tone node uses accent-wash until Task 5 adds teal-on-navy (#6CC3DB).
+- The icon PNG files are generated; rerun npm run brand-assets if the geometry changes (it exists in Logo.tsx, icon.svg via the script, and OgCard).
+- The launcher is not yet wired to a button (Task 16).
