@@ -1,8 +1,8 @@
 import "server-only";
-import { eq, inArray } from "drizzle-orm";
+import { asc, desc, eq, inArray } from "drizzle-orm";
 import type { Database } from "@/server/db/client";
 import { projects } from "@/server/db/schema";
-import { ValidationError } from "@/server/errors";
+import { NotFoundError, PublishBlockedError, ValidationError } from "@/server/errors";
 
 /**
  * Sets the featured list in order (FR-070, API PUT /admin/projects/featured). At most 4 published projects.
@@ -32,4 +32,41 @@ export async function setFeaturedProjects(db: Database, ids: string[]): Promise<
         .where(eq(projects.id, id));
     }
   });
+}
+
+/** Rows for the admin project list (FR-059): every state, newest edit first. */
+export async function listAdminProjects(db: Database) {
+  return db
+    .select({
+      id: projects.id,
+      slug: projects.slug,
+      title: projects.title,
+      summary: projects.summary,
+      publication: projects.publication,
+      isFeatured: projects.isFeatured,
+      updatedAt: projects.updatedAt,
+    })
+    .from(projects)
+    .orderBy(asc(projects.sortOrder), desc(projects.updatedAt));
+}
+
+/**
+ * Publishes or returns a project to draft (FR-066, FR-068). A project needs a title and a summary to go live.
+ * The cover-image rule (FR-069) arrives with uploads. Unpublishing also removes it from the featured list.
+ */
+export async function setPublication(db: Database, id: string, target: "published" | "draft") {
+  const [row] = await db.select().from(projects).where(eq(projects.id, id));
+  if (!row) throw new NotFoundError("Project not found.");
+  if (target === "published" && !row.summary?.trim()) {
+    throw new PublishBlockedError([{ code: "MISSING_SUMMARY", message: "Add a summary." }]);
+  }
+  await db
+    .update(projects)
+    .set(
+      target === "published"
+        ? { publication: "published", publishedAt: row.publishedAt ?? new Date() }
+        : { publication: "draft", isFeatured: false, featuredOrder: null },
+    )
+    .where(eq(projects.id, id));
+  return { slug: row.slug };
 }

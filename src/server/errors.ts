@@ -80,3 +80,9 @@ export class ExternalServiceError extends AppError {
     super(502, "UPSTREAM_ERROR", message);
   }
 }
+
+export class PublishBlockedError extends AppError {
+  constructor(reasons: { code: string; message: string }[]) {
+    super(409, "PUBLISH_BLOCKED", "This project can't be published yet.", undefined, { reasons });
+  }
+}

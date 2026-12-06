@@ -13,10 +13,15 @@ async function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <aside className="flex flex-col gap-s5 border-b border-rule bg-surface p-s5 lg:w-62 lg:shrink-0 lg:border-r lg:border-b-0">
         <nav aria-label="Admin" className="flex flex-col gap-s2 text-small">
-          {/* Sections are added with the phase that builds them (Phase 5). */}
-          <Link href="/admin" aria-current="page" className="font-medium text-ink">
-            Dashboard
-          </Link>
+          {[
+            ["/admin", "Dashboard"],
+            ["/admin/projects", "Projects"],
+            ["/admin/messages", "Messages"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="text-ink hover:underline">
+              {label}
+            </Link>
+          ))}
         </nav>
         <div className="mt-auto flex flex-col gap-s2 text-small">
           <a href="/" target="_blank" rel="noopener noreferrer" className="text-link">
