@@ -3,6 +3,7 @@ import { getEnv } from "@/server/env";
 import { AuthError } from "@/server/errors";
 import { isCronAuthorized } from "@/server/http/cron";
 import { ok, withRoute } from "@/server/http/envelope";
+import { purgeOldActivity } from "@/server/services/activity";
 import { previousDay, purgeOldAnalytics, rollupDay } from "@/server/services/analytics";
 import { purgeExpiredBuckets } from "@/server/services/rate-limit";
 
@@ -17,5 +18,6 @@ export const GET = withRoute("cron.analytics", async (request) => {
   const dailyRows = await rollupDay(db, day);
   const purgedSessions = await purgeOldAnalytics(db);
   const purgedBuckets = await purgeExpiredBuckets(db);
+  await purgeOldActivity(db);
   return ok({ day, dailyRows, purgedSessions, purgedBuckets });
 });

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
+import { AdminNav } from "@/components/admin/AdminNav";
 import { SignOutButton } from "@/components/admin/SignOutButton";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { Logo } from "@/components/brand/Logo";
+import { getDb } from "@/server/db/client";
+import { unreadCount } from "@/server/services/admin-messages";
 
 // Admin content depends on the signed-in session, so navigations wait for the server.
 export const instant = false;
@@ -10,36 +13,20 @@ export const instant = false;
 // Every admin page renders behind this guard (FR-053). It reads the session at request time, so it sits in Suspense.
 async function AdminShell({ children }: { children: ReactNode }) {
   const admin = await requireAdminPage();
+  const unread = await unreadCount(getDb());
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <aside className="flex flex-col gap-s5 border-b border-rule bg-surface p-s5 lg:w-62 lg:shrink-0 lg:border-r lg:border-b-0">
-        <Link href="/admin" aria-label="Admin dashboard">
-          <Logo variant="wordmark" name="Admin" size={28} />
+      <aside className="flex flex-col gap-s4 border-b border-navy-rule bg-navy p-s4 text-on-navy lg:sticky lg:top-0 lg:h-dvh lg:w-62 lg:shrink-0 lg:overflow-y-auto lg:border-b-0">
+        <Link href="/admin" aria-label="Admin dashboard" className="self-start">
+          <Logo variant="wordmark" tone="on-navy" name="Admin" size={32} />
         </Link>
-        <nav aria-label="Admin" className="flex flex-col gap-s2 text-small">
-          {[
-            ["/admin", "Dashboard"],
-            ["/admin/projects", "Projects"],
-            ["/admin/experience", "Experience"],
-            ["/admin/education", "Education"],
-            ["/admin/skills", "Skills"],
-            ["/admin/certificates", "Certificates"],
-            ["/admin/messages", "Messages"],
-            ["/admin/visitors", "Visitors"],
-            ["/admin/resume", "Resume"],
-            ["/admin/settings", "Settings"],
-          ].map(([href, label]) => (
-            <Link key={href} href={href} className="text-ink hover:underline">
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-auto flex flex-col gap-s2 text-small">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="text-link">
+        <AdminNav unread={unread} />
+        <div className="mt-auto flex flex-wrap items-center gap-s4 text-small lg:flex-col lg:items-start lg:gap-s2">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="text-teal-on-navy underline underline-offset-4">
             View site<span className="sr-only"> (opens in new tab)</span>
           </a>
-          <p className="break-all text-ink-3">{admin.email}</p>
-          <SignOutButton />
+          <p className="break-all text-on-navy-2">{admin.email}</p>
+          <SignOutButton tone="on-navy" />
         </div>
       </aside>
       <main id="content" className="min-w-0 flex-1 p-s5 lg:p-s7">
@@ -51,7 +38,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
 
 export default function DashboardLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <Suspense fallback={<p className="p-s5 text-small text-ink-2">Loading…</p>}>
+    <Suspense fallback={<p className="p-s5 text-small text-ink-2">Loading</p>}>
       <AdminShell>{children}</AdminShell>
     </Suspense>
   );

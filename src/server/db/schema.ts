@@ -629,3 +629,20 @@ export const analyticsDaily = pgTable(
   },
   (t) => [primaryKey({ columns: [t.day, t.metric, t.key] })],
 );
+
+// Owner request, 7 Dec 2026: a record of what was done in the admin. One owner, so no actor column; no IP, email or
+// content is stored. Kept 13 months, like the visit statistics.
+export const adminActivity = pgTable(
+  "admin_activity",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    action: text("action").notNull(),
+    target: text("target").notNull().default(""),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("admin_activity_action_length", sql`char_length(${t.action}) between 1 and 80`),
+    check("admin_activity_target_length", sql`char_length(${t.target}) <= 200`),
+    index("admin_activity_created_idx").on(t.createdAt.desc()),
+  ],
+);

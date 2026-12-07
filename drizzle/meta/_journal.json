@@ -50,6 +50,13 @@
       "when": 1796651223012,
       "tag": "0006_analytics",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796661500482,
+      "tag": "0007_admin_activity",
+      "breakpoints": true
     }
   ]
 }

@@ -293,3 +293,26 @@ export async function exportEvents(db: Database, range: Range) {
     .orderBy(asc(e.createdAt))
     .limit(EXPORT_LIMIT);
 }
+
+/** The latest things visitors did, newest first, with where each session is from. */
+export async function recentEvents(db: Database, limit = 12) {
+  return db
+    .select({
+      sessionId: e.sessionId,
+      name: e.name,
+      path: e.path,
+      project: e.project,
+      section: e.section,
+      target: e.target,
+      durationMs: e.durationMs,
+      scrollPct: e.scrollPct,
+      createdAt: e.createdAt,
+      country: s.country,
+      device: s.device,
+    })
+    .from(e)
+    .innerJoin(s, eq(s.id, e.sessionId))
+    .where(sql`${e.name} not in ('section_view', 'page_leave')`)
+    .orderBy(desc(e.createdAt))
+    .limit(limit);
+}

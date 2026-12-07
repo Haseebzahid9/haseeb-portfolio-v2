@@ -1,7 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { connection, NextResponse, type NextRequest } from "next/server";
+import { after, connection, NextResponse, type NextRequest } from "next/server";
 import type { ZodType } from "zod";
+import { isRecorded } from "@/lib/activity";
 import { AppError, BadRequestError, ValidationError } from "@/server/errors";
 
 /** Short id returned in x-request-id and in every error body (API conventions, NFR-036). */
@@ -34,6 +35,27 @@ export function errorResponse(error: unknown, requestId: string): NextResponse {
   );
 }
 
+/** Writes the admin activity record after the response. It never changes or delays the answer. */
+function noteActivity(action: string, request: Request) {
+  if (request.method === "GET" || !isRecorded(action)) return;
+  const target = new URL(request.url).pathname.replace(/^\/api\/v1\/admin\//, "");
+  try {
+    after(async () => {
+      try {
+        const [{ getDb }, { recordActivity }] = await Promise.all([
+          import("@/server/db/client"),
+          import("@/server/services/activity"),
+        ]);
+        await recordActivity(getDb(), action, target);
+      } catch (error) {
+        logEvent("error", { route: "admin.activity", error: error instanceof Error ? error.message : "unknown" });
+      }
+    });
+  } catch {
+    // Outside a request (a unit test calling the handler directly) there is nowhere to schedule the write.
+  }
+}
+
 type Handler = (request: NextRequest, context: { requestId: string }) => Promise<Response>;
 
 /** Wraps a route handler: request id, error mapping, response header, one log line per failure. */
@@ -46,9 +68,13 @@ export function withRoute(route: string, handler: Handler) {
     try {
       const response = await handler(request, { requestId });
       response.headers.set("x-request-id", requestId);
+      if (response.ok) noteActivity(route, request);
       return response;
     } catch (error) {
       const known = error instanceof AppError;
+      if (route === "admin.auth.login" && known && (error.status === 401 || error.status === 403)) {
+        noteActivity("admin.auth.login_failed", request);
+      }
       logEvent(known && error.status < 500 ? "info" : "error", {
         requestId,
         route,

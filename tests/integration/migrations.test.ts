@@ -41,6 +41,7 @@ describe("migrations from empty", () => {
       "analytics_sessions",
       "analytics_events",
       "analytics_daily",
+      "admin_activity",
     ]) {
       expect(names).toContain(t);
     }

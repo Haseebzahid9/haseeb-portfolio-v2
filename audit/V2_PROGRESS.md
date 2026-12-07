@@ -280,3 +280,11 @@ Done (Addendum 02 section 7):
 - Local database and storage only: run the script against the hosted project after deploying.
 - For the owner: the repo match is by name and needs confirming; the job portal's own pages show figures and testimonials that look like sample content.
 - Checks: lint, typecheck, 197 tests, vibe-check, build, 78 Playwright tests.
+
+## Owner request, 7 Dec: admin dashboard and activity record
+
+- Navy grouped sidebar with icons and unread count (one scrolling row on phones); entrance, bar and live-marker motion (off with reduced motion).
+- Dashboard: live count, today and 7-day table, 14-day chart, visitor activity feed, funnel, latest messages, recent changes, needs-review counts; refreshes every 30 s.
+- Activity record (migration 0007, /admin/activity): successful admin changes, sign-ins and failed sign-ins; no IP, email or content; 13 months.
+- Part of Task 19 only: command palette, search, toasts and uploads are still to do.
+- Checks: axe and overflow clean on /admin, /admin/activity, /admin/projects; lint, typecheck, 200 tests, vibe-check, build, 78 Playwright tests.

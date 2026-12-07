@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/public/Button";
 
-export function SignOutButton() {
+export function SignOutButton({ tone }: { tone?: "default" | "on-navy" } = {}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   async function signOut() {
@@ -14,7 +14,7 @@ export function SignOutButton() {
     router.refresh();
   }
   return (
-    <Button variant="text" onClick={signOut} loading={busy}>
+    <Button variant="text" tone={tone} onClick={signOut} loading={busy}>
       Sign out
     </Button>
   );

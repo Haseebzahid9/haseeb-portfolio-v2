@@ -130,6 +130,30 @@
     }
   }
 
+  /* Admin motion (owner request, 7 Dec 2026): blocks rise in one after another, bars grow from the left and the
+     live marker pulses. Transform and opacity only, and none of it with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .admin-enter {
+      animation: hero-in var(--dur-4) var(--ease-out) both;
+      animation-delay: calc(var(--step, 0) * var(--dur-hero-stagger));
+    }
+    .admin-bar {
+      animation: admin-bar var(--dur-hero) var(--ease-out) both;
+      animation-delay: calc(var(--step, 0) * var(--dur-hero-stagger));
+    }
+    .admin-live {
+      animation: skeleton-pulse 1.8s var(--ease-in-out) infinite;
+    }
+  }
+  .admin-bar {
+    transform-origin: left;
+  }
+  @keyframes admin-bar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
   /* Link inside prose (UI_UX 7.7): accent, 1 px underline, hover thickens to 2 px. */
   .text-link {
     color: var(--color-accent);
