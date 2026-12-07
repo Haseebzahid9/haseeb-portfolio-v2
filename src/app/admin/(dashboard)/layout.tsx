@@ -25,6 +25,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
             ["/admin/skills", "Skills"],
             ["/admin/certificates", "Certificates"],
             ["/admin/messages", "Messages"],
+            ["/admin/visitors", "Visitors"],
             ["/admin/resume", "Resume"],
             ["/admin/settings", "Settings"],
           ].map(([href, label]) => (
@@ -41,7 +42,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
           <SignOutButton />
         </div>
       </aside>
-      <main id="content" className="flex-1 p-s5 lg:p-s7">
+      <main id="content" className="min-w-0 flex-1 p-s5 lg:p-s7">
         {children}
       </main>
     </div>

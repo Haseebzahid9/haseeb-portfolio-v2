@@ -13,6 +13,13 @@ test.describe("admin access (E2E-07, FR-053)", () => {
     await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fprojects$/);
   });
 
+  test("the Visitors report and its CSV export need a signed-in owner (Addendum 02 section 7)", async ({ page, request }) => {
+    await page.goto("/admin/visitors");
+    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fvisitors$/);
+    const response = await request.get("/api/v1/admin/analytics/export?kind=events&range=7d");
+    expect(response.status()).toBe(401);
+  });
+
   test("admin responses are not cached or indexed (SEC-15)", async ({ request }) => {
     const response = await request.get("/admin/login");
     expect(response.headers()["x-robots-tag"]).toContain("noindex");

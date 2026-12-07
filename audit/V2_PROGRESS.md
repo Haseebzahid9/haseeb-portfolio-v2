@@ -25,7 +25,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 13 About, contact, resume, privacy, terms (LOOP)
 - [x] 14 Whole-site design pass (LOOP)
 - [x] 15 Visitor analytics backend
-- [ ] 16 Admin Visitors dashboard
+- [x] 16 Admin Visitors dashboard
 - [ ] 17 AI guide backend
 - [ ] 18 AI guide widget (LOOP)
 - [ ] 19 Admin panel v2
@@ -262,3 +262,12 @@ Open:
 - In development, React runs effects twice, so sheet open and close are recorded twice there; production records them once.
 - Headless browsers often drop the last page_leave on a full page load; real browsers send it with sendBeacon on pagehide.
 - tests/supabase (RLS list now includes the three tables) not run against the Supabase stack.
+
+## Task 16 log: admin Visitors dashboard
+
+Done (Addendum 02 section 7):
+- /admin/visitors: period links (7, 30, 90 days, 12 months) and a custom From/To form; live now (last 5 minutes); key figures as a table with the previous period and change; funnel landed, opened a project, viewed the CV, sent a message; visitors per day (one 2 px line, pointer and arrow-key readout, table view); top pages with average time; projects with sheet opens, average time and scroll; referrers; campaign tags; countries and cities; devices, systems, browsers; paged session list. Every block streams behind a skeleton.
+- /admin/visitors/sessions/[id]: session facts and every step in order, in plain words.
+- CSV export of sessions or events for the chosen period (/api/v1/admin/analytics/export), with formula-injection guard. Visitors added to the admin menu.
+- Checked with a throwaway local admin and synthetic data (both deleted): no overflow at 390 and 1440, axe clean on both pages. Lint, typecheck, 195 tests, vibe-check, build, 78 Playwright tests.
+- Owner note mid-task (7 Dec): black logo disc, real project pictures with arrows in the sheet, animated and distinctive admin, full audit; permission to continue without asking.
