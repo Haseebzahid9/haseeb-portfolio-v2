@@ -1,0 +1,29 @@
+# Redesign v4 progress
+
+Source: `FINAL_GUIDE_V4.md` (root). Authority: `docs/redesign/OWNER_DECISIONS_V4.md` (Amendment 1 first).
+Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and docs/redesign/PROGRESS.md first."
+
+- [x] Prompt 0: Baseline audit and owner decisions (`BASELINE_AUDIT.md`, `shots/baseline/`)
+- [ ] Prompt 1: Skills and design research (`RESEARCH_DECISIONS.md`)
+- [ ] Prompt 2: Content and project evidence (`PROJECT_EVIDENCE_MATRIX.md`, `CONTENT_REVIEW_REQUIRED.md`)
+- [ ] Prompt 3: Design system, type, motion and card system (approval step)
+- [ ] Prompt 4: Brand, icons and component foundation
+- [ ] Prompt 5: Public navigation
+- [ ] Prompt 6: Hero and homepage structure
+- [ ] Prompt 7: Four featured project cards
+- [ ] Prompt 8: Project sheet
+- [ ] Prompt 9: Projects index and case-study page
+- [ ] Prompt 10: About, experience, education, technologies, certificates
+- [ ] Prompt 11: Contact, privacy, terms, footer
+- [ ] Prompt 12: Resume page viewer
+- [ ] Prompt 13: Admin login page
+- [ ] Prompt 14: Admin shell and dashboard
+- [ ] Prompt 15: Admin pages
+- [ ] Prompt 16: Responsive, accessibility, performance and motion pass
+- [ ] Prompt 17: Analytics and AI guide polish
+- [ ] Prompt 18: Final visual QA and tests
+- [ ] Prompt 19: Cleanup and release checklist
+
+## Notes
+
+- Prompt 0 (8 Dec 2026): see `BASELINE_AUDIT.md`. Uncommitted earlier work (tokens.css, vibe-check, admin dashboard) left in place, not reviewed for keep or drop yet.
