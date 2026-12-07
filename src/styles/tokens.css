@@ -56,6 +56,9 @@
   --container-page: 1240px;
   --container-reading: 680px;
   --container-form: 560px;
+  /* Hero portrait drawing: the circle is three quarters of the width, so 340 px and 220 px (Addendum 02 5.3). */
+  --container-portrait: 453px;
+  --container-portrait-sm: 293px;
 
   /* Type scale (7.2), fluid between 360 and 1280 px. */
   --text-display: clamp(40px, 29.04px + 3.0435vw, 68px);

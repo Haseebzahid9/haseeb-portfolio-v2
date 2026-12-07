@@ -66,7 +66,8 @@ export function Button(props: ButtonProps) {
     void _l;
     void _c;
     void _ch;
-    const internal = href.startsWith("/") || href.startsWith("#");
+    // A file download stays a plain link, so the router never prefetches or intercepts it.
+    const internal = (href.startsWith("/") || href.startsWith("#")) && props.download === undefined;
     return internal ? (
       <Link href={href} className={classes} {...rest}>
         {content}

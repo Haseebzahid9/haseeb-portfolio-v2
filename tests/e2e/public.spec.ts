@@ -101,3 +101,10 @@ test("reduced motion skips the hero sequence (NFR-026)", async ({ page }) => {
   await page.goto("/");
   expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
+
+test("the hero offers the projects and the CV (Addendum 02 section 5.3)", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("#top");
+  await expect(hero.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
+  await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume/download");
+});

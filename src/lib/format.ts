@@ -46,24 +46,30 @@ const availabilityText = {
   freelance: "Open to freelance",
 } as const;
 
-export type StatusItem = { term: string; value: string };
+/** The hero availability line (FR-003, Addendum 02 section 5.3). Null when unset or the owner is not looking. */
+export function availabilityLine(availability: PublicSettings["availability"]): string | null {
+  if (!availability || availability.state === "not_looking") return null;
+  const parts: string[] = [availabilityText[availability.state]];
+  if (availability.detail) parts.push(availability.detail);
+  if (availability.availableFrom) parts.push(`from ${formatMonth(availability.availableFrom)}`);
+  return parts.join(", ");
+}
 
-/** The hero status line (FR-003). Availability is omitted when the owner is not looking. */
-export function statusItems({ identity, availability }: PublicSettings): StatusItem[] {
-  const study = [identity?.programme, identity?.institution].filter(Boolean).join(", ");
-  const items: StatusItem[] = [
-    { term: "Studying", value: study || tbd("Programme and institution") },
-    { term: "Graduating", value: identity?.graduationYear ? String(identity.graduationYear) : tbd("Graduation year") },
-    { term: "Based in", value: identity?.location ?? tbd("Location") },
-  ];
-  if (!availability) items.push({ term: "Availability", value: tbd("Availability") });
-  else if (availability.state !== "not_looking") {
-    const parts: string[] = [availabilityText[availability.state]];
-    if (availability.detail) parts.push(availability.detail);
-    if (availability.availableFrom) parts.push(`from ${formatMonth(availability.availableFrom)}`);
-    items.push({ term: "Availability", value: parts.join(", ") });
-  }
-  return items;
+export type Counts = { projects: number; internships: number; technologies: number; certificates: number };
+
+const countWords: [keyof Counts, string, string][] = [
+  ["projects", "project", "projects"],
+  ["internships", "internship", "internships"],
+  ["technologies", "technology", "technologies"],
+  ["certificates", "certificate", "certificates"],
+];
+
+/** One sentence of real counts (Addendum 02 sections 2 and 5.3). A count of zero is left out. */
+export function countsSentence(counts: Counts): string | null {
+  const parts = countWords.flatMap(([key, one, many]) =>
+    counts[key] ? [`${counts[key]} ${counts[key] === 1 ? one : many}`] : [],
+  );
+  return parts.length ? `${parts.join(", ")}.` : null;
 }
 
 export type Block = { type: "text"; text: string } | { type: "list"; items: string[] };

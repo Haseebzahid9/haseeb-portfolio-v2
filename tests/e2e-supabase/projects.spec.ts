@@ -41,13 +41,14 @@ test("the first 360x740 viewport has name, statement, status and both actions (F
     page.getByRole("banner").getByRole("link", { name: "Haseeb Raza" }),
     page.locator("h1"),
     main.getByRole("link", { name: "View projects" }),
-    main.getByRole("link", { name: "Contact", exact: true }),
-    main.getByText("Studying", { exact: true }),
-    main.getByText("Availability", { exact: true }),
+    main.getByRole("link", { name: "Download CV" }),
+    main.getByText("Open to internships", { exact: false }),
   ]) {
     await expect(locator.first()).toBeInViewport({ ratio: 1 });
   }
   await expect(page.locator("h1")).toHaveText("I build web applications from the database up.");
+  await expect(main.locator("#top figcaption")).toHaveText(["Haseeb Raza, software developer", "Lahore, Pakistan (PKT)"]);
+  await expect(main.locator("#top").getByText(/^\d+ projects?, \d+ internships?/)).toBeAttached();
 });
 
 test("home shows the seeded facts and the contact channels (FR-113 to FR-117)", async ({ page }) => {

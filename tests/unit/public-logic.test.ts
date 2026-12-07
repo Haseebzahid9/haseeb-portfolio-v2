@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthRange, statusItems, textBlocks, yearRange } from "@/lib/format";
+import { availabilityLine, countsSentence, monthRange, textBlocks, yearRange } from "@/lib/format";
 import { homeSections, navItems } from "@/lib/layout-content";
 import { mainProjects, selectFeatured, type ProjectSummary } from "@/lib/projects";
 import {
@@ -36,20 +36,23 @@ function project(slug: string, extra: Partial<ProjectSummary> = {}): ProjectSumm
   };
 }
 
-describe("status line (FR-003)", () => {
-  it("marks every unset fact as [TBD]", () => {
-    const items = statusItems({});
-    expect(items.map((i) => i.term)).toEqual(["Studying", "Graduating", "Based in", "Availability"]);
-    for (const item of items) expect(item.value).toMatch(/^\[TBD\]/);
-  });
-
+describe("hero lines (FR-003, Addendum 02 section 5.3)", () => {
   it("composes availability with detail and start month", () => {
-    const items = statusItems({ availability: { state: "junior", detail: "remote", availableFrom: "2027-07" } });
-    expect(items.at(-1)).toEqual({ term: "Availability", value: "Open to junior roles, remote, from July 2027" });
+    expect(availabilityLine({ state: "junior", detail: "remote", availableFrom: "2027-07" })).toBe(
+      "Open to junior roles, remote, from July 2027",
+    );
   });
 
-  it("omits availability when not looking", () => {
-    expect(statusItems({ availability: { state: "not_looking" } }).map((i) => i.term)).not.toContain("Availability");
+  it("has no availability line when unset or not looking", () => {
+    expect(availabilityLine(undefined)).toBeNull();
+    expect(availabilityLine({ state: "not_looking" })).toBeNull();
+  });
+
+  it("counts in one sentence and leaves out zero", () => {
+    expect(countsSentence({ projects: 7, internships: 1, technologies: 40, certificates: 0 })).toBe(
+      "7 projects, 1 internship, 40 technologies.",
+    );
+    expect(countsSentence({ projects: 0, internships: 0, technologies: 0, certificates: 0 })).toBeNull();
   });
 });
 

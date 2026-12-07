@@ -125,7 +125,15 @@ export default async function HomePage() {
   return (
     <div className="pb-s8 lg:pb-s9">
       <JsonLd data={{ "@context": "https://schema.org", ...personLd(settings) }} />
-      <Hero settings={settings} />
+      <Hero
+        settings={settings}
+        counts={{
+          projects: allProjects.length,
+          internships: experience.filter((entry) => entry.employmentType === "internship").length,
+          technologies: groups.reduce((total, group) => total + group.skills.length, 0),
+          certificates: certificates.length,
+        }}
+      />
       {homeSections(settings).map((section) => (
         <Fragment key={section.key}>{render(section)}</Fragment>
       ))}

@@ -12,11 +12,11 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 
 - [x] 1 Clean the project, screenshot loop (knip skipped by owner; stray audit files removed)
 - [x] 2 Real draft content and media fields
-- [ ] 3 Design direction, vibe check, concepts (LOOP)
-- [ ] 4 H logo and brand assets
-- [ ] 5 Design system v2
-- [ ] 6 Header and footer (LOOP)
-- [ ] 7 Hero with technical-drawing portrait (LOOP)
+- [x] 3 Design direction, vibe check, concepts (LOOP)
+- [x] 4 H logo and brand assets
+- [x] 5 Design system v2
+- [x] 6 Header and footer (LOOP)
+- [x] 7 Hero with technical-drawing portrait (LOOP)
 - [ ] 8 Project plates and project index (LOOP)
 - [ ] 9 Project sheet (LOOP)
 - [ ] 10 /projects and case-study page (LOOP)
@@ -143,3 +143,17 @@ Open:
 - /privacy and /terms are 404 until Task 13. "Don't track me" points to /privacy#do-not-track; the opt-out control arrives with Tasks 13 and 15.
 - Simple Icons has no LinkedIn mark, so LinkedIn uses the Phosphor brand glyph.
 - The Contact section above the footer is still paper; it becomes navy in Task 12.
+
+## Task 7 log (hero)
+
+Done (FR-002, FR-003, Addendum 02 section 5.3):
+- Owner picked hero A (as in the spec) and HR initials until a portrait exists.
+- Two columns: availability, name, headline, intro, View projects, Download CV, profile links, one sentence of database counts. PortraitDrawing: ring, ticks, up to two labels from hero_labels. The v1 status block is gone.
+- Button: a link with `download` renders as a plain anchor.
+- Checks: lint 0 errors, typecheck pass, 158 unit tests, 70 Playwright tests, vibe-check 0 findings. Shots: audit/shots/t7-r1 (360, 834, 1280, 1440).
+
+Open:
+- tests/e2e-supabase was updated but not run.
+- No portrait field or upload yet (Task 19). The FULL_BUILD_PROMPT.md named above is not in the repository.
+- Counts include Other work entries (15 projects locally). The links follow the owner's order (Email first).
+- Run npm test from `E:\` with a capital drive letter; a lowercase one makes every Vitest file fail to load.

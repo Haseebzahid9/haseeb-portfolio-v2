@@ -1,51 +1,62 @@
 import type { CSSProperties } from "react";
 import { Button } from "@/components/public/Button";
 import { HeroSeen } from "@/components/public/HeroSeen";
+import { PortraitDrawing } from "@/components/public/PortraitDrawing";
 import { SocialLinks } from "@/components/public/SocialLinks";
-import { SpecBlock } from "@/components/public/SpecBlock";
-import { fact, Tbd } from "@/components/public/Tbd";
-import { statusItems } from "@/lib/format";
+import { availabilityLine, countsSentence, type Counts } from "@/lib/format";
 import { socialLinks } from "@/lib/layout-content";
 import type { PublicSettings } from "@/lib/schemas/settings";
 import { site } from "@/lib/site";
 
 const step = (index: number) => ({ "--hero-step": index }) as CSSProperties;
 
-/** Statement and status column (Addendum 01 section 3, FR-002, FR-003). No eyebrow label above the statement. */
-export function Hero({ settings }: { settings: PublicSettings }) {
+/**
+ * Two columns: the statement, then the portrait drawing (Addendum 02 section 5.3, FR-002, FR-003). Anything the owner
+ * has not supplied is left out. The text comes first on small screens so the actions stay in the first view.
+ */
+export function Hero({ settings, counts }: { settings: PublicSettings; counts: Counts }) {
   const identity = settings.identity;
-  const links = socialLinks(settings).filter((item) => item.platform !== "email");
+  const name = identity?.displayName ?? site.name;
+  const availability = availabilityLine(settings.availability);
+  const sentence = countsSentence(counts);
   return (
-    <section id="top" aria-labelledby="statement" className="container-page pt-s7 md:pt-s9 lg:pt-s10">
+    <section id="top" aria-labelledby="statement" className="container-page pt-s6 md:pt-s8 lg:pt-s9">
       <HeroSeen />
-      <div className="grid gap-y-s6 lg:grid-cols-12 lg:gap-x-s5">
-        <div className="lg:col-span-8">
-          <h1 id="statement" className="hero-step text-display" style={step(0)}>
-            {identity?.roleStatement ?? <Tbd>Hero statement</Tbd>}
+      <div className="grid gap-y-s7 lg:grid-cols-12 lg:items-center lg:gap-x-s5">
+        <div className="lg:col-span-7">
+          {availability ? (
+            <p className="hero-step flex items-baseline gap-s2 text-small text-ink-2" style={step(0)}>
+              {/* vibe-ignore: the availability dot is a deliberate small round mark (Addendum 02 section 5.3) */}
+              <span aria-hidden="true" className="size-s2 shrink-0 rounded-full bg-success" />
+              {availability}
+            </p>
+          ) : null}
+          {identity?.roleStatement ? (
+            <p className="hero-step mt-s4 text-subheading" style={step(0)} translate="no">
+              {name}
+            </p>
+          ) : null}
+          <h1 id="statement" className="hero-step mt-s2 text-display" style={step(1)}>
+            {identity?.roleStatement ?? name}
           </h1>
-          <p className="hero-step mt-s4 text-subheading" style={step(1)} translate="no">
-            {identity?.displayName ?? site.name}
-          </p>
-          <p className="hero-step mt-s2 max-w-reading text-lead text-ink-2" style={step(1)}>
-            {identity?.heroIntro ?? <Tbd>A short paragraph that introduces you</Tbd>}
-          </p>
-          <div className="hero-step mt-s5 flex gap-s3 max-[380px]:flex-col" style={step(2)}>
+          {identity?.heroIntro ? (
+            <p className="hero-step mt-s4 max-w-reading text-lead text-ink-2" style={step(2)}>
+              {identity.heroIntro}
+            </p>
+          ) : null}
+          <div className="hero-step mt-s5 flex gap-s3 max-[380px]:flex-col" style={step(3)}>
             <Button href="#projects">View projects</Button>
-            <Button variant="outline" href="#contact">
-              Contact
+            <Button variant="outline" href="/resume/download" download>
+              Download CV
             </Button>
           </div>
+          <div className="hero-step mt-s4" style={step(3)}>
+            <SocialLinks items={socialLinks(settings)} />
+            {sentence ? <p className="mt-s3 text-small text-ink-2">{sentence}</p> : null}
+          </div>
         </div>
-        <div className="hero-step lg:col-span-3 lg:col-start-10" style={step(3)}>
-          <SpecBlock
-            className="md:grid-cols-[max-content_1fr_max-content_1fr] lg:grid-cols-[max-content_1fr]"
-            items={statusItems(settings).map(({ term, value }) => ({
-              term,
-              value: fact(value),
-              numeric: term === "Graduating",
-            }))}
-          />
-          <SocialLinks items={links} cv className="mt-s4" />
+        <div className="lg:col-span-5">
+          <PortraitDrawing name={name} labels={(settings.hero_labels?.items ?? []).map((item) => item.text)} />
         </div>
       </div>
     </section>
