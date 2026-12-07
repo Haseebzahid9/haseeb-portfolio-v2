@@ -28,7 +28,7 @@ export const defaultSectionHeadings: Record<SectionKey, string> = {
   education: "Education",
   technologies: "Technologies",
   certificates: "Certificates",
-  currently: "Currently exploring",
+  currently: "Currently building",
 };
 
 export type NavItem = { key: NavKey; label: string; href: string };

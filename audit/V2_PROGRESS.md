@@ -21,7 +21,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 9 Project sheet (LOOP)
 - [x] 10 /projects and case-study page (LOOP)
 - [x] 11 Technologies (LOOP)
-- [ ] 12 Experience, education, certificates, currently building (LOOP)
+- [x] 12 Experience, education, certificates, currently building (LOOP)
 - [ ] 13 About, contact, resume, privacy, terms (LOOP)
 - [ ] 14 Whole-site design pass (LOOP)
 - [ ] 15 Visitor analytics backend
@@ -213,3 +213,15 @@ Done (FR-028, FR-113, Addendum 02 section 5.6):
 Open:
 - Internship lines come from the skills linked to each experience entry.
 - tests/e2e-supabase updated (tabs instead of headings), not run.
+
+## Task 12 log (experience, education, certificates, currently building)
+
+Done (FR-026, FR-027, FR-007, FR-114, FR-115, FR-117, Addendum 02 sections 5.7 and 5.8):
+- Timeline with square nodes (filled when current), entry fade, type tag, mono dates, stack logos. Education panel with coursework tags. Two-column certificates with Verify. Currently is a dated list, default heading "Currently building".
+- Checks: lint 0 errors, typecheck, 161 unit tests, 70 Playwright tests, vibe-check 0 findings (one ignore for the timeline line), production build. Looked at 360 and 1280 px.
+
+Open:
+- Monograms stand in for company, institution and issuer logos, and certificates have no View button: uploads are Task 19.
+- Currently building has no items, so it does not show. No certificate has a year or verify link yet.
+- A hydration warning appears now and then on the first dev load at 360 px (also seen in Task 9); not seen on the production build.
+- The Contact section becomes navy in Task 13.

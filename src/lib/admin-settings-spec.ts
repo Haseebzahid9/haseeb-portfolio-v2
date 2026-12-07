@@ -51,7 +51,7 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
     ],
   },
   currently: {
-    title: "Currently exploring",
+    title: "Currently building",
     intro: "Up to five things you are working on or learning now.",
     stampToday: "updatedAt",
     fields: [
