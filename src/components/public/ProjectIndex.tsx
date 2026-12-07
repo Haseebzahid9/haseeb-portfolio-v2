@@ -15,6 +15,7 @@ export function ProjectIndex({ projects, start }: { projects: ProjectSummary[]; 
       {projects.map((project, index) => (
         <li
           key={project.slug}
+          data-sheet-origin
           className="group relative grid grid-cols-[auto_1fr_auto] items-baseline gap-x-s4 gap-y-s2 border-b border-rule py-s4 lg:grid-cols-12 lg:gap-x-s5"
         >
           <span aria-hidden="true" className="tabular font-mono text-small text-ink-3 lg:col-span-1">
@@ -23,6 +24,7 @@ export function ProjectIndex({ projects, start }: { projects: ProjectSummary[]; 
           <h3 className="min-w-0 text-body font-semibold wrap-break-word lg:col-span-4">
             <Link
               href={`/projects/${project.slug}`}
+              scroll={false}
               className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
             >
               {project.title}

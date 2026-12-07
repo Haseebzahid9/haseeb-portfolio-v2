@@ -18,7 +18,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 6 Header and footer (LOOP)
 - [x] 7 Hero with technical-drawing portrait (LOOP)
 - [x] 8 Project plates and project index (LOOP)
-- [ ] 9 Project sheet (LOOP)
+- [x] 9 Project sheet (LOOP)
 - [ ] 10 /projects and case-study page (LOOP)
 - [ ] 11 Technologies (LOOP)
 - [ ] 12 Experience, education, certificates, currently building (LOOP)
@@ -170,3 +170,20 @@ Open:
 - Demo video playback in a plate waits for the video upload (Task 19).
 - Generated covers for projects without media belong to /projects (Task 10); the index rows have no thumbnail.
 - The Gemini technology mark is a four-point star, close to the banned sparkle icon (section 2, row 24). Owner to decide.
+
+## Portrait (owner photos, after Task 9)
+
+- Of three photos, the rooftop one is used (faces the camera, even light, plain background). Original in content/assets/portrait.jpg, head and shoulders crop in public/portrait.webp, shown in the hero circle only (section 5.3). Replaces the HR initials. Admin upload is still Task 19.
+
+## Task 9 log (project sheet)
+
+Done (Addendum 02 section 5.4):
+- @modal slot with (.)projects/[slug]. A direct visit renders the full page. Back, Escape and Close shut the sheet; focus returns to the trigger; page scroll is locked behind it.
+- Sticky bar with title, reading progress, Open full page, Close; swipe down on touch. Full-page screenshot scrolls at 40 px/s, pauses on hover, focus and touch, still with reduced motion.
+- No catch-all slot: it captured /admin. The sheet mounts only on /projects/ addresses.
+- Checks: lint 0 errors, typecheck, 159 unit tests, 70 Playwright tests, vibe-check 0 findings.
+
+Open:
+- The sheet slides up from the plate or row position. The media frame and title do not morph as a shared layout element (section 5.4, step 1).
+- Not in the sheet yet: demo video (Task 19). Swipe down was not tested on a touch device.
+- The sheet test in tests/e2e-supabase was written but not run.

@@ -24,6 +24,8 @@ type AsButton = Common &
 type AsLink = Common &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children" | "href"> & {
     href: string;
+    /** Passed to the router link, for links that open over the page. */
+    scroll?: boolean;
   };
 
 export type ButtonProps = AsButton | AsLink;
@@ -60,7 +62,7 @@ export function Button(props: ButtonProps) {
   );
 
   if (props.href !== undefined) {
-    const { href, variant: _v, tone: _t, loading: _l, className: _c, children: _ch, ...rest } = props;
+    const { href, scroll, variant: _v, tone: _t, loading: _l, className: _c, children: _ch, ...rest } = props;
     void _v;
     void _t;
     void _l;
@@ -69,7 +71,7 @@ export function Button(props: ButtonProps) {
     // A file download stays a plain link, so the router never prefetches or intercepts it.
     const internal = (href.startsWith("/") || href.startsWith("#")) && props.download === undefined;
     return internal ? (
-      <Link href={href} className={classes} {...rest}>
+      <Link href={href} scroll={scroll} className={classes} {...rest}>
         {content}
       </Link>
     ) : (

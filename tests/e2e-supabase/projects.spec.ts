@@ -93,3 +93,29 @@ test("public pages with content have no overflow or serious axe violations", asy
     expect(serious, `${path}: ${serious.map((v) => `${v.id} ${v.nodes[0]?.target}`).join(", ")}`).toEqual([]);
   }
 });
+
+test("a project opens as a sheet over the page, and Escape or Back closes it (Addendum 02 section 5.4)", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.locator("#projects ol").getByRole("link").first();
+  const title = await trigger.innerText();
+  const href = await trigger.getAttribute("href");
+  const sheet = page.getByRole("dialog", { name: "Project" });
+
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(sheet.getByRole("heading", { level: 2, name: title })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await expect(sheet).toBeVisible();
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+
+  await page.goto(href!);
+  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+  await expect(sheet).toHaveCount(0);
+});

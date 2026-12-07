@@ -18,11 +18,11 @@ export function ProjectPlate({ project, number }: { project: PlateProject; numbe
   const href = `/projects/${project.slug}`;
   const facts = [project.role, yearRange(project.periodStart, project.periodEnd, project.isOngoing)].filter(Boolean);
   return (
-    <article className="grid gap-s5 border-t border-ink py-s7 lg:grid-cols-12 lg:gap-x-s5">
+    <article data-sheet-origin className="grid gap-s5 border-t border-ink py-s7 lg:grid-cols-12 lg:gap-x-s5">
       <div className="order-2 flex min-w-0 flex-col items-start gap-s4 lg:order-1 lg:col-span-5">
         <p className="tabular font-mono text-small text-ink-3">{plateNumber(number)}</p>
         <h3 className="text-heading wrap-break-word">
-          <Link href={href} className="underline-offset-4 hover:underline">
+          <Link href={href} scroll={false} className="underline-offset-4 hover:underline">
             {project.title}
           </Link>
         </h3>
@@ -43,7 +43,7 @@ export function ProjectPlate({ project, number }: { project: PlateProject; numbe
         <div className="aspect-16/10 overflow-hidden border border-ink bg-sunken [&>img]:h-full [&>img]:object-cover [&>img]:object-top">
           <MediaImage asset={project.cover} sizes="(min-width: 1024px) 700px, 100vw" />
         </div>
-        <Button variant="outline" href={href} className="mt-auto self-end">
+        <Button variant="outline" href={href} scroll={false} className="mt-auto self-end">
           Open project<span className="sr-only">: {project.title}</span>
           <Icon icon={ArrowUpRight} size="inline" />
         </Button>

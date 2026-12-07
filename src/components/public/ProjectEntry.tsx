@@ -53,9 +53,9 @@ export function ProjectEntry({
   const href = `/projects/${project.slug}`;
   const named = <span className="sr-only">: {project.title}</span>;
   return (
-    <article className="group grid gap-s5 lg:grid-cols-12 lg:items-start">
+    <article data-sheet-origin className="group grid gap-s5 lg:grid-cols-12 lg:items-start">
       {/* The visual repeats the title link, so it is skipped by keyboard and screen readers. */}
-      <Link href={href} tabIndex={-1} aria-hidden="true" className={cn("block min-w-0", visualColumns[layout])}>
+      <Link scroll={false} href={href} tabIndex={-1} aria-hidden="true" className={cn("block min-w-0", visualColumns[layout])}>
         <DiagramPlate>
           {project.cover ? (
             <MediaImage asset={project.cover} sizes="(min-width: 1024px) 560px, 100vw" />
@@ -68,14 +68,14 @@ export function ProjectEntry({
       </Link>
       <div className={cn("flex min-w-0 flex-col gap-s4", textColumns[layout])}>
         <Heading className="text-subheading wrap-break-word">
-          <Link href={href} className="underline-offset-4 group-hover:underline">
+          <Link scroll={false} href={href} className="underline-offset-4 group-hover:underline">
             {project.title}
           </Link>
         </Heading>
         <p className="text-body">{project.summary ?? <Tbd>One line about this project</Tbd>}</p>
         <SpecBlock items={specItems(project, layout)} />
         <p className="flex flex-wrap gap-x-s5 gap-y-s2 text-small">
-          <Link href={href} className="text-link">
+          <Link scroll={false} href={href} className="text-link">
             Read case study{named}
           </Link>
           {project.repoUrl ? (
