@@ -187,3 +187,8 @@ Open:
 - The sheet slides up from the plate or row position. The media frame and title do not morph as a shared layout element (section 5.4, step 1).
 - Not in the sheet yet: demo video (Task 19). Swipe down was not tested on a touch device.
 - The sheet test in tests/e2e-supabase was written but not run.
+
+## Logo change (owner decision, after Task 9)
+
+- The owner sent the Next.js badge as a logo. It belongs to Vercel, so the owner chose its style instead: our H on a navy disc (flipped on navy bands). Applied to header, footer, admin, favicon set, sharing card and launcher face.
+- Departs from Addendum 02 section 2, row 19 (round shapes) and section 3 (logo); the addendum should be updated.

@@ -4,33 +4,36 @@
  *
  *   npm run brand-assets
  *
- * The geometry mirrors src/components/brand/Logo.tsx. Icons sit on a paper tile so they stay legible on a dark
- * browser tab. Colours are the token values for ink, accent and paper.
+ * The geometry mirrors src/components/brand/Logo.tsx: the H on a navy disc. Tab icons are transparent outside the
+ * disc. Colours are the token values for navy, teal-on-navy and paper.
  */
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const ink = "#1b2b4b";
-const accent = "#1f6f8b";
+const navy = "#1b2b4b";
+const teal = "#6cc3db";
 const paper = "#e9eff7";
 
-function svg(inset: number) {
+function svg(inset: number, tile = false) {
   // The mark is 48 units; inset leaves room around it on the tile.
   const total = 48 + inset * 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${total}" height="${total}">
-<rect width="${total}" height="${total}" fill="${paper}"/>
-<g transform="translate(${inset} ${inset})">
-<path d="M10 36L36 21V27L10 42Z" fill="${accent}"/>
-<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="${ink}"/>
-<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="${ink}"/>
+${tile ? `<rect width="${total}" height="${total}" fill="${paper}"/>
+` : ""}<g transform="translate(${inset} ${inset})">
+<circle cx="24" cy="24" r="24" fill="${navy}"/>
+<g transform="translate(24 24) scale(0.62) translate(-22.5 -24)">
+<path d="M10 36L36 21V27L10 42Z" fill="${teal}"/>
+<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="${paper}"/>
+<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="${paper}"/>
+</g>
 </g>
 </svg>
 `;
 }
 
-async function png(size: number, inset: number) {
-  return sharp(Buffer.from(svg(inset)), { density: 384 }).resize(size, size).png().toBuffer();
+async function png(size: number, inset: number, tile = false) {
+  return sharp(Buffer.from(svg(inset, tile)), { density: 384 }).resize(size, size).png().toBuffer();
 }
 
 /** An ICO file holding one PNG image, which every current browser reads. */
@@ -55,7 +58,7 @@ async function main() {
   await writeFile(path.join(dir, "icon.png"), small);
   await writeFile(path.join(dir, "favicon.ico"), ico(small, 32));
   // The home screen icon gets padding because the system crops it to a rounded square.
-  await writeFile(path.join(dir, "apple-icon.png"), await png(180, 16));
+  await writeFile(path.join(dir, "apple-icon.png"), await png(180, 4, true));
   console.log("Wrote icon.svg, icon.png, favicon.ico and apple-icon.png in src/app");
 }
 

@@ -8,5 +8,6 @@ export const ogPalette = {
   ink: "#1b2b4b",
   ink2: "#46597a",
   accent: "#1f6f8b",
+  tealOnNavy: "#6cc3db",
   rule: "#c6d2e2",
 } as const;

@@ -1,12 +1,11 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The H logo, second round of Task 4 after the owner rejected the plain monogram as generic: two tapered blades that
- * lean forward and a slanted bar across them. The blades follow the text colour so the mark works on paper and on navy.
- * The bar is the accent on paper; on navy it takes the lighter teal (accent-wash is the stand-in until Task 5 adds the
- * teal-on-navy token). This replaces the square-ended H described in Addendum 02 section 3, on the owner's instruction.
+ * The H logo: two forward-leaning blades and a slanted bar, in light colours on a navy disc (owner decision after
+ * Task 9). On a navy band the colours flip, so the disc stays visible. The disc departs from Addendum 02 section 2,
+ * row 19, which keeps round shapes to the portrait and the guide launcher.
  *
- * The same geometry is written out in app/icon.svg and scripts/brand-assets.ts; change all three together.
+ * The same geometry is written out in scripts/brand-assets.ts and OgCard; change all three together.
  */
 export const markGeometry = {
   viewBox: 48,
@@ -15,6 +14,8 @@ export const markGeometry = {
     "M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z",
   ],
   bar: "M10 36L36 21V27L10 42Z",
+  /** Centres the H in the disc. */
+  inDisc: "translate(24 24) scale(0.62) translate(-22.5 -24)",
 } as const;
 
 export type LogoTone = "default" | "on-navy";
@@ -31,20 +32,23 @@ type LogoProps = {
 };
 
 function Mark({ size, tone, label }: { size: number; tone: LogoTone; label?: string }) {
-  const { blades, bar, viewBox } = markGeometry;
+  const { blades, bar, inDisc, viewBox } = markGeometry;
+  const flipped = tone === "on-navy";
   return (
     <svg
       viewBox={`0 0 ${viewBox} ${viewBox}`}
       width={size}
       height={size}
-      fill="currentColor"
       className="shrink-0"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true, focusable: false })}
     >
-      <path d={bar} className={tone === "on-navy" ? "fill-accent-wash" : "fill-accent"} />
-      {blades.map((d) => (
-        <path key={d} d={d} />
-      ))}
+      <circle cx={viewBox / 2} cy={viewBox / 2} r={viewBox / 2} className={flipped ? "fill-paper" : "fill-navy"} />
+      <g transform={inDisc}>
+        <path d={bar} className={flipped ? "fill-accent" : "fill-teal-on-navy"} />
+        {blades.map((d) => (
+          <path key={d} d={d} className={flipped ? "fill-navy" : "fill-paper"} />
+        ))}
+      </g>
     </svg>
   );
 }
