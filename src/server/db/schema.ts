@@ -646,3 +646,27 @@ export const adminActivity = pgTable(
     index("admin_activity_created_idx").on(t.createdAt.desc()),
   ],
 );
+
+// Addendum 02 section 6: the guide's conversation log, kept 90 days. No IP address or visitor id is stored.
+export const assistantMessages = pgTable(
+  "assistant_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    conversationId: uuid("conversation_id").notNull(),
+    question: text("question").notNull(),
+    answer: text("answer").notNull().default(""),
+    refused: boolean("refused").notNull().default(false),
+    errorCode: text("error_code"),
+    latencyMs: integer("latency_ms"),
+    inputTokens: integer("input_tokens"),
+    outputTokens: integer("output_tokens"),
+    feedback: smallint("feedback"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("assistant_messages_question_length", sql`char_length(${t.question}) between 1 and 500`),
+    check("assistant_messages_feedback", sql`${t.feedback} is null or ${t.feedback} in (-1, 1)`),
+    index("assistant_messages_created_idx").on(t.createdAt.desc()),
+    index("assistant_messages_conversation_idx").on(t.conversationId, t.createdAt),
+  ],
+);

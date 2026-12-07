@@ -31,6 +31,7 @@ const P0_TABLES = [
   "analytics_events",
   "analytics_daily",
   "admin_activity",
+  "assistant_messages",
 ];
 
 let userToken = "";

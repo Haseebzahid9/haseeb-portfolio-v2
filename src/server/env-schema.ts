@@ -19,6 +19,9 @@ export const envSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   NOTIFY_FROM_EMAIL: z.string().min(3).optional(),
+  // Portfolio guide (Addendum 02 section 6). Without a key the guide answers "unavailable".
+  GEMINI_API_KEY: z.string().min(1).optional(),
+  GEMINI_MODEL: z.string().regex(/^[a-z0-9.-]+$/).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -27,7 +30,8 @@ export type Env = z.infer<typeof envSchema>;
 export function parseEnv(
   source: Record<string, string | undefined>,
 ): { ok: true; env: Env } | { ok: false; problems: string[] } {
-  const result = envSchema.safeParse(source);
+  // A line left empty in an env file ("NAME=") means the variable is not set.
+  const result = envSchema.safeParse(Object.fromEntries(Object.entries(source).filter(([, value]) => value !== "")));
   if (result.success) return { ok: true, env: result.data };
   const problems = result.error.issues.map((i) => `${String(i.path[0] ?? "env")}: ${i.message}`);
   return { ok: false, problems };

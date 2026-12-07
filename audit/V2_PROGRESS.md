@@ -26,7 +26,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 14 Whole-site design pass (LOOP)
 - [x] 15 Visitor analytics backend
 - [x] 16 Admin Visitors dashboard
-- [ ] 17 AI guide backend
+- [x] 17 AI guide backend
 - [ ] 18 AI guide widget (LOOP)
 - [ ] 19 Admin panel v2
 - [ ] 20 Final QA and launch readiness (LOOP)
@@ -288,3 +288,14 @@ Done (Addendum 02 section 7):
 - Activity record (migration 0007, /admin/activity): successful admin changes, sign-ins and failed sign-ins; no IP, email or content; 13 months.
 - Part of Task 19 only: command palette, search, toasts and uploads are still to do.
 - Checks: axe and overflow clean on /admin, /admin/activity, /admin/projects; lint, typecheck, 200 tests, vibe-check, build, 78 Playwright tests.
+
+## Task 17: AI guide backend
+
+Done (FR-100 to FR-110, Addendum 02 section 6):
+- POST /api/v1/assistant (streamed or JSON) and /feedback; same-origin and Zod; 10 per 10 minutes and 50 per day per hashed address; global daily cap; 20 s timeout.
+- Answers only from published content, with sources; email and phone numbers are removed before anything is sent to Gemini.
+- Gemini by plain web request (no new library). GEMINI_API_KEY and optional GEMINI_MODEL.
+- Admin Guide page and settings (on/off, daily cap, suggested questions). Off by default.
+- Questions and answers kept 90 days, with no address or visitor id (migration 0008).
+- Checks: lint, typecheck, 211 tests, vibe-check, build, 78 Playwright tests.
+- Not tested: a real Gemini answer (no key is set). The widget is Task 18.

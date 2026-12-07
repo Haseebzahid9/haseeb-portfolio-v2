@@ -99,7 +99,25 @@ export const colophonSchema = z.object({ bodyMd: text(2000) });
 /** The leader-line labels around the portrait (Addendum 02 section 5.3). */
 export const heroLabelsSchema = z.object({ items: z.array(z.object({ text: z.string().trim().min(1).max(60) })).max(4) });
 
+export const defaultSuggestedQuestions = [
+  "What has Haseeb built with Python?",
+  "Tell me about the computer vision project",
+  "Which internships has he done?",
+  "How can I contact him?",
+];
+
+/** The portfolio guide (Addendum 02 section 6). Off until the owner switches it on. */
+export const assistantSchema = z.object({
+  enabled: z.boolean().default(false),
+  suggestedQuestions: z.array(z.object({ text: z.string().trim().min(1).max(120) })).max(4).default([]),
+});
+/** The daily cap on questions from all visitors together is private. */
+export const assistantAdminSchema = assistantSchema.extend({
+  dailyCap: z.number().int().min(1).max(5000).default(200),
+});
+
 export const publicSettingSchemas = {
+  assistant: assistantSchema,
   identity: identitySchema,
   availability: availabilitySchema,
   currently: currentlySchema,
@@ -132,6 +150,7 @@ export const adminSettingSchemas = {
   hero_labels: heroLabelsSchema,
   colophon: colophonSchema,
   system_messages: systemMessagesSchema,
+  assistant: assistantAdminSchema,
 } as const;
 
 export type AdminSettingKey = keyof typeof adminSettingSchemas;

@@ -141,6 +141,22 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
       },
     ],
   },
+  assistant: {
+    title: "Portfolio guide",
+    intro: "The guide answers visitors from your published content. Switching it off stops it at once.",
+    fields: [
+      { name: "enabled", label: "Guide is on", kind: "checkbox" },
+      { name: "dailyCap", label: "Questions per day, all visitors", kind: "number", hint: "1 to 5000. Left empty: 200." },
+      {
+        name: "suggestedQuestions",
+        label: "Suggested questions",
+        kind: "list",
+        max: 4,
+        itemLabel: "Question",
+        fields: [{ name: "text", label: "Question", kind: "text" }],
+      },
+    ],
+  },
   colophon: {
     title: "Colophon",
     intro: "How this site is built.",
