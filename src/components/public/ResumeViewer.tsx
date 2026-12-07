@@ -80,19 +80,20 @@ export function ResumeViewer({ url }: { url: string }) {
   }, [url]);
 
   return (
-    <div>
+    // The placeholder and the pages share one grid cell, so nothing moves when the placeholder goes.
+    <div className="grid grid-cols-1 items-start">
       {state === "loading" ? (
-        <div role="status" aria-label="Loading resume">
+        <div role="status" aria-label="Loading resume" className="col-start-1 row-start-1">
           <Skeleton className="aspect-[1/1.414] w-full max-w-reading" />
         </div>
       ) : null}
       {state === "failed" ? (
-        <div role="alert" className="flex max-w-reading flex-col items-start gap-s4">
+        <div role="alert" className="col-start-1 row-start-1 flex max-w-reading flex-col items-start gap-s4">
           <p className="text-body">The resume could not be displayed here.</p>
           <Button href="/resume/download">Download PDF</Button>
         </div>
       ) : null}
-      <div ref={host} className="flex flex-col gap-s5" />
+      <div ref={host} className="col-start-1 row-start-1 flex min-w-0 flex-col gap-s5" />
     </div>
   );
 }

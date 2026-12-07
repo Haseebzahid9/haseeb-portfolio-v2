@@ -212,7 +212,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="container-page pt-s9" aria-busy="true" />}>
+    // A full screen tall, so the footer stays below the fold until the case study replaces it (no layout shift).
+    <Suspense fallback={<div className="container-page min-h-dvh pt-s9" aria-busy="true" />}>
       <CaseStudy params={params} />
     </Suspense>
   );
