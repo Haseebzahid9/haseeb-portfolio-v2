@@ -1,6 +1,6 @@
 "use client";
 
-import { Info } from "@phosphor-icons/react/dist/ssr";
+import { Info } from "@phosphor-icons/react/dist/ssr/Info";
 import { useState } from "react";
 import { Button } from "@/components/public/Button";
 import { Dialog } from "@/components/ui/Dialog";

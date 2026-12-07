@@ -333,3 +333,11 @@ Done (Addendum 02 section 8, FR-124):
 Not done: a Simple Icons search picker (upload covers it); home page project plates do not autoplay a demo video (section 5.2).
 
 On deploy: npm run db:migrate and npm run storage:setup against the hosted project.
+
+## Owner request, 8 Dec: slow navigation
+
+Measured (production, localhost): page switches 111 to 181 ms public, 385 to 446 ms admin; admin API under 110 ms. Production was within target before the changes; the slowness is development mode only.
+Causes found in development: every route loaded the whole Phosphor icon module (9 to 12 s to load in Node) and the 5 MB simple-icons module; the rest is Turbopack compiling a route on its first visit on this machine.
+Fixed: icons imported one by one; the 35 brand marks in a generated file (npm run brand-icons); one access check per request shared by layout and page; zod and motion no longer sent to the browser (home JS 220 to 151 KB gzipped); dev warnings (scroll-behavior attribute, retired interest-cohort header).
+Database: 4 to 28 queries per admin page, 2 ms in total; indexes present; no migration needed. At a simulated year of traffic (36,500 sessions) the 30-day dashboard queries take up to 0.4 s; move them to analytics_daily when traffic grows.
+Task 20 still open: Lighthouse mobile performance 71 to 87 on this laptop (target 90); home JS 151 KB against 120 KB, most of it the React and Next.js runtime.

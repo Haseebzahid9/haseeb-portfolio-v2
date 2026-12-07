@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import Link from "next/link";
 import { Button } from "@/components/public/Button";
 import { MediaImage } from "@/components/public/CaseStudyBody";

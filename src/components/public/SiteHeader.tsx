@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CaretDown, List, X } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { List } from "@phosphor-icons/react/dist/ssr/List";
+import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";

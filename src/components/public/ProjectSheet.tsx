@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "@phosphor-icons/react/dist/ssr";
+import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { ease } from "@/components/motion/timing";

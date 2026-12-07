@@ -34,7 +34,7 @@ import {
   siTypescript,
   siVercel,
   siVite,
-} from "simple-icons";
+} from "@/components/ui/simple-icons";
 
 /**
  * The Simple Icons marks the site can draw, keyed by a normalised name. Importing icons one by one keeps the unused

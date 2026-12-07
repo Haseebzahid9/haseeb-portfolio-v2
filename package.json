@@ -17,6 +17,7 @@
     "vibe-check": "node --env-file-if-exists=.env.local --import tsx scripts/vibe-check.ts",
     "contrast": "node --import tsx scripts/contrast.ts",
     "brand-assets": "node --import tsx scripts/brand-assets.ts",
+    "brand-icons": "node --import tsx scripts/brand-icons.ts",
     "shots": "node --env-file-if-exists=.env.local --import tsx scripts/shots.ts",
     "db:generate": "node --conditions=react-server ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",

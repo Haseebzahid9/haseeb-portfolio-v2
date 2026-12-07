@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_EVENTS_PER_BATCH, SESSION_IDLE_MS } from "@/lib/analytics/limits";
 
 /** Events recorded by the first-party analytics (Addendum 02 section 7). */
 export const analyticsEventNames = [
@@ -19,10 +20,7 @@ export const analyticsEventNames = [
 
 export type AnalyticsEventName = (typeof analyticsEventNames)[number];
 
-/** A session ends after 30 minutes without activity. */
-export const SESSION_IDLE_MS = 30 * 60 * 1000;
-/** Most events one request may carry. */
-export const MAX_EVENTS_PER_BATCH = 20;
+export { MAX_EVENTS_PER_BATCH, SESSION_IDLE_MS };
 
 const path = z
   .string()

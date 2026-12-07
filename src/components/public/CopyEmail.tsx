@@ -1,7 +1,8 @@
 "use client";
 
 // vibe-ignore: Check confirms the copy action, which the check-icon rule allows
-import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import { Check } from "@phosphor-icons/react/dist/ssr/Check";
+import { Copy } from "@phosphor-icons/react/dist/ssr/Copy";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/public/Button";
 import { Icon } from "@/components/ui/Icon";

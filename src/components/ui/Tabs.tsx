@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { TabSwitch } from "@/components/motion/TabSwitch";
 import { cn } from "@/lib/cn";
 
 export type TabItem = { key: string; label: string; content: ReactNode };
@@ -61,11 +60,12 @@ export function Tabs({ items, label, className }: { items: TabItem[]; label: str
           );
         })}
       </div>
-      <TabSwitch panelKey={current.key} className="pt-s5">
+      {/* Remounted per tab, so each panel fades in once (opacity only; off with reduced motion). */}
+      <div key={current.key} className="tab-panel pt-s5">
         <div role="tabpanel" id={`${base}-panel-${current.key}`} aria-labelledby={`${base}-tab-${current.key}`} tabIndex={0}>
           {current.content}
         </div>
-      </TabSwitch>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
-import { contactSchema, enquiryLabels, enquiryTypes } from "@/lib/schemas/contact";
+import { enquiryLabels, enquiryTypes } from "@/lib/contact-options";
 import { track } from "@/lib/analytics/client";
 
 type Values = { name: string; email: string; enquiryType: string; company: string; message: string; website: string };
@@ -24,8 +24,11 @@ declare global {
 /** Fields in page order, so focus can go to the first invalid one (FR-032). */
 const order: (keyof Values)[] = ["name", "email", "enquiryType", "company", "message"];
 
-function validate(values: Values): Errors {
-  const result = contactSchema.safeParse(values);
+// Fetched when the form is first used, so pages with a form do not carry the validator on load (NFR-004).
+const loadSchema = () => import("@/lib/schemas/contact");
+
+async function validate(values: Values): Promise<Errors> {
+  const result = (await loadSchema()).contactSchema.safeParse(values);
   if (result.success) return {};
   const errors: Errors = {};
   for (const issue of result.error.issues) {
@@ -70,7 +73,7 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
   function set(key: keyof Values, value: string) {
     const next = { ...values, [key]: value };
     setValues(next);
-    if (submitted) setErrors(validate(next));
+    if (submitted) void validate(next).then(setErrors);
   }
 
   function focusFirst(found: Errors) {
@@ -81,7 +84,8 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setSubmitted(true);
-    const found = validate(values);
+    // If the validator cannot be fetched, the server still checks the message.
+    const found = await validate(values).catch((): Errors => ({}));
     setErrors(found);
     if (Object.keys(found).length) return focusFirst(found);
     setStatus("sending");
@@ -140,7 +144,7 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
   }
 
   return (
-    <form ref={form} onSubmit={onSubmit} noValidate className="flex max-w-form flex-col gap-s5">
+    <form ref={form} onSubmit={onSubmit} onFocus={() => void loadSchema()} noValidate className="flex max-w-form flex-col gap-s5">
       <Field
         label="Name"
         name="name"

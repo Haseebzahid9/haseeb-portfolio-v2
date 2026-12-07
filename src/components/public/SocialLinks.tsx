@@ -1,6 +1,10 @@
-import { DownloadSimple, EnvelopeSimple, Globe, LinkedinLogo, LinkSimple } from "@phosphor-icons/react/dist/ssr";
+import { DownloadSimple } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { Globe } from "@phosphor-icons/react/dist/ssr/Globe";
+import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
+import { LinkSimple } from "@phosphor-icons/react/dist/ssr/LinkSimple";
 import type { ReactNode } from "react";
-import { siGithub } from "simple-icons";
+import { siGithub } from "@/components/ui/simple-icons";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import type { PublicSettings } from "@/lib/schemas/settings";

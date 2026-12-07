@@ -1,5 +1,6 @@
 import { OPT_OUT_KEY } from "@/lib/site";
-import { SESSION_IDLE_MS, type AnalyticsEventInput, type CollectInput } from "@/lib/schemas/analytics";
+import { SESSION_IDLE_MS } from "@/lib/analytics/limits";
+import type { AnalyticsEventInput, CollectInput } from "@/lib/schemas/analytics";
 
 /**
  * Browser side of the first-party analytics (Addendum 02 section 7). Nothing is sent when the visitor chose

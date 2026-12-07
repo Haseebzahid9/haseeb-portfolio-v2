@@ -1,13 +1,7 @@
 import { z } from "zod";
+import { enquiryLabels, enquiryTypes } from "@/lib/contact-options";
 
-export const enquiryTypes = ["job", "freelance", "collaboration", "other"] as const;
-
-export const enquiryLabels: Record<(typeof enquiryTypes)[number], string> = {
-  job: "Job or internship",
-  freelance: "Freelance project",
-  collaboration: "Collaboration",
-  other: "Something else",
-};
+export { enquiryLabels, enquiryTypes };
 
 /** Shared by the form and the endpoint, so both reject the same input (FR-031, FR-033). */
 export const contactSchema = z.object({

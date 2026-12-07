@@ -1,6 +1,7 @@
 "use client";
 
-import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeft } from "@phosphor-icons/react/dist/ssr/CaretLeft";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { useState, type ReactNode } from "react";
 import { ScrollingScreenshot } from "@/components/public/ScrollingScreenshot";
 import { Icon } from "@/components/ui/Icon";

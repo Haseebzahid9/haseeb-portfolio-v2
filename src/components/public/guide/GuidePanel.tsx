@@ -1,6 +1,8 @@
 "use client";
 
-import { ThumbsDown, ThumbsUp, X } from "@phosphor-icons/react/dist/ssr";
+import { ThumbsDown } from "@phosphor-icons/react/dist/ssr/ThumbsDown";
+import { ThumbsUp } from "@phosphor-icons/react/dist/ssr/ThumbsUp";
+import { X } from "@phosphor-icons/react/dist/ssr/X";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Logo } from "@/components/brand/Logo";

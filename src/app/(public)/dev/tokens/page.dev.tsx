@@ -11,7 +11,11 @@ import { Icon } from "@/components/ui/Icon";
 import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 import { Tag } from "@/components/ui/Tag";
 import { TechLogo } from "@/components/ui/TechLogo";
-import { ArrowSquareOut, DownloadSimple, EnvelopeSimple, List, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowSquareOut } from "@phosphor-icons/react/dist/ssr/ArrowSquareOut";
+import { DownloadSimple } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { List } from "@phosphor-icons/react/dist/ssr/List";
+import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { Demos } from "./Demos";
 
 export const metadata = { title: "Design tokens", robots: { index: false, follow: false } };

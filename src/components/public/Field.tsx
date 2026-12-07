@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { WarningCircle } from "@phosphor-icons/react/dist/ssr";
+import { WarningCircle } from "@phosphor-icons/react/dist/ssr/WarningCircle";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";

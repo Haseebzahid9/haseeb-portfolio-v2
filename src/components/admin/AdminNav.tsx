@@ -1,20 +1,18 @@
 "use client";
 
-import {
-  Briefcase,
-  Certificate,
-  CheckSquare,
-  ChartLine,
-  ChatText,
-  ClockCounterClockwise,
-  Envelope,
-  FileText,
-  FolderSimple,
-  Gear,
-  GraduationCap,
-  SquaresFour,
-  Stack,
-} from "@phosphor-icons/react/dist/ssr";
+import { Briefcase } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { Certificate } from "@phosphor-icons/react/dist/ssr/Certificate";
+import { CheckSquare } from "@phosphor-icons/react/dist/ssr/CheckSquare"; // vibe-ignore: the menu icon of the review page, not a bullet
+import { ChartLine } from "@phosphor-icons/react/dist/ssr/ChartLine";
+import { ChatText } from "@phosphor-icons/react/dist/ssr/ChatText";
+import { ClockCounterClockwise } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
+import { Envelope } from "@phosphor-icons/react/dist/ssr/Envelope";
+import { FileText } from "@phosphor-icons/react/dist/ssr/FileText";
+import { FolderSimple } from "@phosphor-icons/react/dist/ssr/FolderSimple";
+import { Gear } from "@phosphor-icons/react/dist/ssr/Gear";
+import { GraduationCap } from "@phosphor-icons/react/dist/ssr/GraduationCap";
+import { SquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { Stack } from "@phosphor-icons/react/dist/ssr/Stack";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
