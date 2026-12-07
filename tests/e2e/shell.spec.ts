@@ -81,3 +81,48 @@ test("home first viewport shows the header on a 360x740 phone", async ({ page })
   await expect(page.getByRole("link", { name: "Haseeb Raza" }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
 });
+
+test.describe("header indicator and footer (FR-111, FR-120)", () => {
+  test("the underline marks Home on the home page and the route on other pages", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+    await expect(nav.locator("a[aria-current]")).toHaveCount(1);
+
+    await page.goto("/about");
+    await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
+    await expect(nav.locator("a[aria-current]")).toHaveCount(1);
+  });
+
+  test("the indicator never moves on hover", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const bar = nav.locator("span[aria-hidden]").first();
+    await expect(bar).toHaveCSS("opacity", "1");
+    const before = await bar.evaluate((el) => (el as HTMLElement).style.transform);
+    await nav.getByRole("link", { name: "Projects" }).hover();
+    await page.waitForTimeout(300);
+    expect(await bar.evaluate((el) => (el as HTMLElement).style.transform)).toBe(before);
+  });
+
+  test("the footer is navy and carries the legal, profile and CV links", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.locator("footer");
+    await expect(footer).toHaveCSS("background-color", "rgb(27, 43, 75)");
+    for (const name of ["Privacy", "Terms", "Don't track me", "Download CV"]) {
+      await expect(footer.getByRole("link", { name })).toBeVisible();
+    }
+    await expect(footer.getByText(/© \d{4}/)).toBeVisible();
+  });
+
+  test("an open mobile menu closes when the window grows to tablet width", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Menu" }).click();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
+    await page.setViewportSize({ width: 900, height: 800 });
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
+  });
+});

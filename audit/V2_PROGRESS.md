@@ -128,3 +128,18 @@ Open:
 - emil-design-eng and animate skills are not installed; motion rules applied by hand.
 - Lightbox and Dialog have no e2e test yet; they are used first in Tasks 7 and 11.
 - npm install reports audit warnings (not reviewed here).
+
+## Task 6 log (header and footer)
+
+Done (FR-111, FR-120, Addendum 02 sections 5.1 and 5.9):
+- Header: one underline indicator moves between nav items with transform and opacity only (first placement jumps, later ones slide, none on hover). It follows the route, and on home the section in view (top, projects, about, experience, certificates, contact). Sections without a nav item (education, technologies) mark nothing. Per-link underline removed.
+- Mobile menu: full-screen native dialog (focus trap and Escape from the platform), display type links, closes when the window grows past 768 px.
+- Footer: on navy. Logo, name, role line, location, a Pages column, an Elsewhere column (email, GitHub, LinkedIn, Download CV with icons and text labels), then Privacy, Terms, Don't track me, How this site is built and the year. SocialLinks takes a tone prop.
+- Fixed: 768 to 1023 px nav overflowed because inline-flex beat hidden; now max-lg:hidden.
+- Tests: 4 new e2e tests in shell.spec.ts (indicator, no hover movement, footer, menu closes on resize). Shell and public specs pass at desktop and mobile.
+- Shots: audit/shots/t6-r1 (header, footer and menu at 390, 834 and 1440).
+
+Open:
+- /privacy and /terms are 404 until Task 13. "Don't track me" points to /privacy#do-not-track; the opt-out control arrives with Tasks 13 and 15.
+- Simple Icons has no LinkedIn mark, so LinkedIn uses the Phosphor brand glyph.
+- The Contact section above the footer is still paper; it becomes navy in Task 12.

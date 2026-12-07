@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CaretDown, List, X } from "@phosphor-icons/react/dist/ssr";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
 import type { NavItem } from "@/lib/layout-content";
@@ -16,13 +16,25 @@ const SCROLLED_AT = 8; // px scrolled before the bottom rule appears
 /** Between 768 and 1023 px these move into the "More" menu (Addendum 01 section 2). */
 const inMore = (item: NavItem) => item.key === "experience" || item.key === "certificates";
 
-const linkClass =
-  "text-small text-ink-2 hover:text-ink aria-[current]:text-ink aria-[current]:underline " +
-  "aria-[current]:decoration-2 aria-[current]:underline-offset-8";
+// The current item is marked by colour and aria-current; the moving indicator draws the underline.
+const linkClass = "inline-flex min-h-target items-center text-small text-ink-2 hover:text-ink aria-[current]:text-ink";
 
-/** On the home page, the id of the section currently in view, marked without animation (FR-111). */
-function useSectionInView(pathname: string, ids: string) {
-  const [active, setActive] = useState<string | null>(null);
+/** Home sections that have a navigation item. Sections without one (education, technologies) mark nothing. */
+const sectionNav: Record<string, string> = {
+  top: "home",
+  projects: "projects",
+  about: "about",
+  experience: "experience",
+  certificates: "certificates",
+  contact: "contact",
+};
+const SECTION_IDS = ["top", "projects", "about", "education", "technologies", "experience", "certificates", "contact"];
+/**
+ * On the home page, the navigation key of the section in view (FR-111). Between sections the last value stays, so the
+ * mark does not flicker. Off the home page it is null. Nothing animates here: the indicator reads the result.
+ */
+function useSectionInView(pathname: string) {
+  const [active, setActive] = useState<string | null>("home");
   useEffect(() => {
     if (pathname !== "/") return;
     const visible = new Set<string>();
@@ -32,17 +44,51 @@ function useSectionInView(pathname: string, ids: string) {
           if (entry.isIntersecting) visible.add(entry.target.id);
           else visible.delete(entry.target.id);
         }
-        setActive(ids.split(",").find((id) => visible.has(id)) ?? null);
+        const id = SECTION_IDS.find((candidate) => visible.has(candidate));
+        if (id) setActive(sectionNav[id] ?? "none");
       },
       { rootMargin: "-30% 0px -60% 0px" },
     );
-    for (const id of ids.split(",")) {
+    for (const id of SECTION_IDS) {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     }
     return () => observer.disconnect();
-  }, [pathname, ids]);
+  }, [pathname]);
   return pathname === "/" ? active : null;
+}
+
+type Mark = { x: number; y: number; width: number };
+
+/**
+ * One underline that slides between the items of a nav (no hover movement; it follows the current page or section).
+ * It moves with transform and fades with opacity only. Measured after layout and again when the nav or fonts resize.
+ */
+function useIndicator(nav: React.RefObject<HTMLElement | null>, key: string) {
+  const [mark, setMark] = useState<Mark | null>(null);
+  const [settled, setSettled] = useState(false);
+  useLayoutEffect(() => {
+    const root = nav.current;
+    if (!root) return;
+    const measure = () => {
+      const target = root.querySelector<HTMLElement>("a[data-nav][aria-current]");
+      if (!target || !target.offsetWidth) return setMark(null);
+      setMark({ x: target.offsetLeft, y: target.offsetTop + target.offsetHeight - 2, width: target.offsetWidth });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    void document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, [nav, key]);
+  // The first placement jumps; later ones slide.
+  useEffect(() => {
+    if (mark && !settled) {
+      const frame = requestAnimationFrame(() => setSettled(true));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [mark, settled]);
+  return { mark, settled };
 }
 
 function MoreMenu({ children }: { children: ReactNode }) {
@@ -110,7 +156,8 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const section = useSectionInView(pathname, "experience,certificates,contact");
+  const section = useSectionInView(pathname);
+  const navRef = useRef<HTMLElement>(null);
 
   // Sticky header: rule after 8 px; on small screens it hides on scroll down and returns on scroll up.
   // It never hides while focus is inside it, and stays visible with reduced motion.
@@ -138,19 +185,36 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
     document.body.style.overflow = "hidden";
   };
   const closeMenu = () => dialogRef.current?.close();
+  // Growing the window past the mobile breakpoint leaves no menu behind.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const onChange = () => wide.matches && dialogRef.current?.close();
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
   const onMenuClosed = () => {
     document.body.style.overflow = "";
   };
 
+  // On the home page the section in view decides; elsewhere the route does.
   const current = (item: NavItem) => {
-    if (item.href.startsWith("/#")) return section === item.key ? "location" : undefined;
-    if (item.href === "/") return pathname === "/" && !section ? "page" : undefined;
+    if (pathname === "/") {
+      if (item.key === "home") return section === "home" ? "page" : undefined;
+      return section === item.key ? "location" : undefined;
+    }
+    if (item.href.startsWith("/#")) return undefined;
     return pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined;
   };
-
+  const { mark, settled } = useIndicator(navRef, `${pathname}|${section}|${items.length}`);
   // The resume download is a file, and "/resume" is a page, so every item is an ordinary link.
-  const link = (item: NavItem, className?: string) => (
-    <Link key={item.key} href={item.href} className={cn(linkClass, className)} aria-current={current(item)}>
+  const link = (item: NavItem, className?: string, inline = true) => (
+    <Link
+      key={item.key}
+      href={item.href}
+      className={cn(linkClass, className)}
+      aria-current={current(item)}
+      {...(inline ? { "data-nav": "" } : {})}
+    >
       {item.label}
     </Link>
   );
@@ -173,9 +237,18 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
           <Logo variant="wordmark" name={name} size={28} />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-s5 md:flex xl:gap-s6">
-          {others.map((item) => link(item, inMore(item) ? "hidden lg:inline" : undefined))}
-          {more.length ? <MoreMenu>{more.map((item) => link(item))}</MoreMenu> : null}
+        <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-s5 md:flex xl:gap-s6">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute top-0 left-0 h-0.5 w-px origin-left bg-ink",
+              settled && "transition-[transform,opacity] duration-(--dur-3) ease-out",
+              mark ? "opacity-100" : "opacity-0",
+            )}
+            style={mark ? { transform: `translate(${mark.x}px, ${mark.y}px) scaleX(${mark.width})` } : undefined}
+          />
+          {others.map((item) => link(item, inMore(item) ? "max-lg:hidden" : undefined))}
+          {more.length ? <MoreMenu>{more.map((item) => link(item, undefined, false))}</MoreMenu> : null}
           {contact ? (
             <Button variant="outline" href={contact.href} aria-current={current(contact)}>
               {contact.label}
@@ -198,7 +271,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
         ref={dialogRef}
         aria-label="Menu"
         onClose={onMenuClosed}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-paper p-0 text-ink backdrop:bg-transparent"
+        className="display-headings fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-paper p-0 text-ink backdrop:bg-transparent"
       >
         <div className="container-page flex min-h-full flex-col">
           <div className="flex h-header shrink-0 items-center justify-between">
@@ -212,25 +285,25 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
               Close
             </button>
           </div>
-          <nav aria-label="Menu" className="mt-s6 flex flex-col items-start gap-s5">
+          <nav aria-label="Menu" className="mt-s6 flex flex-col items-start gap-s2 border-t border-rule pt-s5">
             {others.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 onClick={closeMenu}
                 aria-current={current(item)}
-                className="text-heading text-ink"
+                className="inline-flex min-h-target items-center text-title text-ink aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-8"
               >
                 {item.label}
               </Link>
             ))}
             {contact ? (
-              <Button href={contact.href} onClick={closeMenu}>
+              <Button href={contact.href} onClick={closeMenu} className="mt-s4">
                 {contact.label}
               </Button>
             ) : null}
           </nav>
-          <div className="mt-auto pt-s6 pb-s6" onClick={closeMenu}>
+          <div className="mt-auto border-t border-rule pt-s5 pb-s6" onClick={closeMenu}>
             {menuFooter}
           </div>
         </div>

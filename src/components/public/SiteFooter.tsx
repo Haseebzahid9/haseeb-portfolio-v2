@@ -1,10 +1,9 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import { SocialLinks } from "@/components/public/SocialLinks";
-import { Tbd } from "@/components/public/Tbd";
 import { navItems, socialLinks } from "@/lib/layout-content";
 import type { PublicSettings } from "@/lib/schemas/settings";
 import { site } from "@/lib/site";
-import { Logo } from "@/components/brand/Logo";
 
 // Cached so the year is computed once per build and revalidation (FR-011), not per request.
 async function Year() {
@@ -12,47 +11,78 @@ async function Year() {
   return new Date().getFullYear();
 }
 
-/** Name and role, navigation, then direct channels on a sunken background (FR-120). */
+const linkClass =
+  "inline-flex min-h-target items-center text-small text-on-navy underline-offset-4 hover:text-teal-on-navy hover:underline";
+
+const legal = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  // The opt-out control sits in the privacy page's analytics section (Addendum 02 section 6).
+  { href: "/privacy#do-not-track", label: "Don't track me" },
+];
+
+/**
+ * The end of every public page, on navy (Addendum 02 section 5.9, FR-120): who this is, where to go, how to reach
+ * him, then the legal links and the year. No back-to-top control.
+ */
 export function SiteFooter({ settings }: { settings: PublicSettings }) {
   const { footer } = settings;
   const name = settings.identity?.displayName ?? site.name;
+  const nav = footer?.showNav === false ? [] : navItems(settings);
   return (
-    <footer className="mt-auto border-t border-rule bg-sunken pt-s8 pb-s6">
-      <div className="container-page flex flex-col gap-s7">
-        <div className="grid gap-s6 md:grid-cols-3 md:gap-s5">
-          <div className="flex flex-col gap-s1">
-            <Logo variant="wordmark" name={name} size={28} />
-            <p className="text-small text-ink-2">{footer?.roleLine ?? <Tbd>Role line</Tbd>}</p>
-            <p className="text-small text-ink-2">{footer?.locationLine ?? <Tbd>Location</Tbd>}</p>
+    <footer className="display-headings mt-auto border-t border-navy-rule bg-navy text-on-navy">
+      <div className="container-page flex flex-col gap-s7 pt-s8 pb-s6">
+        <div className="grid gap-s7 md:grid-cols-12 md:gap-x-s5">
+          <div className="flex flex-col gap-s2 md:col-span-5">
+            <Logo variant="wordmark" tone="on-navy" name={name} size={32} />
+            {footer?.roleLine ? <p className="mt-s3 max-w-reading text-body text-on-navy">{footer.roleLine}</p> : null}
+            {footer?.locationLine ? <p className="text-small text-on-navy-2">{footer.locationLine}</p> : null}
           </div>
-          {footer?.showNav === false ? (
-            <div />
-          ) : (
-            <nav aria-label="Footer">
-              <ul className="grid grid-cols-2 gap-x-s5 text-small">
-                {navItems(settings).map((item) => (
+
+          {nav.length ? (
+            <nav aria-label="Footer" className="md:col-span-3">
+              <h2 className="text-subheading">Pages</h2>
+              <ul className="mt-s3 grid grid-cols-2 gap-x-s5">
+                {nav.map((item) => (
                   <li key={item.key}>
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-target items-center text-ink underline-offset-4 hover:underline"
-                    >
+                    <Link href={item.href} className={linkClass}>
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-          )}
-          <SocialLinks items={socialLinks(settings)} cv={footer?.showCvLink ?? true} className="flex-col" />
+          ) : null}
+
+          <div className="md:col-span-4">
+            <h2 className="text-subheading">Elsewhere</h2>
+            <SocialLinks
+              items={socialLinks(settings)}
+              cv={footer?.showCvLink ?? true}
+              tone="on-navy"
+              className="mt-s3 flex-col"
+            />
+          </div>
         </div>
-        <div className="flex flex-col gap-s2 text-small text-ink-2 md:flex-row md:justify-between">
+
+        <div className="flex flex-col gap-s3 border-t border-navy-rule pt-s5 text-small text-on-navy-2 md:flex-row md:items-center md:justify-between">
           <p>
-            © <Year /> <span translate="no">{name}</span>
+            &copy; <Year /> <span translate="no">{name}</span>
           </p>
-          {/* Accent text on the sunken background uses accent-strong (UI_UX 7.1). */}
-          <Link href="/about#colophon" className="text-accent-strong underline underline-offset-4">
-            How this site is built
-          </Link>
+          <ul className="flex flex-wrap gap-x-s5">
+            {legal.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/about#colophon" className={linkClass}>
+                How this site is built
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

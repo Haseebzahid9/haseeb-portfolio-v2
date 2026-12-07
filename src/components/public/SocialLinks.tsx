@@ -1,4 +1,4 @@
-import { DownloadSimple, EnvelopeSimple, Globe, LinkSimple } from "@phosphor-icons/react/dist/ssr";
+import { DownloadSimple, EnvelopeSimple, Globe, LinkedinLogo, LinkSimple } from "@phosphor-icons/react/dist/ssr";
 import type { ReactNode } from "react";
 import { siGithub } from "simple-icons";
 import { Icon } from "@/components/ui/Icon";
@@ -8,7 +8,7 @@ import type { PublicSettings } from "@/lib/schemas/settings";
 type SocialItem = NonNullable<PublicSettings["social"]>["items"][number];
 
 function PlatformIcon({ platform }: { platform: SocialItem["platform"] }) {
-  // Simple Icons ships no LinkedIn mark, so LinkedIn takes the neutral link icon beside its name.
+  // Simple Icons ships no LinkedIn mark (removed upstream), so LinkedIn uses the Phosphor brand glyph.
   if (platform === "github") {
     return (
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width={20} height={20} fill="currentColor">
@@ -16,18 +16,27 @@ function PlatformIcon({ platform }: { platform: SocialItem["platform"] }) {
       </svg>
     );
   }
+  if (platform === "linkedin") return <Icon icon={LinkedinLogo} />;
   if (platform === "email") return <Icon icon={EnvelopeSimple} />;
   if (platform === "website") return <Icon icon={Globe} />;
   return <Icon icon={LinkSimple} />;
 }
 
-const linkClass =
-  "group inline-flex min-h-target items-center gap-s2 text-ink underline-offset-4 hover:text-accent-strong hover:underline";
+const linkClass = {
+  default:
+    "group inline-flex min-h-target items-center gap-s2 text-ink underline-offset-4 hover:text-accent-strong hover:underline",
+  "on-navy":
+    "group inline-flex min-h-target items-center gap-s2 text-on-navy underline-offset-4 hover:text-teal-on-navy hover:underline",
+};
+const iconClass = {
+  default: "text-ink-2 group-hover:text-accent-strong",
+  "on-navy": "text-on-navy-2 group-hover:text-teal-on-navy",
+};
 
-function IconLabel({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function IconLabel({ icon, tone, children }: { icon: ReactNode; tone: "default" | "on-navy"; children: ReactNode }) {
   return (
     <>
-      <span className="text-ink-2 group-hover:text-accent-strong">{icon}</span>
+      <span className={iconClass[tone]}>{icon}</span>
       <span>{children}</span>
     </>
   );
@@ -40,10 +49,13 @@ function IconLabel({ icon, children }: { icon: ReactNode; children: ReactNode })
 export function SocialLinks({
   items,
   cv = false,
+  tone = "default",
   className,
 }: {
   items: SocialItem[];
   cv?: boolean;
+  /** Set on a navy band. */
+  tone?: "default" | "on-navy";
   className?: string;
 }) {
   if (!items.length && !cv) return null;
@@ -53,8 +65,8 @@ export function SocialLinks({
         const web = item.url.startsWith("https://");
         return (
           <li key={`${item.platform}-${item.url}`}>
-            <a href={item.url} className={linkClass} {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-              <IconLabel icon={<PlatformIcon platform={item.platform} />}>
+            <a href={item.url} className={linkClass[tone]} {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <IconLabel tone={tone} icon={<PlatformIcon platform={item.platform} />}>
                 {item.label}
                 {web ? <span className="sr-only"> (opens in new tab)</span> : null}
               </IconLabel>
@@ -65,8 +77,8 @@ export function SocialLinks({
       {cv ? (
         <li>
           {/* A file download, so a plain link rather than client navigation. */}
-          <a href="/resume/download" className={linkClass}>
-            <IconLabel icon={<Icon icon={DownloadSimple} />}>Download CV</IconLabel>
+          <a href="/resume/download" className={linkClass[tone]}>
+            <IconLabel tone={tone} icon={<Icon icon={DownloadSimple} />}>Download CV</IconLabel>
           </a>
         </li>
       ) : null}
