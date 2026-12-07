@@ -51,12 +51,23 @@ export type ProjectSummary = {
 export const mainProjects = (all: ProjectSummary[]) => all.filter((p) => !p.showInOtherWork);
 export const otherWork = (all: ProjectSummary[]) => all.filter((p) => p.showInOtherWork);
 
+/** A project that can be a plate: it has real media to show. */
+export type PlateProject = ProjectSummary & { cover: MediaAsset };
+
+const hasMedia = (p: ProjectSummary): p is PlateProject => Boolean(p.cover);
+
 /**
- * Home page selection (FR-004, Addendum 02 section 5.4): the two featured plates in the owner's order. With none
- * featured, the 2 most recently published. Task 8 adds the rule that a plate needs real media.
+ * Home page plates (FR-004, Addendum 02 section 5.4): the two featured projects in the owner's order. With none
+ * featured, the 2 most recently published. A project without media is never a plate.
  */
-export function selectFeatured(all: ProjectSummary[]): ProjectSummary[] {
+export function selectFeatured(all: ProjectSummary[]): PlateProject[] {
   const featured = all.filter((p) => p.isFeatured).sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
-  if (featured.length > 0) return featured.slice(0, 2);
-  return [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")).slice(0, 2);
+  const pool = featured.length ? featured : [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+  return pool.filter(hasMedia).slice(0, 2);
+}
+
+/** Everything published that is not a plate, full entries before the smaller work. */
+export function projectIndex(all: ProjectSummary[], plates: ProjectSummary[]): ProjectSummary[] {
+  const shown = new Set(plates.map((p) => p.slug));
+  return [...mainProjects(all), ...otherWork(all)].filter((p) => !shown.has(p.slug));
 }

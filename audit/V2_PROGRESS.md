@@ -17,7 +17,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 5 Design system v2
 - [x] 6 Header and footer (LOOP)
 - [x] 7 Hero with technical-drawing portrait (LOOP)
-- [ ] 8 Project plates and project index (LOOP)
+- [x] 8 Project plates and project index (LOOP)
 - [ ] 9 Project sheet (LOOP)
 - [ ] 10 /projects and case-study page (LOOP)
 - [ ] 11 Technologies (LOOP)
@@ -157,3 +157,16 @@ Open:
 - No portrait field or upload yet (Task 19). The FULL_BUILD_PROMPT.md named above is not in the repository.
 - Counts include Other work entries (15 projects locally). The links follow the owner's order (Email first).
 - Run npm test from `E:\` with a capital drive letter; a lowercase one makes every Vitest file fail to load.
+
+## Task 8 log (plates and index)
+
+Done (FR-004, FR-005, Addendum 02 section 5.4):
+- ProjectPlate and ProjectIndex on the home page, on the surface band. A plate needs a cover image; featured projects without one are listed in the index.
+- Checks: lint 0 errors, typecheck pass, 159 unit tests, 70 Playwright tests, vibe-check 0 findings. Plate layout checked at 360 and 1440 px with a temporary preview page and a stand-in image (removed).
+
+Open:
+- No project has media, so the home page currently shows the index only.
+- Open project links to /projects/<slug>; the sheet is Task 9.
+- Demo video playback in a plate waits for the video upload (Task 19).
+- Generated covers for projects without media belong to /projects (Task 10); the index rows have no thumbnail.
+- The Gemini technology mark is a four-point star, close to the banned sparkle icon (section 2, row 24). Owner to decide.

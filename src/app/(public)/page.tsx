@@ -8,13 +8,14 @@ import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Hero } from "@/components/public/Hero";
 import { JsonLd } from "@/components/public/JsonLd";
-import { ProjectEntry } from "@/components/public/ProjectEntry";
+import { ProjectIndex } from "@/components/public/ProjectIndex";
+import { ProjectPlate } from "@/components/public/ProjectPlate";
 import { Section } from "@/components/public/Section";
 import { Tbd } from "@/components/public/Tbd";
 import { TechnologyList } from "@/components/public/TechnologyList";
 import { TextLink } from "@/components/public/TextLink";
 import { homeSections, type HomeSection } from "@/lib/layout-content";
-import { mainProjects, selectFeatured } from "@/lib/projects";
+import { mainProjects, projectIndex, selectFeatured } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 import { personLd } from "@/lib/structured-data";
 import {
@@ -47,7 +48,8 @@ export default async function HomePage() {
     getSkillGroups(),
     getCertifications(),
   ]);
-  const featured = selectFeatured(mainProjects(allProjects));
+  const plates = selectFeatured(mainProjects(allProjects));
+  const index = projectIndex(allProjects, plates);
   const newestFirst = [...experience].sort((a, b) => b.startMonth.localeCompare(a.startMonth));
 
   const render = ({ key, heading, intro }: HomeSection): ReactNode => {
@@ -57,6 +59,7 @@ export default async function HomePage() {
         return (
           <Section
             id="projects"
+            tone="surface"
             {...head}
             action={
               allProjects.length ? (
@@ -66,20 +69,12 @@ export default async function HomePage() {
               ) : null
             }
           >
-            {featured.length ? (
-              <ul>
-                {featured.map((project, index) => (
-                  <li key={project.slug} className="border-t border-rule py-s6">
-                    <ProjectEntry project={project} layout={index === 0 ? "lead" : "row"} headingLevel="h3" />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              // Marked rather than omitted, so "View projects" has a target until a project is published.
-              <p className="text-body">
-                <Tbd>No project is published yet</Tbd>
-              </p>
-            )}
+            {plates.map((project, position) => (
+              <ProjectPlate key={project.slug} project={project} number={position + 1} />
+            ))}
+            {index.length ? <ProjectIndex projects={index} start={plates.length + 1} /> : null}
+            {/* The section stays while nothing is published, so "View projects" has a target. */}
+            {allProjects.length ? null : <p className="text-body">No projects are published yet.</p>}
           </Section>
         );
       case "about":
