@@ -309,3 +309,14 @@ Done (FR-100 to FR-110, Addendum 02 section 6):
 - Checked at 1280 and 360 px with a stubbed answer: axe clean, no sideways scroll, Escape returns focus, Open project opens the sheet. Fixed there: focus left the panel after a suggested question; the button covered a footer link.
 - Checks: lint, typecheck, 215 tests, vibe-check, build, 78 Playwright tests.
 - Not tested: a real Gemini answer (no key is set).
+
+## Task 19, part 1: finding things and feedback (task still open)
+
+Done (Addendum 02 section 8):
+- Ctrl/Cmd+K palette with search over projects, experience, education, skills, certificates and messages; breadcrumbs; confirmation toasts; a loading skeleton for admin pages.
+- Needs review page with a toggle for every item (there was no way to clear the mark before).
+- Dashboard: guide questions and latest sessions.
+- Checked signed in at 1280 and 390 px: axe clean, no sideways scroll.
+- Checks: lint, typecheck, 220 tests, vibe-check, build, 78 Playwright tests.
+
+Still to do (part 2): uploads for portrait, company, institution and issuer logos, certificate images, skill logos (and Simple Icons picker), demo video (with demo_play) and full-page screenshots; check that hero labels, section order and legal text are editable.

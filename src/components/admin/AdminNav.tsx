@@ -3,6 +3,7 @@
 import {
   Briefcase,
   Certificate,
+  CheckSquare,
   ChartLine,
   ChatText,
   ClockCounterClockwise,
@@ -39,6 +40,7 @@ const groups = [
       { href: "/admin/skills", label: "Skills", icon: Stack },
       { href: "/admin/certificates", label: "Certificates", icon: Certificate },
       { href: "/admin/resume", label: "Resume", icon: FileText },
+      { href: "/admin/review", label: "Needs review", icon: CheckSquare },
       { href: "/admin/settings", label: "Settings", icon: Gear },
     ],
   },

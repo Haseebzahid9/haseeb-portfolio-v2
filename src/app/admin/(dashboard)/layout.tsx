@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { Breadcrumbs } from "@/components/admin/Breadcrumbs";
+import { CommandPalette } from "@/components/admin/CommandPalette";
+import { Toaster } from "@/components/admin/Toaster";
 import { SignOutButton } from "@/components/admin/SignOutButton";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { Logo } from "@/components/brand/Logo";
@@ -20,6 +23,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
         <Link href="/admin" aria-label="Admin dashboard" className="self-start">
           <Logo variant="wordmark" tone="on-navy" name="Admin" size={32} />
         </Link>
+        <CommandPalette />
         <AdminNav unread={unread} />
         <div className="mt-auto flex flex-wrap items-center gap-s4 text-small lg:flex-col lg:items-start lg:gap-s2">
           <a href="/" target="_blank" rel="noopener noreferrer" className="text-teal-on-navy underline underline-offset-4">
@@ -30,8 +34,12 @@ async function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <main id="content" className="min-w-0 flex-1 p-s5 lg:p-s7">
+        <Suspense fallback={null}>
+          <Breadcrumbs />
+        </Suspense>
         {children}
       </main>
+      <Toaster />
     </div>
   );
 }

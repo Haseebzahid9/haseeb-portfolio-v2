@@ -67,7 +67,6 @@ export function SettingsForm({
     setErrors({});
     setStamp(result.data.updatedAt);
     setDirty(false);
-    setMessage({ tone: "ok", text: "Saved. The public pages update shortly." });
     router.refresh();
   }
 

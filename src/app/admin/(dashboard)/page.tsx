@@ -11,7 +11,7 @@ import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
 import { projects } from "@/server/db/schema";
 import { listActivity } from "@/server/services/activity";
-import { dailySeries, funnel, keyFigures, liveNow, recentEvents } from "@/server/services/admin-analytics";
+import { dailySeries, funnel, keyFigures, listSessions, liveNow, recentEvents } from "@/server/services/admin-analytics";
 import { listMessages, unreadCount } from "@/server/services/admin-messages";
 import { needsReview } from "@/server/services/admin-review";
 
@@ -65,6 +65,9 @@ export default async function DashboardPage() {
         <Block step={6} className="xl:col-span-4">
           <Review />
         </Block>
+        <Block step={7} className="xl:col-span-12">
+          <Sessions />
+        </Block>
       </div>
     </>
   );
@@ -98,6 +101,7 @@ async function Summary() {
             row("CV views", today.current.cvViews, week.current.cvViews),
             row("CV downloads", today.current.cvDownloads, week.current.cvDownloads),
             row("Messages sent", today.current.messages, week.current.messages),
+            row("Guide questions", today.current.guideQuestions, week.current.guideQuestions),
           ]}
         />
       </div>
@@ -244,6 +248,31 @@ async function Messages() {
   );
 }
 
+async function Sessions() {
+  const { rows } = await listSessions(getDb(), parseRange({ range: "7d" }));
+  return (
+    <List
+      id="sessions-heading"
+      title="Latest sessions"
+      empty="No visits in the last 7 days."
+      action={
+        <Link href="/admin/visitors" className="text-link text-small">
+          All visitors
+        </Link>
+      }
+      items={rows.slice(0, 5).map((s) => ({
+        key: s.id,
+        main: (
+          <Link href={`/admin/visitors/sessions/${s.id}`} className="text-link">
+            {[s.landingPath, s.country ? regions.of(s.country) : null, device[s.device]].filter(Boolean).join(", ")}
+          </Link>
+        ),
+        side: when(s.startedAt),
+      }))}
+    />
+  );
+}
+
 async function Activity() {
   const rows = await listActivity(getDb(), 6);
   return (
@@ -273,6 +302,11 @@ async function Review() {
         id="review-heading"
         title="Needs your review"
         empty="Everything has been reviewed."
+        action={
+          <Link href="/admin/review" className="text-link text-small">
+            Review items
+          </Link>
+        }
         items={areas.map((area) => ({
           key: area.label,
           main: (

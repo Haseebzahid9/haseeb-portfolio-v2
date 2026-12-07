@@ -59,7 +59,6 @@ function ItemForm({
     setErrors({});
     setStamp(result.data.updatedAt ?? null);
     onDirty(false);
-    setMsg({ tone: "ok", text: "Saved." });
     if (!initial) {
       setValue(spec.blank);
       onDone();
@@ -161,7 +160,7 @@ export function ResourceEditor({
     const result = await sendJson(`/api/v1/admin/${resource}/order`, "PUT", { ids: ordered });
     setBusy(false);
     if (!result.ok) return setOrderMsg({ tone: "error", text: result.message });
-    setOrderMsg({ tone: "ok", text: "Order saved." });
+    setOrderMsg(null);
     router.refresh();
   }
 

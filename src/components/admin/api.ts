@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { toast } from "@/components/admin/Toaster";
 
 export type SaveResult<T = Record<string, unknown>> =
   | { ok: true; data: T }
@@ -22,7 +23,11 @@ export async function sendJson<T = Record<string, unknown>>(
       data?: T;
       error?: { message?: string; fields?: Record<string, string>; details?: Record<string, unknown> };
     } | null;
-    if (response.ok && json?.data) return { ok: true, data: json.data };
+    if (response.ok && json?.data) {
+      // An upload ticket is only the first half of an upload.
+      if (!url.endsWith("/uploads")) toast(method === "DELETE" ? "Deleted." : "Saved.");
+      return { ok: true, data: json.data };
+    }
     return {
       ok: false,
       status: response.status,

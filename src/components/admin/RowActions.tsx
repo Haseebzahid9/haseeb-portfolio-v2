@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/components/admin/Toaster";
 import { Button } from "@/components/public/Button";
 
 type Action = { label: string; url: string; method: "POST" | "PATCH" | "DELETE"; body?: unknown; confirm?: string; after?: string; variant?: "primary" | "outline" | "text" | "danger" };
@@ -29,6 +30,7 @@ export function RowActions({ actions }: { actions: Action[] }) {
       const reasons = body?.error?.details?.reasons?.map((r) => r.message).join(" ");
       return setError([body?.error?.message ?? "That did not work.", reasons].filter(Boolean).join(" "));
     }
+    toast(action.method === "DELETE" ? "Deleted." : "Done.");
     if (action.after) router.push(action.after);
     router.refresh();
   }

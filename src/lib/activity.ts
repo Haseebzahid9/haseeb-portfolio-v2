@@ -23,6 +23,7 @@ const labels: Record<string, string> = {
   "admin.resumes.current": "Changed the current CV",
   "admin.resumes.delete": "Deleted a CV",
   "admin.settings.put": "Saved settings",
+  "admin.review": "Changed a review mark",
 };
 
 /** Reads and the upload ticket that precedes every upload are not changes. */
