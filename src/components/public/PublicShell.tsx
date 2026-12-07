@@ -1,16 +1,20 @@
 import { Suspense, type ReactNode } from "react";
 import { Analytics } from "@/components/public/Analytics";
 import { GridOverlay } from "@/components/public/GridOverlay";
+import { GuideLauncher } from "@/components/public/guide/GuideLauncher";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader, SiteHeaderView } from "@/components/public/SiteHeader";
 import { SocialLinks } from "@/components/public/SocialLinks";
 import { navItems, socialLinks } from "@/lib/layout-content";
+import { defaultSuggestedQuestions } from "@/lib/schemas/settings";
 import { site } from "@/lib/site";
 import { getSettings } from "@/server/content";
 
 /** Skip link, header, main and footer, shared by the public layout and the site-wide 404. */
 export async function PublicShell({ children }: { children: ReactNode }) {
   const settings = await getSettings();
+  // Shown only when switched on in the admin and a provider key exists; the key itself never leaves the server.
+  const guide = settings.assistant?.enabled && process.env.GEMINI_API_KEY ? settings.assistant : null;
   const header = {
     name: settings.identity?.displayName ?? site.name,
     items: navItems(settings),
@@ -32,7 +36,12 @@ export async function PublicShell({ children }: { children: ReactNode }) {
       <main id="content" tabIndex={-1} className="display-headings flex-1 outline-none">
         {children}
       </main>
-      <SiteFooter settings={settings} />
+      <SiteFooter settings={settings} launcher={Boolean(guide)} />
+      {guide ? (
+        <GuideLauncher
+          questions={guide.suggestedQuestions.length ? guide.suggestedQuestions.map((q) => q.text) : defaultSuggestedQuestions}
+        />
+      ) : null}
       {/* Reads the URL, which a prerendered shell does not know. */}
       <Suspense fallback={null}>
         <Analytics />

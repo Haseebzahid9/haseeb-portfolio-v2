@@ -27,7 +27,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 15 Visitor analytics backend
 - [x] 16 Admin Visitors dashboard
 - [x] 17 AI guide backend
-- [ ] 18 AI guide widget (LOOP)
+- [x] 18 AI guide widget (LOOP)
 - [ ] 19 Admin panel v2
 - [ ] 20 Final QA and launch readiness (LOOP)
 
@@ -299,3 +299,13 @@ Done (FR-100 to FR-110, Addendum 02 section 6):
 - Questions and answers kept 90 days, with no address or visitor id (migration 0008).
 - Checks: lint, typecheck, 211 tests, vibe-check, build, 78 Playwright tests.
 - Not tested: a real Gemini answer (no key is set). The widget is Task 18.
+
+## Task 18: AI guide widget
+
+Done (FR-100 to FR-110, Addendum 02 section 6):
+- 56 px launcher with the H logo; panel with disclaimer, 4 suggested questions, streamed answers, skeleton, sources, Open project / Download CV / Go to contact, 500 character limit, clear chat, thumbs up and down. Full screen on phones.
+- Panel code loads on first open. Shown only when the guide is switched on and GEMINI_API_KEY is set.
+- Tracks assistant_open and assistant_question (never the question text).
+- Checked at 1280 and 360 px with a stubbed answer: axe clean, no sideways scroll, Escape returns focus, Open project opens the sheet. Fixed there: focus left the panel after a suggested question; the button covered a footer link.
+- Checks: lint, typecheck, 215 tests, vibe-check, build, 78 Playwright tests.
+- Not tested: a real Gemini answer (no key is set).

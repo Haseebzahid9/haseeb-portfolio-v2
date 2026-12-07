@@ -25,13 +25,14 @@ const legal = [
  * The end of every public page, on navy (Addendum 02 section 5.9, FR-120): who this is, where to go, how to reach
  * him, then the legal links and the year. No back-to-top control.
  */
-export function SiteFooter({ settings }: { settings: PublicSettings }) {
+export function SiteFooter({ settings, launcher = false }: { settings: PublicSettings; launcher?: boolean }) {
   const { footer } = settings;
   const name = settings.identity?.displayName ?? site.name;
   const nav = footer?.showNav === false ? [] : navItems(settings);
   return (
     <footer className="display-headings mt-auto border-t border-navy-rule bg-navy text-on-navy">
-      <div className="container-page flex flex-col gap-s7 pt-s8 pb-s6">
+      {/* The extra space keeps the guide button off the last links. */}
+      <div className={`container-page flex flex-col gap-s7 pt-s8 ${launcher ? "pb-s9" : "pb-s6"}`}>
         <div className="grid gap-s7 md:grid-cols-12 md:gap-x-s5">
           <div className="flex flex-col gap-s2 md:col-span-5">
             <Logo variant="wordmark" tone="on-navy" name={name} size={32} />
