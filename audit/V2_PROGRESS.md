@@ -22,7 +22,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 10 /projects and case-study page (LOOP)
 - [x] 11 Technologies (LOOP)
 - [x] 12 Experience, education, certificates, currently building (LOOP)
-- [ ] 13 About, contact, resume, privacy, terms (LOOP)
+- [x] 13 About, contact, resume, privacy, terms (LOOP)
 - [ ] 14 Whole-site design pass (LOOP)
 - [ ] 15 Visitor analytics backend
 - [ ] 16 Admin Visitors dashboard
@@ -225,3 +225,15 @@ Open:
 - Currently building has no items, so it does not show. No certificate has a year or verify link yet.
 - A hydration warning appears now and then on the first dev load at 360 px (also seen in Task 9); not seen on the production build.
 - The Contact section becomes navy in Task 13.
+
+## Task 13 log (about, contact, resume, privacy, terms)
+
+Done (FR-009, FR-031, FR-116, FR-119, Addendum 02 sections 5.9 and 5.10):
+- /privacy and /terms from the stored Markdown with Last updated; "Don't track me" control on /privacy (localStorage analytics-opt-out). Both in the sitemap.
+- Contact band on navy with the form on a surface panel. Resume loading skeleton. About placeholders removed.
+- Checks: lint 0 errors, typecheck, 161 unit tests, 76 Playwright tests, vibe-check 0 findings, production build.
+
+Open:
+- Task 15 must read analytics-opt-out. The privacy draft already describes visit statistics and the guide, which do not exist until Tasks 15 to 18; publish only after they do, or trim the draft.
+- Privacy and terms drafts are still needs_review.
+- The CV PDF still shows a phone number.

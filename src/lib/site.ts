@@ -4,3 +4,6 @@ export const site = {
   portrait: "/portrait.webp",
   name: "Haseeb Raza",
 } as const;
+
+/** localStorage key set by "Don't track me" on /privacy. */
+export const OPT_OUT_KEY = "analytics-opt-out";

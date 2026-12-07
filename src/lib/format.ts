@@ -25,6 +25,11 @@ export function formatMonth(value: string): string {
   return `${MONTHS[Number(month) - 1]} ${year}`;
 }
 
+/** "2026-12-05" becomes "5 December 2026", parsed by hand like formatMonth. */
+export function formatDate(value: string): string {
+  return `${Number(value.slice(8, 10))} ${formatMonth(value)}`;
+}
+
 export function monthRange(start: string, end: string | null, isCurrent: boolean): string {
   if (isCurrent) return `${formatMonth(start)} to present`;
   if (!end || end === start) return formatMonth(start);

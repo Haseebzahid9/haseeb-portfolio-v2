@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/public/Button";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 /**
  * Draws every page of the CV with pdf.js, with a text layer for screen readers (FR-116). The PDF arrives through
@@ -75,11 +76,8 @@ export function ResumeViewer({ url }: { url: string }) {
   return (
     <div>
       {state === "loading" ? (
-        <div
-          role="status"
-          className="flex aspect-[1/1.414] w-full max-w-reading items-center justify-center rounded-plate bg-sunken text-body text-ink-2"
-        >
-          Loading resume…
+        <div role="status" aria-label="Loading resume">
+          <Skeleton className="aspect-[1/1.414] w-full max-w-reading" />
         </div>
       ) : null}
       {state === "failed" ? (

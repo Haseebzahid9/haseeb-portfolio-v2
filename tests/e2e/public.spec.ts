@@ -7,6 +7,8 @@ const pages = [
   { path: "/projects", status: 200 },
   { path: "/about", status: 200 },
   { path: "/contact", status: 200 },
+  { path: "/privacy", status: 200 },
+  { path: "/terms", status: 200 },
   { path: "/no-such-page", status: 404 },
 ];
 
@@ -108,4 +110,13 @@ test("the hero offers the projects and the CV (Addendum 02 section 5.3)", async 
   await expect(hero.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
   await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume/download");
   await expect(hero.getByRole("img", { name: /^Portrait of / })).toBeVisible();
+});
+
+test("the privacy page keeps the Don't track me choice (Addendum 02 section 7)", async ({ page }) => {
+  await page.goto("/privacy#do-not-track");
+  const toggle = page.getByRole("button", { name: "Don't track this browser" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.getByText("Visit statistics are off for this browser.")).toBeVisible();
 });

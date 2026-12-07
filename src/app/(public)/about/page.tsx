@@ -4,7 +4,6 @@ import { Currently } from "@/components/public/Currently";
 import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Section } from "@/components/public/Section";
-import { Tbd } from "@/components/public/Tbd";
 import { TechnologyList } from "@/components/public/TechnologyList";
 import { TextBlocks } from "@/components/public/TextBlocks";
 import { JsonLd } from "@/components/public/JsonLd";
@@ -20,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
   type: "profile",
 });
 
-/** About page (Addendum 01 section 4, FR-025 to FR-030). No portrait until the owner supplies one (CONF-14). */
+/** About page (Addendum 01 section 4, FR-025 to FR-030). The portrait lives in the home hero only. */
 export default async function AboutPage() {
   const [settings, experience, education, groups, certificates] = await Promise.all([
     getSettings(),
@@ -44,9 +43,7 @@ export default async function AboutPage() {
       />
       <div className="container-page pt-s7 md:pt-s9">
         <h1 className="text-title">About</h1>
-        <div className="mt-s6 text-body-long">
-          {bio ? <TextBlocks value={bio} /> : <Tbd>Your bio, 120 to 220 words</Tbd>}
-        </div>
+        {bio ? <TextBlocks value={bio} className="mt-s6 text-body-long" /> : null}
       </div>
 
       <Section id="experience" title={defaultSectionHeadings.experience}>
@@ -62,15 +59,11 @@ export default async function AboutPage() {
         <CertificateList items={certificates} />
       </Section>
       <Currently currently={settings.currently} title={defaultSectionHeadings.currently} />
-      <Section id="colophon" title="How this site is built" layout="side">
-        <div className="text-body-long">
-          {colophon ? (
-            <TextBlocks value={colophon} />
-          ) : (
-            <Tbd>A paragraph about how this site is built, with a diagram</Tbd>
-          )}
-        </div>
-      </Section>
+      {colophon ? (
+        <Section id="colophon" title="How this site is built" layout="side">
+          <TextBlocks value={colophon} className="text-body-long" />
+        </Section>
+      ) : null}
     </div>
   );
 }

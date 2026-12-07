@@ -118,7 +118,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="pb-s8 lg:pb-s9">
+    <div>
       <JsonLd data={{ "@context": "https://schema.org", ...personLd(settings) }} />
       <Hero
         settings={settings}
@@ -132,9 +132,7 @@ export default async function HomePage() {
       {homeSections(settings).map((section) => (
         <Fragment key={section.key}>{render(section)}</Fragment>
       ))}
-      <div className="container-page py-s8 lg:py-s9">
-        <hr className="border-rule" />
-      </div>
+      <div className="h-s8 lg:h-s9" />
       <ContactSection settings={settings} headingLevel="h2" />
     </div>
   );

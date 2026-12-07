@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { Button } from "@/components/public/Button";
 import { ResumeViewer } from "@/components/public/ResumeViewer";
-import { Tbd } from "@/components/public/Tbd";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { monthRange } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { getDb } from "@/server/db/client";
@@ -25,9 +25,7 @@ async function Resume() {
     return (
       <div className="container-page pt-s7 md:pt-s9">
         <h1 className="text-title">Resume</h1>
-        <p className="mt-s5">
-          <Tbd>No resume has been uploaded yet</Tbd>
-        </p>
+        <p className="mt-s5 pb-s8">The resume is not available right now.</p>
       </div>
     );
   }
@@ -54,7 +52,14 @@ async function Resume() {
 
 export default function ResumePage() {
   return (
-    <Suspense fallback={<div className="container-page pt-s9" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <div className="container-page pt-s7 pb-s8 md:pt-s9" aria-busy="true">
+          <h1 className="text-title">Resume</h1>
+          <Skeleton className="mt-s7 aspect-[1/1.414] w-full max-w-reading" />
+        </div>
+      }
+    >
       <Resume />
     </Suspense>
   );
