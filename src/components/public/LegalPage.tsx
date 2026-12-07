@@ -27,7 +27,7 @@ export async function LegalPage({
         {/* Sanitised on the server against an allow-list (SEC-09). */}
         {blocks.map((block, index) =>
           block.type === "media" ? null : (
-            <div key={index} className="prose-body" dangerouslySetInnerHTML={{ __html: block.html }} />
+            <div key={index} className="prose-body" dangerouslySetInnerHTML={{ __html: block.html.replace(/<(\/?)h3/g, "<$1h2") }} />
           ),
         )}
       </div>

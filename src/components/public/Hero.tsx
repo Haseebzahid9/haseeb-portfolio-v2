@@ -20,7 +20,7 @@ export function Hero({ settings, counts }: { settings: PublicSettings; counts: C
   const availability = availabilityLine(settings.availability);
   const sentence = countsSentence(counts);
   return (
-    <section id="top" aria-labelledby="statement" className="container-page pt-s6 md:pt-s8 lg:pt-s9">
+    <section id="top" aria-labelledby="statement" className="container-page pt-s6 pb-s8 md:pt-s8 lg:py-s9">
       <HeroSeen />
       <div className="grid gap-y-s7 lg:grid-cols-12 lg:items-center lg:gap-x-s5">
         <div className="lg:col-span-7">

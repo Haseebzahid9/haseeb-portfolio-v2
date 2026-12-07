@@ -30,10 +30,12 @@ export function ResumeViewer({ url }: { url: string }) {
           const base = page.getViewport({ scale: 1 });
           const viewport = page.getViewport({ scale: width / base.width });
           const wrapper = document.createElement("div");
-          wrapper.className = "relative bg-surface border border-rule";
-          wrapper.style.width = `${viewport.width}px`;
-          wrapper.style.height = `${viewport.height}px`;
-          wrapper.style.maxWidth = "100%";
+          // The text layer keeps the size it was drawn at, so it is clipped to the page.
+          wrapper.className = "relative overflow-hidden bg-surface border border-rule";
+          // Fluid, so a page shrinks with the window (a rotated phone) instead of widening it.
+          wrapper.style.width = "100%";
+          wrapper.style.maxWidth = `${viewport.width}px`;
+          wrapper.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
           const canvas = document.createElement("canvas");
           canvas.width = Math.floor(viewport.width * ratio);
           canvas.height = Math.floor(viewport.height * ratio);

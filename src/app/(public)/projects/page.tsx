@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
   const projects = mainProjects(all);
   const smaller = otherWork(all);
   return (
-    <div className="pb-s8 lg:pb-s9">
+    <div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -35,7 +35,7 @@ export default async function ProjectsPage() {
           })),
         }}
       />
-      <div className="container-page pt-s7 md:pt-s9">
+      <div className="container-page py-s7 md:py-s9">
         <h1 className="text-title">Projects</h1>
         <p className="mt-s5 max-w-reading text-lead text-ink-2">{description}</p>
         <div className="mt-s7">
@@ -56,7 +56,7 @@ export default async function ProjectsPage() {
         </div>
       </div>
       {smaller.length ? (
-        <Section id="other-work" title="Other work">
+        <Section id="other-work" title="Other work" tone="surface">
           <ul>
             {smaller.map((project) => (
               <li key={project.slug} data-sheet-origin className="grid gap-s2 border-t border-rule py-s4 lg:grid-cols-12 lg:gap-x-s5">

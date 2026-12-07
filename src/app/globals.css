@@ -156,7 +156,7 @@
   .prose-body > * {
     max-width: var(--container-reading);
   }
-  .prose-body :is(h3, h4, h5, h6) {
+  .prose-body :is(h2, h3, h4, h5, h6) {
     font-size: var(--text-subheading);
     line-height: var(--text-subheading--line-height);
     margin-top: var(--spacing-s3);

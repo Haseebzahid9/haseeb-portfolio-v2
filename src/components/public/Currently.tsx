@@ -8,14 +8,16 @@ export function Currently({
   currently,
   title,
   intro,
+  tone,
 }: {
   currently: PublicSettings["currently"];
   title: string;
   intro?: string;
+  tone?: "paper" | "surface";
 }) {
   if (!currently?.items.length) return null;
   return (
-    <Section id="now" title={title} intro={intro} layout="side">
+    <Section id="now" title={title} intro={intro} tone={tone} layout="side">
       <ul className="border-t border-rule">
         {currently.items.map((item) => (
           <li key={item.text} className="grid gap-s1 border-b border-rule py-s4 sm:grid-cols-[auto_1fr] sm:gap-x-s5">

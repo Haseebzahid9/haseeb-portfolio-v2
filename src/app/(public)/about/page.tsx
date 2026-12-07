@@ -32,7 +32,7 @@ export default async function AboutPage() {
   const colophon = settings.colophon?.bodyMd;
 
   return (
-    <div className="pb-s8 lg:pb-s9">
+    <div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -41,26 +41,26 @@ export default async function AboutPage() {
           mainEntity: personLd(settings),
         }}
       />
-      <div className="container-page pt-s7 md:pt-s9">
+      <div className="container-page py-s7 md:py-s9">
         <h1 className="text-title">About</h1>
         {bio ? <TextBlocks value={bio} className="mt-s6 text-body-long" /> : null}
       </div>
 
-      <Section id="experience" title={defaultSectionHeadings.experience}>
+      <Section id="experience" tone="surface" title={defaultSectionHeadings.experience}>
         <ExperienceList entries={experience} />
       </Section>
       <Section id="education" title={defaultSectionHeadings.education}>
         <EducationList entries={education} />
       </Section>
-      <Section id="technologies" title={defaultSectionHeadings.technologies}>
+      <Section id="technologies" tone="surface" title={defaultSectionHeadings.technologies}>
         <TechnologyList groups={groups} />
       </Section>
       <Section id="certificates" title={defaultSectionHeadings.certificates}>
         <CertificateList items={certificates} />
       </Section>
-      <Currently currently={settings.currently} title={defaultSectionHeadings.currently} />
+      <Currently currently={settings.currently} tone="surface" title={defaultSectionHeadings.currently} />
       {colophon ? (
-        <Section id="colophon" title="How this site is built" layout="side">
+        <Section id="colophon" tone={settings.currently?.items.length ? "paper" : "surface"} title="How this site is built" layout="side">
           <TextBlocks value={colophon} className="text-body-long" />
         </Section>
       ) : null}

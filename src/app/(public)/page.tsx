@@ -52,14 +52,15 @@ export default async function HomePage() {
   const index = projectIndex(allProjects, plates);
   const newestFirst = [...experience].sort((a, b) => b.startMonth.localeCompare(a.startMonth));
 
-  const render = ({ key, heading, intro }: HomeSection): ReactNode => {
-    const head = { title: heading, intro };
+  // The bands alternate in whatever order the owner has chosen (Addendum 02 section 5.1).
+  const render = ({ key, heading, intro }: HomeSection, position: number): ReactNode => {
+    const tone: "paper" | "surface" = position % 2 ? "paper" : "surface";
+    const head = { title: heading, intro, tone };
     switch (key) {
       case "projects":
         return (
           <Section
             id="projects"
-            tone="surface"
             {...head}
             action={
               allProjects.length ? (
@@ -129,10 +130,9 @@ export default async function HomePage() {
           certificates: certificates.length,
         }}
       />
-      {homeSections(settings).map((section) => (
-        <Fragment key={section.key}>{render(section)}</Fragment>
+      {homeSections(settings).map((section, position) => (
+        <Fragment key={section.key}>{render(section, position)}</Fragment>
       ))}
-      <div className="h-s8 lg:h-s9" />
       <ContactSection settings={settings} headingLevel="h2" />
     </div>
   );

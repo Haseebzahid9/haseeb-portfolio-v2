@@ -23,7 +23,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 11 Technologies (LOOP)
 - [x] 12 Experience, education, certificates, currently building (LOOP)
 - [x] 13 About, contact, resume, privacy, terms (LOOP)
-- [ ] 14 Whole-site design pass (LOOP)
+- [x] 14 Whole-site design pass (LOOP)
 - [ ] 15 Visitor analytics backend
 - [ ] 16 Admin Visitors dashboard
 - [ ] 17 AI guide backend
@@ -237,3 +237,11 @@ Open:
 - Task 15 must read analytics-opt-out. The privacy draft already describes visit statistics and the guide, which do not exist until Tasks 15 to 18; publish only after they do, or trim the draft.
 - Privacy and terms drafts are still needs_review.
 - The CV PDF still shows a phone number.
+
+## Task 14 log: whole-site design pass
+
+- Section bands now alternate paper and surface on home, about and projects; section and hero spacing evened out.
+- Resume pages shrink when the window narrows. The invisible text layer is clipped, so text selection may sit off position until reload.
+- Privacy and terms headings no longer skip a level.
+- Checks: axe and overflow sweep clean on 8 pages at 320, 390, 834 and 1440 px; lint (1 old warning), typecheck, 161 unit tests, vibe-check, build, 76 browser tests pass.
+- Not done: the small label above display headings (spec 5.1) has no copy to use; no separate agent review.

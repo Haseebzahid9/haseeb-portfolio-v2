@@ -34,7 +34,7 @@ export function Section({
       aria-labelledby={`${id}-heading`}
       className={cn(tone === "surface" && "bg-surface", tone === "navy" && "bg-navy text-on-navy")}
     >
-      <div className={cn("container-page grid gap-s5 pt-s8 lg:pt-s9", tone !== "paper" && "pb-s8 lg:pb-s9", side && "lg:grid-cols-12", className)}>
+      <div className={cn("container-page grid gap-s5 py-s8 lg:py-s9", side && "lg:grid-cols-12", className)}>
         <div className={cn("flex flex-wrap items-baseline justify-between gap-s4", side && "lg:col-span-3 lg:block")}>
           <div>
             <h2 id={`${id}-heading`} className="text-heading">
