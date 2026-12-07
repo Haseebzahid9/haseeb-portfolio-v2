@@ -243,7 +243,21 @@ export async function listSkillGroups(db: Database) {
     .where(eq(projects.publication, "published"))
     .orderBy(asc(projects.sortOrder), asc(projects.title));
 
-  type Skill = { id: string; name: string; slug: string; projects: { slug: string; title: string }[] };
+  const interned = await db
+    .select({ skillId: experienceSkills.skillId, organisation: experience.organisation })
+    .from(experienceSkills)
+    .innerJoin(experience, eq(experience.id, experienceSkills.experienceId))
+    .where(and(eq(experience.isVisible, true), eq(experience.employmentType, "internship")))
+    .orderBy(desc(experience.startMonth));
+
+  type Skill = {
+    id: string;
+    name: string;
+    slug: string;
+    projects: { slug: string; title: string }[];
+    /** Organisations where this was used during an internship. */
+    internships: string[];
+  };
   const groups = new Map<string, { id: string; name: string; skills: Skill[] }>();
   for (const row of rows) {
     const group = groups.get(row.categoryId) ?? { id: row.categoryId, name: row.category, skills: [] };
@@ -253,6 +267,7 @@ export async function listSkillGroups(db: Database) {
       name: row.name,
       slug: row.slug,
       projects: links.filter((l) => l.skillId === row.skillId).map(({ slug, title }) => ({ slug, title })),
+      internships: [...new Set(interned.filter((i) => i.skillId === row.skillId).map((i) => i.organisation))],
     });
   }
   return [...groups.values()];

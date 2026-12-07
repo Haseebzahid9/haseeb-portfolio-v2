@@ -20,7 +20,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 8 Project plates and project index (LOOP)
 - [x] 9 Project sheet (LOOP)
 - [x] 10 /projects and case-study page (LOOP)
-- [ ] 11 Technologies (LOOP)
+- [x] 11 Technologies (LOOP)
 - [ ] 12 Experience, education, certificates, currently building (LOOP)
 - [ ] 13 About, contact, resume, privacy, terms (LOOP)
 - [ ] 14 Whole-site design pass (LOOP)
@@ -203,3 +203,13 @@ Done (FR-013, FR-014, Addendum 02 sections 5.4 and 5.5):
 Open:
 - The gallery lightbox was not exercised: no gallery media exists. tests/e2e-supabase still not run.
 - The status filter is hidden because no project has a status yet.
+
+## Task 11 log (technologies)
+
+Done (FR-028, FR-113, Addendum 02 section 5.6):
+- Category tabs with a row per technology: mark or monogram, name, "Used in" project links, internship organisations. Home and About share it.
+- Checks: lint 0 errors, typecheck, 161 unit tests, 70 Playwright tests, vibe-check 0 findings. Looked at 360 and 1280 px.
+
+Open:
+- Internship lines come from the skills linked to each experience entry.
+- tests/e2e-supabase updated (tabs instead of headings), not run.

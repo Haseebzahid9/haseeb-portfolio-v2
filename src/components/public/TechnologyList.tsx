@@ -1,46 +1,56 @@
 import Link from "next/link";
-import { Tbd } from "@/components/public/Tbd";
+import { Fragment } from "react";
+import { Tabs } from "@/components/ui/Tabs";
+import { TechMark } from "@/components/ui/TechLogo";
 import type { SkillGroup } from "@/server/services/public-content";
 
-const count = (n: number) => (n === 1 ? "used in 1 project" : `used in ${n} projects`);
+function SkillRow({ skill }: { skill: SkillGroup["skills"][number] }) {
+  return (
+    <li className="flex min-w-0 gap-s4 border-b border-rule py-s4">
+      <TechMark name={skill.name} className="mt-s1 text-ink-2" />
+      <div className="min-w-0">
+        <p className="text-body font-semibold wrap-break-word">{skill.name}</p>
+        {skill.projects.length ? (
+          <p className="text-small text-ink-2">
+            Used in{" "}
+            {skill.projects.map((project, index) => (
+              <Fragment key={project.slug}>
+                {index ? ", " : null}
+                <Link href={`/projects/${project.slug}`} scroll={false} className="text-link">
+                  {project.title}
+                </Link>
+              </Fragment>
+            ))}
+          </p>
+        ) : null}
+        {skill.internships.length ? (
+          <p className="text-small text-ink-2">Internship at {skill.internships.join(" and ")}</p>
+        ) : null}
+      </div>
+    </li>
+  );
+}
 
 /**
- * Skills as grouped plain text: no logos, bars or levels (FR-028, FR-113). A skill used in a published
- * project links to those projects. The count appears on hover and focus, and stays visible on touch screens.
+ * One tab per category, a row per technology: its mark, its name and where it was used (Addendum 02 section 5.6,
+ * FR-028, FR-113). No bars, levels or percentages.
  */
 export function TechnologyList({ groups }: { groups: SkillGroup[] }) {
-  if (!groups.length) {
-    return (
-      <p>
-        <Tbd>Skills</Tbd>
-      </p>
-    );
-  }
+  if (!groups.length) return null;
   return (
-    <div>
-      {groups.map((group) => (
-        <div key={group.id} className="grid gap-s2 border-t border-rule py-s5 lg:grid-cols-12 lg:gap-x-s5">
-          <h3 className="text-label text-ink-3 lg:col-span-3">{group.name}</h3>
-          <ul className="-mx-s2 flex flex-wrap gap-s2 text-body lg:col-span-9">
+    <Tabs
+      label="Technology categories"
+      items={groups.map((group) => ({
+        key: String(group.id),
+        label: group.name,
+        content: (
+          <ul className="grid gap-x-s7 lg:grid-cols-2">
             {group.skills.map((skill) => (
-              <li key={skill.id} className="px-s2">
-                {skill.projects.length ? (
-                  <Link href={`/projects?tech=${skill.slug}`} className="group relative text-link">
-                    {skill.name}
-                    {/* Clipped to a pixel until shown: an invisible full-width label would widen a narrow page. */}
-                    <span className="pointer-events-none absolute top-full left-0 z-10 size-px overflow-hidden border border-rule bg-surface text-small whitespace-nowrap text-ink-2 opacity-0 group-hover:size-auto group-hover:px-s2 group-hover:py-s1 group-hover:opacity-100 group-focus-visible:size-auto group-focus-visible:px-s2 group-focus-visible:py-s1 group-focus-visible:opacity-100 pointer-coarse:static pointer-coarse:ml-s2 pointer-coarse:size-auto pointer-coarse:bg-transparent pointer-coarse:opacity-100">
-                      <span className="sr-only">, </span>
-                      {count(skill.projects.length)}
-                    </span>
-                  </Link>
-                ) : (
-                  skill.name
-                )}
-              </li>
+              <SkillRow key={skill.id} skill={skill} />
             ))}
           </ul>
-        </div>
-      ))}
-    </div>
+        ),
+      }))}
+    />
   );
 }

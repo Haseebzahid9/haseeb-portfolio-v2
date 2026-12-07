@@ -57,7 +57,7 @@ test("home shows the seeded facts and the contact channels (FR-113 to FR-117)", 
   await expect(main.getByRole("heading", { name: /Backend Web Developer Intern, NexAppra/ })).toBeVisible();
   await expect(main.getByText("Code reviews and Agile")).toBeVisible();
   await expect(main.locator("#education").getByText("FAST-NUCES")).toBeVisible();
-  await expect(main.locator("#technologies").getByRole("heading", { name: "Databases" })).toBeVisible();
+  await expect(main.locator("#technologies").getByRole("tab", { name: "Databases" })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Technical SEO Course" })).toBeVisible();
   await expect(main.locator("#contact").getByRole("link", { name: "haseebzahid4998@gmail.com" })).toBeVisible();
 });

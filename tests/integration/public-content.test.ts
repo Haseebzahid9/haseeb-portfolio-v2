@@ -63,6 +63,7 @@ describe("public read models", () => {
 
     const sql = (await listSkillGroups(db)).flatMap((g) => g.skills).find((s) => s.name === "SQL")!;
     expect(sql.projects).toEqual([{ slug: "banking-management-system", title: "Banking Management System" }]);
+    expect(sql.internships).toEqual(["NexAppra Software House"]);
   });
 
   it("reads seeded experience and education (FR-026, FR-027)", async () => {

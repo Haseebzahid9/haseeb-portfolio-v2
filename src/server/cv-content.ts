@@ -468,6 +468,10 @@ export function cvSkillGroups(): SkillGroup[] {
       projects: all
         .filter((p) => p.technologies.some((t) => t.name.toLowerCase() === name.toLowerCase()))
         .map(({ slug, title }) => ({ slug, title })),
+      internships: cvExperience
+        .filter((e) => e.employmentType === "internship")
+        .filter((e) => e.technologies.some((t) => t.toLowerCase() === name.toLowerCase()))
+        .map((e) => e.organisation),
     })),
   })) as SkillGroup[];
 }
