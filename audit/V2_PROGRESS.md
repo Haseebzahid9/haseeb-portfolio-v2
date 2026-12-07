@@ -28,7 +28,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 16 Admin Visitors dashboard
 - [x] 17 AI guide backend
 - [x] 18 AI guide widget (LOOP)
-- [ ] 19 Admin panel v2
+- [x] 19 Admin panel v2
 - [ ] 20 Final QA and launch readiness (LOOP)
 
 ## Task 1 log
@@ -320,3 +320,16 @@ Done (Addendum 02 section 8):
 - Checks: lint, typecheck, 220 tests, vibe-check, build, 78 Playwright tests.
 
 Still to do (part 2): uploads for portrait, company, institution and issuer logos, certificate images, skill logos (and Simple Icons picker), demo video (with demo_play) and full-page screenshots; check that hero labels, section order and legal text are editable.
+
+## Task 19, part 2: uploads
+
+Done (Addendum 02 section 8, FR-124):
+- Portrait, company, institution, issuer and technology logos, certificate images (with a View button), one demo video per project (demo_play). Migration 0009; storage buckets raised to 50 MB (npm run storage:setup).
+- Logos need a transparent background, because they are drawn in one colour.
+- Full-page screenshots already uploaded through the project's images; hero labels, section order and legal text are already in Settings.
+- Checked against local storage: portrait, company logo, certificate image and video uploaded, seen on the public pages and removed. Skill, institution and issuer logos share the same code but were not clicked through.
+- Checks: lint, typecheck, 226 tests, vibe-check, build, 78 Playwright tests.
+
+Not done: a Simple Icons search picker (upload covers it); home page project plates do not autoplay a demo video (section 5.2).
+
+On deploy: npm run db:migrate and npm run storage:setup against the hosted project.

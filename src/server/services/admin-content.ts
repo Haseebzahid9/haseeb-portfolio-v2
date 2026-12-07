@@ -80,6 +80,7 @@ export async function listResource(db: Database, resource: ContentResource) {
         updatedAt: r.updatedAt.toISOString(),
         role: r.role,
         organisation: r.organisation,
+        logoBase: r.logoBase,
         organisationUrl: r.organisationUrl ?? "",
         employmentType: r.employmentType,
         location: r.location ?? "",
@@ -100,6 +101,7 @@ export async function listResource(db: Database, resource: ContentResource) {
         degree: r.degree,
         field: r.field ?? "",
         institution: r.institution,
+        logoBase: r.logoBase,
         institutionUrl: r.institutionUrl ?? "",
         startYear: String(r.startYear),
         endYear: r.endYear == null ? "" : String(r.endYear),
@@ -116,6 +118,9 @@ export async function listResource(db: Database, resource: ContentResource) {
         updatedAt: r.updatedAt.toISOString(),
         name: r.name,
         issuer: r.issuer,
+        logoBase: r.logoBase,
+        imageBase: r.imageBase,
+        imageAlt: r.imageAlt ?? "",
         issueMonth: fromMonth(r.issueMonth),
         credentialId: r.credentialId ?? "",
         credentialUrl: r.credentialUrl ?? "",
@@ -135,6 +140,7 @@ export async function listResource(db: Database, resource: ContentResource) {
         .orderBy(asc(skillCategories.sortOrder), asc(skills.sortOrder), asc(skills.name));
       return rows.map(({ skill: r }) => ({
         id: r.id,
+        logoBase: r.logoBase,
         name: r.name,
         slug: r.slug,
         categoryId: r.categoryId,

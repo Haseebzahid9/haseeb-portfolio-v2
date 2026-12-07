@@ -28,6 +28,7 @@ function shared({ supabaseUrl, dev }: Options) {
   return {
     "default-src": ["'self'"],
     "img-src": ["'self'", "data:", "blob:", supabase],
+    "media-src": ["'self'", "blob:", supabase],
     "font-src": ["'self'"],
     "connect-src": ["'self'", supabase, TURNSTILE, dev ? "ws:" : ""],
     "frame-src": [TURNSTILE],

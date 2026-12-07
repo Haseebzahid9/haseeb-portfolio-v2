@@ -116,7 +116,11 @@ export const assistantAdminSchema = assistantSchema.extend({
   dailyCap: z.number().int().min(1).max(5000).default(200),
 });
 
+/** Set by the portrait upload, not by a form. */
+export const portraitSchema = z.object({ base: z.string().regex(/^portrait\/[0-9a-f-]{36}$/) });
+
 export const publicSettingSchemas = {
+  portrait: portraitSchema,
   assistant: assistantSchema,
   identity: identitySchema,
   availability: availabilitySchema,

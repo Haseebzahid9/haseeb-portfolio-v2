@@ -3,13 +3,25 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson, useUnsavedGuard } from "@/components/admin/api";
+import { ImageSlot } from "@/components/admin/ImageSlot";
 import { FormMessage } from "@/components/admin/FormControls";
 import { SpecFields, type FieldContext, type Value } from "@/components/admin/SpecFields";
 import { Button } from "@/components/public/Button";
 import { contentSpec } from "@/lib/admin-content-spec";
+import type { ImageTarget } from "@/lib/schemas/admin";
 import type { ContentResource } from "@/lib/schemas/content";
 
 type Item = Value & { id: string; updatedAt?: string };
+
+const imageSlots: Partial<Record<ContentResource, { target: ImageTarget; field: "logoBase" | "imageBase"; label: string }[]>> = {
+  experience: [{ target: "experience-logo", field: "logoBase", label: "Company logo" }],
+  education: [{ target: "education-logo", field: "logoBase", label: "Institution logo" }],
+  skills: [{ target: "skill-logo", field: "logoBase", label: "Technology logo" }],
+  certifications: [
+    { target: "certificate-image", field: "imageBase", label: "Certificate image" },
+    { target: "certificate-logo", field: "logoBase", label: "Issuer logo" },
+  ],
+};
 
 /** Empty lines in list fields are dropped before saving. */
 function prepare(resource: ContentResource, value: Value): Value {
@@ -18,6 +30,9 @@ function prepare(resource: ContentResource, value: Value): Value {
     if (field.kind === "lines") out[field.name] = ((out[field.name] as string[]) ?? []).map((s) => s.trim()).filter(Boolean);
   }
   delete out.id;
+  delete out.logoBase;
+  delete out.imageBase;
+  delete out.imageAlt;
   delete out.updatedAt;
   return out;
 }
@@ -80,7 +95,10 @@ function ItemForm({
     router.refresh();
   }
 
+  const slots = initial ? (imageSlots[resource] ?? []) : [];
+
   return (
+    <>
     <form
       className="flex flex-col gap-s4"
       onSubmit={(e) => {
@@ -114,6 +132,19 @@ function ItemForm({
         {msg ? <FormMessage tone={msg.tone}>{msg.text}</FormMessage> : null}
       </div>
     </form>
+    {slots.map((slot) => (
+      <ImageSlot
+        key={slot.target}
+        target={slot.target}
+        id={initial!.id}
+        label={slot.label}
+        base={(initial![slot.field] as string | null) ?? null}
+        initialAlt={slot.target === "certificate-image" ? String(initial!.imageAlt ?? "") : undefined}
+        // The upload changes the row, so the form takes the new stamp and can still be saved.
+        onStamp={setStamp}
+      />
+    ))}
+    </>
   );
 }
 

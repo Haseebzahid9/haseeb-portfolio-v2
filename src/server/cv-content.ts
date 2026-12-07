@@ -381,6 +381,7 @@ export const cvExperience: ExperienceEntry[] = [
   {
     id: "exp-nexappra",
     role: "Backend Web Developer Intern",
+    logoBase: null,
     organisation: "NexAppra Software House",
     organisationUrl: null,
     employmentType: "internship",
@@ -399,6 +400,7 @@ export const cvExperience: ExperienceEntry[] = [
   {
     id: "exp-amrood",
     role: "React Developer Intern",
+    logoBase: null,
     organisation: "Amrood Labs (Pvt) Ltd",
     organisationUrl: null,
     employmentType: "internship",
@@ -421,6 +423,7 @@ export const cvEducation: EducationEntry[] = [
     id: "edu-fast",
     degree: "Bachelor of Science in Computer Science",
     field: null,
+    logoBase: null,
     institution: "FAST-NUCES",
     startYear: 2023,
     endYear: 2027,

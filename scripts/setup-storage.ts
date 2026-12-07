@@ -10,8 +10,9 @@ if (!url || !key) {
 }
 const storage = createClient(url, key, { auth: { persistSession: false } }).storage;
 const wanted = [
-  { name: "media", public: true, fileSizeLimit: "2MB" },
-  { name: "media-staging", public: false, fileSizeLimit: "8MB" },
+  // Room for demo videos; the server still limits images to 8 MB.
+  { name: "media", public: true, fileSizeLimit: "50MB" },
+  { name: "media-staging", public: false, fileSizeLimit: "50MB" },
   { name: "resumes", public: false, fileSizeLimit: "5MB" },
   { name: "site", public: true, fileSizeLimit: "2MB" },
 ];
@@ -19,10 +20,12 @@ async function main() {
   for (const bucket of wanted) {
     const { name, ...options } = bucket;
     const { error } = await storage.createBucket(name, options);
-    if (error && !/already exists/i.test(error.message)) {
-      console.error(`${name}: ${error.message}`);
+    // An existing bucket gets the current limits.
+    const failed = error && /already exists/i.test(error.message) ? (await storage.updateBucket(name, options)).error : error;
+    if (failed) {
+      console.error(`${name}: ${failed.message}`);
       process.exitCode = 1;
-    } else console.log(`${name}: ${error ? "exists" : "created"}`);
+    } else console.log(`${name}: ${error ? "updated" : "created"}`);
   }
 }
 

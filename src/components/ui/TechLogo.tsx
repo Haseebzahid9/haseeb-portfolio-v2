@@ -15,13 +15,6 @@ export function monogram(name: string) {
  */
 export function TechMark({ name, logoUrl, size = 20, className }: { name: string; logoUrl?: string | null; size?: number; className?: string }) {
   const icon = techIconFor(name);
-  if (icon) {
-    return (
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" className={cn("shrink-0", className)}>
-        <path d={icon.path} />
-      </svg>
-    );
-  }
   if (logoUrl) {
     // A mask keeps an uploaded logo monochrome in the current colour. The image is decorative.
     return (
@@ -30,6 +23,13 @@ export function TechMark({ name, logoUrl, size = 20, className }: { name: string
         className={cn("inline-block shrink-0 bg-current", className)}
         style={{ width: size, height: size, mask: `url(${logoUrl}) center / contain no-repeat`, WebkitMask: `url(${logoUrl}) center / contain no-repeat` }}
       />
+    );
+  }
+  if (icon) {
+    return (
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" className={cn("shrink-0", className)}>
+        <path d={icon.path} />
+      </svg>
     );
   }
   return (

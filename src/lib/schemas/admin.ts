@@ -102,7 +102,7 @@ export const PDF_MAX_BYTES = 5 * 1024 * 1024;
 export const imageTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
 
 export const uploadRequestSchema = z.object({
-  purpose: z.enum(["project-media", "resume"]),
+  purpose: z.enum(["project-media", "resume", "demo-video"]),
   filename: z.string().trim().min(1).max(200),
   contentType: z.string().max(100),
   byteSize: z.number().int().positive(),
@@ -149,4 +149,25 @@ export const resumeCreateSchema = z.object({
     .regex(/^[A-Za-z0-9._-]{1,100}\.pdf$/, "Use letters, numbers, dots, hyphens and end with .pdf")
     .optional(),
   makeCurrent: z.boolean().default(true),
+});
+
+const staged = z.string().regex(/^uploads\/[0-9a-f-]{36}$/, "Upload the file first.");
+
+export const imageTargets = ["portrait", "experience-logo", "education-logo", "certificate-logo", "certificate-image", "skill-logo"] as const;
+export type ImageTarget = (typeof imageTargets)[number];
+
+export const siteImageSchema = z
+  .object({ target: z.enum(imageTargets), id: z.uuid().optional(), stagingPath: staged, alt: optionalText(250, "The description") })
+  .refine((v) => v.target === "portrait" || v.id, { path: ["id"], message: "Which item?" })
+  .refine((v) => v.target !== "certificate-image" || (v.alt ?? "").length > 0, { path: ["alt"], message: "Describe the image." });
+
+export const siteImageDeleteSchema = z
+  .object({ target: z.enum(imageTargets), id: z.uuid().optional() })
+  .refine((v) => v.target === "portrait" || v.id, { path: ["id"], message: "Which item?" });
+
+export const demoVideoSchema = z.object({
+  stagingPath: staged,
+  width: z.number().int().min(1).max(6000),
+  height: z.number().int().min(1).max(6000),
+  alt: z.string().trim().min(1, "Say what the video shows.").max(250, "Keep the description under 250 characters."),
 });

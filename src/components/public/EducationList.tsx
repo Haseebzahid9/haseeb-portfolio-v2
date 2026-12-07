@@ -1,5 +1,6 @@
 import { TextBlocks } from "@/components/public/TextBlocks";
 import { Tag } from "@/components/ui/Tag";
+import { siteImageUrl } from "@/lib/media";
 import { TechMark } from "@/components/ui/TechLogo";
 import type { EducationEntry } from "@/server/services/public-content";
 
@@ -10,7 +11,7 @@ export function EducationList({ entries }: { entries: EducationEntry[] }) {
     <ol className="divide-y divide-rule border border-rule bg-surface">
       {entries.map((entry) => (
         <li key={entry.id} className="flex gap-s4 p-s5 lg:p-s6">
-          <TechMark name={entry.institution} size={40} className="text-ink-2 max-sm:hidden" />
+          <TechMark name={entry.institution} logoUrl={entry.logoBase ? siteImageUrl(entry.logoBase) : null} size={40} className="text-ink-2 max-sm:hidden" />
           <div className="flex min-w-0 flex-col items-start gap-s3">
             <h3 className="text-subheading wrap-break-word">
               {entry.degree}

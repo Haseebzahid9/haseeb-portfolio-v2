@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyBody, MediaFigure, MediaImage } from "@/components/public/CaseStudyBody";
+import { DemoVideo } from "@/components/public/DemoVideo";
 import { SheetBar } from "@/components/public/ProjectSheet";
 import { ScreenshotPager } from "@/components/public/ScreenshotPager";
 import { TextLink } from "@/components/public/TextLink";
@@ -15,6 +16,7 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
   if (!project) notFound();
 
   const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
+  const video = project.media.find((m) => m.kind === "demo_video");
   const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram");
   const facts = [
     categoryLabels[project.category] ?? project.category,
@@ -65,6 +67,12 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
           ) : cover ? (
             <MediaFigure asset={cover} priority />
           ) : null}
+        </div>
+      ) : null}
+
+      {video ? (
+        <div className="container-page pt-s7">
+          <DemoVideo asset={video} project={project.slug} />
         </div>
       ) : null}
 

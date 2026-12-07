@@ -1,3 +1,4 @@
+import { siteImageUrl } from "@/lib/media";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/public/Button";
 import { HeroSeen } from "@/components/public/HeroSeen";
@@ -56,7 +57,7 @@ export function Hero({ settings, counts }: { settings: PublicSettings; counts: C
           </div>
         </div>
         <div className="lg:col-span-5">
-          <PortraitDrawing name={name} labels={(settings.hero_labels?.items ?? []).map((item) => item.text)} />
+          <PortraitDrawing name={name} src={settings.portrait ? siteImageUrl(settings.portrait.base) : undefined} labels={(settings.hero_labels?.items ?? []).map((item) => item.text)} />
         </div>
       </div>
     </section>

@@ -4,10 +4,11 @@ import { createClient } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson } from "@/components/admin/api";
+import { DemoVideoUpload } from "@/components/admin/DemoVideoUpload";
 import { CheckboxField, FormMessage, SelectField } from "@/components/admin/FormControls";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
-import { imageUrl, type Annotation, type MediaKind } from "@/lib/media";
+import { imageUrl, publicUrl, type Annotation, type MediaKind } from "@/lib/media";
 
 export type AdminMedia = {
   id: string;
@@ -31,7 +32,7 @@ const kinds = [
 ];
 
 /** Uploads straight to storage with a signed URL, then asks the server to process the file (FR-064, FR-065). */
-export async function uploadFile(file: File, purpose: "project-media" | "resume") {
+export async function uploadFile(file: File, purpose: "project-media" | "resume" | "demo-video") {
   const ticket = await sendJson<{ bucket: string; stagingPath: string; token: string }>("/api/v1/admin/uploads", "POST", {
     purpose,
     filename: file.name,
@@ -105,6 +106,21 @@ function MediaItem({
     if (!result.ok) return setMsg({ tone: "error", text: result.message });
     onStamp(result.data.projectUpdatedAt);
     router.refresh();
+  }
+
+  if (item.kind === "demo_video") {
+    return (
+      <li className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
+        <video src={publicUrl("media", item.storageBase)} controls muted preload="metadata" aria-label={item.alt ?? "Demo video"} className="max-h-48 max-w-full self-start" />
+        <p className="text-small text-ink-2">Demo video: {item.alt}</p>
+        <div className="flex flex-wrap items-center gap-s2">
+          <Button variant="danger" loading={busy === "delete"} onClick={remove}>
+            Delete video
+          </Button>
+          {msg ? <FormMessage tone={msg.tone}>{msg.text}</FormMessage> : null}
+        </div>
+      </li>
+    );
   }
 
   return (
@@ -240,6 +256,7 @@ export function MediaManager({
           {msg ? <FormMessage tone={msg.tone}>{msg.text}</FormMessage> : null}
         </div>
       </div>
+      <DemoVideoUpload projectId={projectId} />
       {media.length ? (
         <ul className="flex flex-col gap-s5">
           {media.map((item) => (

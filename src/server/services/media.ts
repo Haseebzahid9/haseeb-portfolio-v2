@@ -6,10 +6,11 @@ import {
   IMAGE_MAX_BYTES,
   PDF_MAX_BYTES,
   imageTypes,
+  type demoVideoSchema,
   type mediaCreateSchema,
   type mediaPatchSchema,
 } from "@/lib/schemas/admin";
-import { mediaWidths } from "@/lib/media";
+import { VIDEO_MAX_BYTES, mediaWidths, videoTypes } from "@/lib/media";
 import type { Database } from "@/server/db/client";
 import { projectMedia, projects } from "@/server/db/schema";
 import { BadRequestError, NotFoundError, PayloadTooLargeError, UnsupportedMediaError, ValidationError } from "@/server/errors";
@@ -28,11 +29,14 @@ export function sniff(bytes: Uint8Array): "jpeg" | "png" | "webp" | "avif" | "pd
 }
 
 /** Step 1 of an upload: a signed URL into a private staging area (SYSTEM_ARCHITECTURE section 8). */
-export async function requestUpload(input: { purpose: "project-media" | "resume"; contentType: string; byteSize: number }) {
+export async function requestUpload(input: { purpose: "project-media" | "resume" | "demo-video"; contentType: string; byteSize: number }) {
   const isPdf = input.purpose === "resume";
   if (isPdf) {
     if (input.contentType !== "application/pdf") throw new UnsupportedMediaError("The resume must be a PDF.");
     if (input.byteSize > PDF_MAX_BYTES) throw new PayloadTooLargeError("The resume must be 5 MB or smaller.");
+  } else if (input.purpose === "demo-video") {
+    if (!(videoTypes as readonly string[]).includes(input.contentType)) throw new UnsupportedMediaError("Use an MP4 or WebM video.");
+    if (input.byteSize > VIDEO_MAX_BYTES) throw new PayloadTooLargeError("Videos must be 50 MB or smaller.");
   } else {
     if (!(imageTypes as readonly string[]).includes(input.contentType)) {
       throw new UnsupportedMediaError("Use a JPEG, PNG, WebP or AVIF image.");
@@ -46,7 +50,7 @@ export async function requestUpload(input: { purpose: "project-media" | "resume"
   return { bucket, stagingPath, token: data.token };
 }
 
-async function download(bucket: string, path: string, limit: number): Promise<Buffer> {
+export async function download(bucket: string, path: string, limit: number): Promise<Buffer> {
   const { data, error } = await getStorage().from(bucket).download(path);
   if (error || !data) throw new BadRequestError("The uploaded file was not found. Upload it again.");
   if (data.size > limit) throw new PayloadTooLargeError();
@@ -134,6 +138,8 @@ export async function patchMedia(db: Database, projectId: string, mediaId: strin
   const { makeCover, ...fields } = patch;
   const [row] = await db.select().from(projectMedia).where(and(eq(projectMedia.id, mediaId), eq(projectMedia.projectId, projectId)));
   if (!row) throw new NotFoundError("Image not found.");
+  // A video stays a video: it has no image files to be a cover or a gallery picture.
+  if (row.kind === "demo_video" && (fields.kind || makeCover)) throw new ValidationError({ kind: "A video cannot be used as an image." });
   const decorative = fields.isDecorative ?? row.isDecorative;
   const alt = fields.alt === undefined ? row.alt : fields.alt;
   if (!decorative && !alt) throw new ValidationError({ alt: "Describe the image, or mark it decorative." });
@@ -162,6 +168,51 @@ export async function deleteMedia(db: Database, projectId: string, mediaId: stri
     projectUpdatedAt = p.u.toISOString();
   }
   await db.delete(projectMedia).where(eq(projectMedia.id, mediaId));
-  await getStorage().from(BUCKETS.media).remove(mediaWidths.map((w) => `${row.storageBase}/${w}.webp`));
+  await getStorage()
+    .from(BUCKETS.media)
+    .remove(row.kind === "demo_video" ? [row.storageBase] : mediaWidths.map((w) => `${row.storageBase}/${w}.webp`));
   return { projectUpdatedAt };
+}
+
+/** A demo video is stored as uploaded, after checking its first bytes. One per project: a new one replaces it. */
+export async function addDemoVideo(db: Database, projectId: string, input: z.infer<typeof demoVideoSchema>) {
+  const [project] = await db.select({ id: projects.id }).from(projects).where(eq(projects.id, projectId));
+  if (!project) throw new NotFoundError("Project not found.");
+  const raw = await download(BUCKETS.staging, input.stagingPath, VIDEO_MAX_BYTES);
+  const type = sniffVideo(raw);
+  if (!type) throw new UnsupportedMediaError("This file is not an MP4 or WebM video.");
+
+  const mediaId = randomUUID();
+  const path = `projects/${projectId}/${mediaId}/video.${type}`;
+  const { error } = await getStorage().from(BUCKETS.media).upload(path, raw, { contentType: `video/${type}`, upsert: false });
+  if (error) throw new BadRequestError("Could not store the video. Try again.");
+
+  const old = await db
+    .select({ id: projectMedia.id })
+    .from(projectMedia)
+    .where(and(eq(projectMedia.projectId, projectId), eq(projectMedia.kind, "demo_video")));
+  const [row] = await db
+    .insert(projectMedia)
+    .values({
+      id: mediaId,
+      projectId,
+      kind: "demo_video",
+      storageBase: path,
+      width: input.width,
+      height: input.height,
+      byteSize: raw.length,
+      alt: input.alt,
+    })
+    .returning();
+  for (const previous of old) await deleteMedia(db, projectId, previous.id);
+  await getStorage().from(BUCKETS.staging).remove([input.stagingPath]);
+  return { media: row, projectUpdatedAt: null };
+}
+
+/** MP4 (an ISO file box that is not an AVIF image) or WebM (an EBML header). */
+export function sniffVideo(bytes: Uint8Array): "mp4" | "webm" | null {
+  const text = (from: number, to: number) => String.fromCharCode(...bytes.slice(from, to));
+  if (text(4, 8) === "ftyp" && !["avif", "avis", "heic", "mif1"].includes(text(8, 12))) return "mp4";
+  if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) return "webm";
+  return null;
 }

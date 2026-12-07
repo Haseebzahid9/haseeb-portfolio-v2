@@ -191,6 +191,7 @@ export async function listExperience(db: Database) {
     id: e.id,
     role: e.role,
     organisation: e.organisation,
+    logoBase: e.logoBase,
     organisationUrl: e.organisationUrl,
     employmentType: e.employmentType,
     location: e.location,
@@ -214,6 +215,7 @@ export async function listEducation(db: Database) {
     degree: e.degree,
     field: e.field,
     institution: e.institution,
+    logoBase: e.logoBase,
     startYear: e.startYear,
     endYear: e.endYear,
     isExpected: e.isExpected,
@@ -231,6 +233,7 @@ export async function listSkillGroups(db: Database) {
       skillId: skills.id,
       name: skills.name,
       slug: skills.slug,
+      logoBase: skills.logoBase,
     })
     .from(skills)
     .innerJoin(skillCategories, eq(skillCategories.id, skills.categoryId))
@@ -254,6 +257,7 @@ export async function listSkillGroups(db: Database) {
     id: string;
     name: string;
     slug: string;
+    logoBase: string | null;
     projects: { slug: string; title: string }[];
     /** Organisations where this was used during an internship. */
     internships: string[];
@@ -266,6 +270,7 @@ export async function listSkillGroups(db: Database) {
       id: row.skillId,
       name: row.name,
       slug: row.slug,
+      logoBase: row.logoBase,
       projects: links.filter((l) => l.skillId === row.skillId).map(({ slug, title }) => ({ slug, title })),
       internships: [...new Set(interned.filter((i) => i.skillId === row.skillId).map((i) => i.organisation))],
     });
@@ -273,7 +278,7 @@ export async function listSkillGroups(db: Database) {
   return [...groups.values()];
 }
 
-/** Visible certificates in the owner's order (FR-117). Images are served once uploads exist (Phase 5). */
+/** Visible certificates in the owner's order (FR-117). */
 export async function listCertifications(db: Database) {
   const rows = await db
     .select()
@@ -288,6 +293,8 @@ export async function listCertifications(db: Database) {
     credentialId: c.credentialId,
     credentialUrl: c.credentialUrl,
     description: c.description,
+    logoBase: c.logoBase,
+    image: c.imageBase ? { base: c.imageBase, width: c.imageWidth ?? 0, height: c.imageHeight ?? 0, alt: c.imageAlt ?? c.name } : null,
   }));
 }
 

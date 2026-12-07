@@ -107,6 +107,7 @@ export const settingKeys = [
   "privacy",
   "terms",
   "hero_labels",
+  "portrait",
 ] as const;
 
 const slugPattern = sql.raw(`'^[a-z0-9]+(-[a-z0-9]+)*$'`);
@@ -303,6 +304,8 @@ export const skills = pgTable(
   "skills",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** An uploaded logo in the public "site" bucket, without the file extension. */
+    logoBase: text("logo_base"),
     categoryId: uuid("category_id")
       .notNull()
       .references(() => skillCategories.id, { onDelete: "restrict" }),
@@ -343,6 +346,8 @@ export const experience = pgTable(
   "experience",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** An uploaded logo in the public "site" bucket, without the file extension. */
+    logoBase: text("logo_base"),
     role: text("role").notNull(),
     organisation: text("organisation").notNull(),
     organisationUrl: text("organisation_url"),
@@ -392,6 +397,8 @@ export const education = pgTable(
   "education",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** An uploaded logo in the public "site" bucket, without the file extension. */
+    logoBase: text("logo_base"),
     degree: text("degree").notNull(),
     field: text("field"),
     institution: text("institution").notNull(),
@@ -519,6 +526,8 @@ export const certifications = pgTable(
   "certifications",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** An uploaded logo in the public "site" bucket, without the file extension. */
+    logoBase: text("logo_base"),
     name: text("name").notNull(),
     issuer: text("issuer").notNull(),
     issueMonth: date("issue_month", { mode: "string" }),

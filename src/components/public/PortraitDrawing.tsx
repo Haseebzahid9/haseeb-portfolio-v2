@@ -23,13 +23,13 @@ const leaders = [
  * The portrait framed like a technical drawing (Addendum 02 section 5.3): one thin circle offset from the disc,
  * registration ticks at 0, 90, 180 and 270 degrees, and up to two leader lines to labels. Static.
  */
-export function PortraitDrawing({ name, labels }: { name: string; labels: string[] }) {
+export function PortraitDrawing({ name, labels, src }: { name: string; labels: string[]; src?: string }) {
   const shown = leaders.slice(0, labels.length);
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-portrait-sm text-ink lg:max-w-portrait">
       <svg viewBox="0 0 400 400" className="absolute inset-0 size-full" role="img" aria-label={`Portrait of ${name}`} fill="none">
         <image
-          href={site.portrait}
+          href={src ?? site.portrait}
           x={DISC.x - DISC.r}
           y={DISC.y - DISC.r}
           width={DISC.r * 2}

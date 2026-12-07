@@ -1,7 +1,7 @@
 /** Uploaded images: three WebP derivatives under one immutable path (FR-064, SYSTEM_ARCHITECTURE 8). */
 export const mediaWidths = [640, 1280, 1920] as const;
 
-/** Image kinds go through the WebP pipeline. demo_video is a video file and needs its own upload route (Task 19). */
+/** Image kinds go through the WebP pipeline. demo_video is a video file with its own route. */
 export const imageMediaKinds = ["cover", "gallery", "diagram", "inline", "og", "fullpage_screenshot"] as const;
 export const mediaKinds = [...imageMediaKinds, "demo_video"] as const;
 export type MediaKind = (typeof mediaKinds)[number];
@@ -43,3 +43,9 @@ export function imageSrcSet(base: string, sourceWidth: number, bucket: PublicBuc
     })
     .join(", ");
 }
+
+export const VIDEO_MAX_BYTES = 50 * 1024 * 1024;
+export const videoTypes = ["video/mp4", "video/webm"] as const;
+
+/** Logos and the portrait are one WebP file in the public "site" bucket. */
+export const siteImageUrl = (base: string) => publicUrl("site", `${base}.webp`);

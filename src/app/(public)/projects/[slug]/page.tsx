@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DemoVideo } from "@/components/public/DemoVideo";
 import { CaseStudyBody, MediaFigure, MediaImage, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
 import { ScreenshotPager } from "@/components/public/ScreenshotPager";
 import { CompactPlate } from "@/components/public/CompactPlate";
@@ -33,6 +34,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const stack = project.technologies.map((t) => t.name).join(", ");
   const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram") ?? null;
   const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
+  const video = project.media.find((m) => m.kind === "demo_video");
   const links = [
     ...(project.repoUrl ? [{ label: "Repository", url: project.repoUrl }] : []),
     ...(project.demoUrl ? [{ label: "Live demo", url: project.demoUrl }] : []),
@@ -135,6 +137,12 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
           </p>
         )}
       </div>
+
+      {video ? (
+        <div className="container-page pt-s7">
+          <DemoVideo asset={video} project={project.slug} />
+        </div>
+      ) : null}
 
       {project.sections.length ? (
         <div className="container-page grid gap-s7 pt-s8 lg:grid-cols-12 lg:gap-x-s5 lg:pt-s9">

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { Tabs } from "@/components/ui/Tabs";
+import { siteImageUrl } from "@/lib/media";
 import { TechMark } from "@/components/ui/TechLogo";
 import type { SkillGroup } from "@/server/services/public-content";
 
 function SkillRow({ skill }: { skill: SkillGroup["skills"][number] }) {
   return (
     <li className="flex min-w-0 gap-s4 border-b border-rule py-s4">
-      <TechMark name={skill.name} className="mt-s1 text-ink-2" />
+      <TechMark name={skill.name} logoUrl={skill.logoBase ? siteImageUrl(skill.logoBase) : null} className="mt-s1 text-ink-2" />
       <div className="min-w-0">
         <p className="text-body font-semibold wrap-break-word">{skill.name}</p>
         {skill.projects.length ? (
