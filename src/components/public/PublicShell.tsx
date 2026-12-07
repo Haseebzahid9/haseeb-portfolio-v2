@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { Analytics } from "@/components/public/Analytics";
 import { GridOverlay } from "@/components/public/GridOverlay";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader, SiteHeaderView } from "@/components/public/SiteHeader";
@@ -32,6 +33,10 @@ export async function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter settings={settings} />
+      {/* Reads the URL, which a prerendered shell does not know. */}
+      <Suspense fallback={null}>
+        <Analytics />
+      </Suspense>
       {process.env.NODE_ENV !== "production" ? <GridOverlay /> : null}
     </>
   );

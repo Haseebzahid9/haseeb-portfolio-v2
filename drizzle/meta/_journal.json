@@ -43,6 +43,13 @@
       "when": 1796593510799,
       "tag": "0005_v2_review_media_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796651223012,
+      "tag": "0006_analytics",
+      "breakpoints": true
     }
   ]
 }

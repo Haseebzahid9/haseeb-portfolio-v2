@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/analytics/client";
 import {
   emptyFilters,
   filterGroups,
@@ -40,6 +41,14 @@ function replace(search: string) {
 
 const apply = (filters: Filters) => replace(toSearch(filters, window.location.search));
 
+/** Only which control was used is recorded, never the search text. */
+let searchTracked = false;
+const trackSearch = () => {
+  if (searchTracked) return;
+  searchTracked = true;
+  track({ name: "filter_use", target: "search" });
+};
+
 /**
  * Filters for the project index (FR-014, UI_UX 9.1). The server renders every project, so the list is readable
  * without JavaScript; the selection lives in the URL and survives reload and sharing.
@@ -70,7 +79,10 @@ export function ProjectExplorer({
             type="search"
             value={query}
             maxLength={80}
-            onChange={(event) => replace(withQuery(event.target.value, window.location.search))}
+            onChange={(event) => {
+              trackSearch();
+              replace(withQuery(event.target.value, window.location.search));
+            }}
             className="min-h-field rounded-control border border-control bg-surface px-s3 text-body text-ink"
           />
         </label>
@@ -87,7 +99,10 @@ export function ProjectExplorer({
                       key={option.value}
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => apply(toggleFilter(filters, group, option.value))}
+                      onClick={() => {
+                        track({ name: "filter_use", target: group });
+                        apply(toggleFilter(filters, group, option.value));
+                      }}
                       className="inline-flex min-h-target shrink-0 items-center gap-s2 rounded-control border border-control px-s3 text-label whitespace-nowrap text-ink hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-wash aria-pressed:font-medium pointer-fine:min-h-chip"
                     >
                       {option.label} <span className="tabular text-ink-3">{option.count}</span>

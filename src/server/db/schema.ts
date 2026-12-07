@@ -557,3 +557,75 @@ export const certifications = pgTable(
     index("certifications_visible_order_idx").on(t.isVisible, t.sortOrder),
   ],
 );
+
+// Addendum 02 section 7: first-party visitor analytics. No IP address is stored; daily_hash is a salted hash that
+// changes every day and only counts unique visitors. Raw rows are kept 13 months, daily totals for good.
+export const analyticsSessions = pgTable(
+  "analytics_sessions",
+  {
+    id: uuid("id").primaryKey(),
+    visitorId: uuid("visitor_id").notNull(),
+    dailyHash: text("daily_hash").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    landingPath: text("landing_path").notNull(),
+    referrerHost: text("referrer_host"),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    country: text("country"),
+    city: text("city"),
+    device: text("device").notNull(),
+    os: text("os").notNull(),
+    browser: text("browser").notNull(),
+    pageViews: integer("page_views").notNull().default(0),
+  },
+  (t) => [
+    check("analytics_sessions_device", sql`${t.device} in ('mobile', 'tablet', 'desktop')`),
+    check("analytics_sessions_country", sql`${t.country} is null or char_length(${t.country}) = 2`),
+    index("analytics_sessions_started_idx").on(t.startedAt),
+    index("analytics_sessions_last_seen_idx").on(t.lastSeenAt),
+    index("analytics_sessions_visitor_idx").on(t.visitorId),
+  ],
+);
+
+export const analyticsEvents = pgTable(
+  "analytics_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => analyticsSessions.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    path: text("path").notNull(),
+    project: text("project"),
+    section: text("section"),
+    target: text("target"),
+    durationMs: integer("duration_ms"),
+    scrollPct: smallint("scroll_pct"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check(
+      "analytics_events_name",
+      sql`${t.name} in ('page_view', 'page_leave', 'section_view', 'project_sheet_open', 'project_sheet_close', 'demo_play', 'resume_view', 'resume_download', 'outbound_click', 'contact_submit', 'assistant_open', 'assistant_question', 'filter_use')`,
+    ),
+    check("analytics_events_scroll", sql`${t.scrollPct} is null or ${t.scrollPct} between 0 and 100`),
+    check("analytics_events_duration", sql`${t.durationMs} is null or ${t.durationMs} >= 0`),
+    index("analytics_events_created_idx").on(t.createdAt),
+    index("analytics_events_name_created_idx").on(t.name, t.createdAt),
+    index("analytics_events_session_created_idx").on(t.sessionId, t.createdAt),
+  ],
+);
+
+/** One number per day, metric and key (a path, a project slug, a country; empty for totals). */
+export const analyticsDaily = pgTable(
+  "analytics_daily",
+  {
+    day: date("day", { mode: "string" }).notNull(),
+    metric: text("metric").notNull(),
+    key: text("key").notNull().default(""),
+    value: integer("value").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.metric, t.key] })],
+);

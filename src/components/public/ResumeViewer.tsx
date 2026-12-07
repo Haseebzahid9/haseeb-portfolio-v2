@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/public/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { track } from "@/lib/analytics/client";
 
 /**
  * Draws every page of the CV with pdf.js, with a text layer for screen readers (FR-116). The PDF arrives through
@@ -63,7 +64,10 @@ export function ResumeViewer({ url }: { url: string }) {
             container: textLayer,
             viewport,
           }).render();
-          if (number === 1) setState("ready");
+          if (number === 1) {
+            setState("ready");
+            track({ name: "resume_view" });
+          }
         }
         setState("ready");
       } catch {

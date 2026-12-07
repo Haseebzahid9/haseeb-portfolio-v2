@@ -38,6 +38,9 @@ describe("migrations from empty", () => {
       "rate_limit_buckets",
       "system_heartbeat",
       "certifications",
+      "analytics_sessions",
+      "analytics_events",
+      "analytics_daily",
     ]) {
       expect(names).toContain(t);
     }

@@ -24,7 +24,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 12 Experience, education, certificates, currently building (LOOP)
 - [x] 13 About, contact, resume, privacy, terms (LOOP)
 - [x] 14 Whole-site design pass (LOOP)
-- [ ] 15 Visitor analytics backend
+- [x] 15 Visitor analytics backend
 - [ ] 16 Admin Visitors dashboard
 - [ ] 17 AI guide backend
 - [ ] 18 AI guide widget (LOOP)
@@ -245,3 +245,20 @@ Open:
 - Privacy and terms headings no longer skip a level.
 - Checks: axe and overflow sweep clean on 8 pages at 320, 390, 834 and 1440 px; lint (1 old warning), typecheck, 161 unit tests, vibe-check, build, 76 browser tests pass.
 - Not done: the small label above display headings (spec 5.1) has no copy to use; no separate agent review.
+
+## Task 15 log: visitor analytics backend
+
+Done (Addendum 02 section 7):
+- Tables analytics_sessions, analytics_events, analytics_daily (migration 0006, locked to the app role). No IP stored; daily_hash is salted with the date.
+- POST /api/v1/analytics/collect: same-origin, Zod-validated batches of up to 20 events, answers 202 at once and stores after the response. Drops bots, DNT, GPC, the signed-in owner and senders over 60 batches per 10 minutes.
+- Browser tracker (src/lib/analytics/client.ts, components/public/Analytics.tsx): off when the visitor chose Don't track me (localStorage analytics-opt-out), sends DNT or GPC, or is an automated browser. Choosing Don't track me also deletes the stored ids. Visitor id in localStorage, session id renewed after 30 minutes idle. No cookies. Only the path is sent, never the query or search text.
+- Events wired: page_view, page_leave (time, max scroll), section_view, project_sheet_open and close (time, scroll), resume_view, resume_download, outbound_click, contact_submit, filter_use. A soft navigation into a project sheet is not a page view.
+- Daily cron /api/v1/cron/analytics (00:30 UTC): totals yesterday into analytics_daily, deletes raw rows older than 13 months and expired rate-limit buckets.
+- Privacy draft: "Don't track me in the footer" corrected to "below" in the draft source; the copy already in the database still says footer (edit in admin).
+- Checks: browser run against local Supabase (events stored; opt-out, DNT, GPC and automated browsers send nothing), lint, typecheck, 181 unit and integration tests, vibe-check, build, 76 Playwright tests.
+
+Open:
+- demo_play has no video to hook until demo uploads exist (Task 19); assistant_open and assistant_question come with the guide (Task 18).
+- In development, React runs effects twice, so sheet open and close are recorded twice there; production records them once.
+- Headless browsers often drop the last page_leave on a full page load; real browsers send it with sendBeacon on pagehide.
+- tests/supabase (RLS list now includes the three tables) not run against the Supabase stack.

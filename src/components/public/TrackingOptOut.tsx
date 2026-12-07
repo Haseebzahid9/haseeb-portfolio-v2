@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/public/Button";
+import { forgetVisitor } from "@/lib/analytics/client";
 import { OPT_OUT_KEY } from "@/lib/site";
 
 const CHANGE = "tracking-choice";
@@ -29,7 +30,10 @@ export function TrackingOptOut() {
   const toggle = () => {
     try {
       if (optedOut) window.localStorage.removeItem(OPT_OUT_KEY);
-      else window.localStorage.setItem(OPT_OUT_KEY, "1");
+      else {
+        window.localStorage.setItem(OPT_OUT_KEY, "1");
+        forgetVisitor();
+      }
     } catch {
       // Storage is blocked, so there is nothing to remember the choice in.
     }

@@ -27,6 +27,9 @@ const P0_TABLES = [
   "rate_limit_buckets",
   "system_heartbeat",
   "certifications",
+  "analytics_sessions",
+  "analytics_events",
+  "analytics_daily",
 ];
 
 let userToken = "";

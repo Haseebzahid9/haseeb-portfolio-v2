@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { ease } from "@/components/motion/timing";
 import { Icon } from "@/components/ui/Icon";
+import { scrollPercent, track } from "@/lib/analytics/client";
 
 const OPEN_MS = 420;
 const SWIPE_PX = 80;
@@ -30,6 +31,25 @@ function SheetDialog({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const offset = useRef(0);
   const closing = useRef(false);
+  const pathname = usePathname();
+
+  // Open and close per project; previous and next inside the sheet close one project and open the next.
+  useEffect(() => {
+    const node = dialog.current;
+    const project = pathname.split("/")[2];
+    if (!node || !project) return;
+    const opened = Date.now();
+    let deepest = 0;
+    const onScroll = () => {
+      deepest = Math.max(deepest, scrollPercent(node));
+    };
+    node.addEventListener("scroll", onScroll, { passive: true });
+    track({ name: "project_sheet_open", project });
+    return () => {
+      node.removeEventListener("scroll", onScroll);
+      track({ name: "project_sheet_close", path: pathname, project, durationMs: Date.now() - opened, scrollPct: deepest });
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const node = dialog.current;

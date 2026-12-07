@@ -339,7 +339,7 @@ Last updated 2026-12-07.
 >
 > I do not store your IP address. It is turned into a hash with a salt that changes every day, and the hash is used only to count unique visitors. A random identifier is kept in your browser's local storage so that I can tell a returning visit from a new one. Detailed records are kept for 13 months.
 >
-> I respect the Do Not Track and Global Privacy Control signals. You can also choose Don't track me in the footer, which turns this off for your browser.
+> I respect the Do Not Track and Global Privacy Control signals. You can also choose Don't track me below, which turns this off for your browser.
 >
 > ## The portfolio guide
 >

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
 import { contactSchema, enquiryLabels, enquiryTypes } from "@/lib/schemas/contact";
+import { track } from "@/lib/analytics/client";
 
 type Values = { name: string; email: string; enquiryType: string; company: string; message: string; website: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -91,7 +92,10 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, turnstileToken: token || undefined }),
       });
-      if (response.ok) return setStatus("sent");
+      if (response.ok) {
+        track({ name: "contact_submit" });
+        return setStatus("sent");
+      }
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string; fields?: Errors };
       } | null;
