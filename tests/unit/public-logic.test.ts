@@ -8,8 +8,10 @@ import {
   filterOptions,
   matches,
   parseFilters,
+  parseQuery,
   toggleFilter,
   toSearch,
+  withQuery,
 } from "@/lib/project-filters";
 
 function project(slug: string, extra: Partial<ProjectSummary> = {}): ProjectSummary {
@@ -178,5 +180,19 @@ describe("project filters (FR-014)", () => {
       { value: "website", label: "Website", count: 2 },
       { value: "database", label: "Database", count: 1 },
     ]);
+  });
+});
+
+describe("project search (Addendum 02 section 5.4)", () => {
+  const facets = facetsOf(project("Face Detector", { summary: "Finds faces in video", technologies: [{ name: "Python", slug: "python" }] }));
+
+  it("needs every word, in the title, summary or technologies", () => {
+    expect(matches(facets, emptyFilters(), "video PYTHON")).toBe(true);
+    expect(matches(facets, emptyFilters(), "video ruby")).toBe(false);
+  });
+
+  it("keeps the query in the URL beside the filters", () => {
+    expect(parseQuery(withQuery("face video", "?tech=python"))).toBe("face video");
+    expect(withQuery("", "?tech=python&q=x")).toBe("?tech=python");
   });
 });

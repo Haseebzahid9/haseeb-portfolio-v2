@@ -19,7 +19,7 @@ Resume with: "Resume from Task N. Read audit/V2_PROGRESS.md and FULL_BUILD_PROMP
 - [x] 7 Hero with technical-drawing portrait (LOOP)
 - [x] 8 Project plates and project index (LOOP)
 - [x] 9 Project sheet (LOOP)
-- [ ] 10 /projects and case-study page (LOOP)
+- [x] 10 /projects and case-study page (LOOP)
 - [ ] 11 Technologies (LOOP)
 - [ ] 12 Experience, education, certificates, currently building (LOOP)
 - [ ] 13 About, contact, resume, privacy, terms (LOOP)
@@ -192,3 +192,14 @@ Open:
 
 - The owner sent the Next.js badge as a logo. It belongs to Vercel, so the owner chose its style instead: our H on a navy disc (flipped on navy bands). Applied to header, footer, admin, favicon set, sharing card and launcher face.
 - Departs from Addendum 02 section 2, row 19 (round shapes) and section 3 (logo); the addendum should be updated.
+
+## Task 10 log (/projects and case study page)
+
+Done (FR-013, FR-014, Addendum 02 sections 5.4 and 5.5):
+- /projects: search (q in the URL) beside the filters, compact plates alternating 7/5 and 5/7, generated navy cover for projects without a cover or diagram, Other work titles open the sheet. ProjectEntry replaced by CompactPlate.
+- Case study: sticky contents with reading progress (from two sections up), gallery images enlarge; Escape closes only the enlarged image inside the sheet.
+- Checks: lint 0 errors, typecheck, 161 unit tests, 70 Playwright tests, vibe-check 0 findings, production build.
+
+Open:
+- The gallery lightbox was not exercised: no gallery media exists. tests/e2e-supabase still not run.
+- The status filter is hidden because no project has a status yet.

@@ -79,11 +79,13 @@ function SheetDialog({ children }: { children: ReactNode }) {
         aria-label="Project"
         tabIndex={-1}
         onKeyDown={(event) => {
-          if (event.key !== "Escape") return;
+          // An enlarged gallery image is its own dialog inside this one; Escape closes only that.
+          if (event.key !== "Escape" || (event.target as Element).closest("dialog") !== dialog.current) return;
           event.preventDefault();
           close();
         }}
         onCancel={(event) => {
+          if (event.target !== dialog.current) return;
           event.preventDefault();
           close();
         }}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ProjectEntry } from "@/components/public/ProjectEntry";
+import Link from "next/link";
+import { CompactPlate } from "@/components/public/CompactPlate";
 import { ProjectExplorer } from "@/components/public/ProjectExplorer";
 import { Section } from "@/components/public/Section";
 import { Tbd } from "@/components/public/Tbd";
@@ -44,7 +45,7 @@ export default async function ProjectsPage() {
               items={projects.map((project) => ({
                 slug: project.slug,
                 facets: facetsOf(project),
-                entry: <ProjectEntry project={project} layout="compact" headingLevel="h2" />,
+                entry: <CompactPlate project={project} headingLevel="h2" />,
               }))}
             />
           ) : (
@@ -58,8 +59,12 @@ export default async function ProjectsPage() {
         <Section id="other-work" title="Other work">
           <ul>
             {smaller.map((project) => (
-              <li key={project.slug} className="grid gap-s2 border-t border-rule py-s4 lg:grid-cols-12 lg:gap-x-s5">
-                <h3 className="text-body font-semibold wrap-break-word lg:col-span-3">{project.title}</h3>
+              <li key={project.slug} data-sheet-origin className="grid gap-s2 border-t border-rule py-s4 lg:grid-cols-12 lg:gap-x-s5">
+                <h3 className="text-body font-semibold wrap-break-word lg:col-span-3">
+                  <Link href={`/projects/${project.slug}`} scroll={false} className="underline-offset-4 hover:underline">
+                    {project.title}
+                  </Link>
+                </h3>
                 <p className="text-body lg:col-span-5">{project.otherWorkLine ?? project.summary}</p>
                 <p className="tabular text-small text-ink-2 lg:col-span-2">
                   {[project.technologies[0]?.name, project.periodStart?.slice(0, 4)].filter(Boolean).join(", ")}

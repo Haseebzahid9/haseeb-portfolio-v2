@@ -4,7 +4,8 @@ import { categoryLabels, statusLabels, type ProjectSummary } from "@/lib/project
 export const filterGroups = ["tech", "category", "status"] as const;
 export type FilterGroup = (typeof filterGroups)[number];
 export type Filters = Record<FilterGroup, string[]>;
-export type Facets = Record<FilterGroup, string[]>;
+/** `text` is what the search box looks through: title, summary and technology names, in lower case. */
+export type Facets = Record<FilterGroup, string[]> & { text: string };
 export type FilterOption = { value: string; label: string; count: number };
 
 export const emptyFilters = (): Filters => ({ tech: [], category: [], status: [] });
@@ -32,6 +33,16 @@ export function toSearch(filters: Filters, current = ""): string {
   return query ? `?${query}` : "";
 }
 
+export const parseQuery = (search: string) => (new URLSearchParams(search).get("q") ?? "").slice(0, 80);
+
+export function withQuery(query: string, current = ""): string {
+  const params = new URLSearchParams(current);
+  if (query) params.set("q", query.slice(0, 80));
+  else params.delete("q");
+  const result = params.toString().replaceAll("%2C", ",");
+  return result ? `?${result}` : "";
+}
+
 export function toggleFilter(filters: Filters, group: FilterGroup, value: string): Filters {
   const values = filters[group];
   return { ...filters, [group]: values.includes(value) ? values.filter((v) => v !== value) : [...values, value] };
@@ -41,9 +52,13 @@ export const facetsOf = (p: ProjectSummary): Facets => ({
   tech: p.technologies.map((t) => t.slug),
   category: [p.category],
   status: p.status ? [p.status] : [],
+  text: [p.title, p.summary, p.otherWorkLine, ...p.technologies.map((t) => t.name)].filter(Boolean).join(" ").toLowerCase(),
 });
 
-export function matches(facets: Facets, filters: Filters): boolean {
+/** Every word of the search must appear somewhere in the project's text. */
+export function matches(facets: Facets, filters: Filters, query = ""): boolean {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.every((word) => facets.text.includes(word))) return false;
   return filterGroups.every((g) => filters[g].length === 0 || filters[g].some((v) => facets[g].includes(v)));
 }
 

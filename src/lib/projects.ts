@@ -42,6 +42,8 @@ export type ProjectSummary = {
   showInOtherWork: boolean;
   /** The cover image, once one has been uploaded. */
   cover?: MediaAsset | null;
+  /** The architecture diagram, used as the cover when there is no image. */
+  diagram?: MediaAsset | null;
   otherWorkLine: string | null;
   /** Primary technologies first, in the owner's order. */
   technologies: { name: string; slug: string }[];

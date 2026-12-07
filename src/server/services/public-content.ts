@@ -63,7 +63,14 @@ async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSum
   const coverIds = rows.flatMap((p) => (p.coverMediaId ? [p.coverMediaId] : []));
   const covers = coverIds.length ? await db.select().from(projectMedia).where(inArray(projectMedia.id, coverIds)) : [];
 
+  const diagrams = await db
+    .select()
+    .from(projectMedia)
+    .where(and(inArray(projectMedia.projectId, ids), eq(projectMedia.kind, "diagram")))
+    .orderBy(asc(projectMedia.sortOrder));
+
   return rows.map((p) => {
+    const diagram = diagrams.find((m) => m.projectId === p.id);
     const cover = covers.find((m) => m.id === p.coverMediaId);
     return {
       slug: p.slug,
@@ -85,6 +92,7 @@ async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSum
       showInOtherWork: p.showInOtherWork,
       otherWorkLine: p.otherWorkLine,
       cover: cover ? toMediaAsset(cover) : null,
+      diagram: diagram ? toMediaAsset(diagram) : null,
       technologies: used.filter((t) => t.projectId === p.id).map(({ name, slug }) => ({ name, slug })),
     };
   });

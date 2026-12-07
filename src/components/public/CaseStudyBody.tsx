@@ -1,4 +1,5 @@
 import { DiagramPlate } from "@/components/public/DiagramPlate";
+import { Lightbox } from "@/components/ui/Lightbox";
 import { ScreenshotMat } from "@/components/public/ScreenshotMat";
 import { Tbd } from "@/components/public/Tbd";
 import { cn } from "@/lib/cn";
@@ -75,14 +76,23 @@ export function sectionTitle(section: Pick<Section, "type" | "heading">): string
 }
 
 /** The sections of a case study in the owner's order, headings on columns 2 to 8 (UI_UX 9.2). */
-export function CaseStudyBody({ project, className }: { project: CaseStudy; className?: string }) {
+export function CaseStudyBody({
+  project,
+  flush = false,
+  className,
+}: {
+  project: CaseStudy;
+  /** Set where a contents column already indents the text. */
+  flush?: boolean;
+  className?: string;
+}) {
   const gallery = project.media.filter((m) => m.kind === "gallery");
   return (
     <div className={cn("flex flex-col gap-s8 lg:gap-s9", className)}>
       {project.sections.map((section) => (
         <section key={section.id} id={sectionAnchor(section)} aria-labelledby={`${sectionAnchor(section)}-heading`}>
           <div className="grid gap-s5 lg:grid-cols-12 lg:gap-x-s5">
-            <div className="flex min-w-0 flex-col gap-s5 lg:col-span-10 lg:col-start-2">
+            <div className={cn("flex min-w-0 flex-col gap-s5", flush ? "lg:col-span-12" : "lg:col-span-10 lg:col-start-2")}>
               <h2 id={`${sectionAnchor(section)}-heading`} className="text-heading wrap-break-word">
                 {sectionTitle(section)}
               </h2>
@@ -91,7 +101,12 @@ export function CaseStudyBody({ project, className }: { project: CaseStudy; clas
                 <ul className="grid gap-s5 md:grid-cols-2">
                   {gallery.map((asset) => (
                     <li key={asset.id}>
-                      <MediaFigure asset={asset} />
+                      <Lightbox
+                        src={imageUrl(asset.base, 1920)}
+                        thumbSrc={imageUrl(asset.base, 640)}
+                        alt={asset.alt ?? project.title}
+                        caption={asset.caption ?? undefined}
+                      />
                     </li>
                   ))}
                 </ul>

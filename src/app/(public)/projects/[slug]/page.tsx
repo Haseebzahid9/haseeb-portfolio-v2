@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaseStudyBody, MediaFigure, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
-import { ProjectEntry } from "@/components/public/ProjectEntry";
+import { CompactPlate } from "@/components/public/CompactPlate";
+import { ContentsNav } from "@/components/public/ContentsNav";
 import { Section } from "@/components/public/Section";
 import { SpecBlock } from "@/components/public/SpecBlock";
 import { StatusMarker } from "@/components/public/StatusMarker";
@@ -124,42 +125,31 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         )}
       </div>
 
-      {project.sections.length >= 5 ? (
-        <nav aria-label="In this case study" className="container-page mt-s7">
-          <p className="text-label font-medium text-ink-3">In this case study</p>
-          <ol className="mt-s2 flex flex-wrap gap-x-s5 gap-y-s2 text-small">
-            {project.sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${sectionAnchor(section)}`} className="text-link">
-                  {sectionTitle(section)}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      {project.sections.length ? (
+        <div className="container-page grid gap-s7 pt-s8 lg:grid-cols-12 lg:gap-x-s5 lg:pt-s9">
+          {project.sections.length >= 2 ? (
+            <ContentsNav
+              className="lg:col-span-3"
+              items={project.sections.map((section) => ({ id: sectionAnchor(section), title: sectionTitle(section) }))}
+            />
+          ) : null}
+          <div className={project.sections.length >= 2 ? "min-w-0 lg:col-span-9" : "min-w-0 lg:col-span-10 lg:col-start-2"}>
+            <CaseStudyBody project={project} flush />
+          </div>
+        </div>
       ) : null}
-
-      <div className="container-page pt-s8 lg:pt-s9">
-        {project.sections.length ? (
-          <CaseStudyBody project={project} />
-        ) : (
-          <p>
-            <Tbd>Case study sections have not been written yet</Tbd>
-          </p>
-        )}
-      </div>
 
       {project.related.length ? (
         <Section id="related" title="Related work">
-          <div className="flex flex-col gap-s7">
+          <div className="grid gap-s7 lg:grid-cols-2 lg:gap-x-s5">
             {project.related.map((related) => (
-              <ProjectEntry key={related.slug} project={related} layout="compact" headingLevel="h3" />
+              <CompactPlate key={related.slug} project={related} headingLevel="h3" />
             ))}
           </div>
         </Section>
       ) : null}
 
-      <nav aria-label="More projects" className="container-page pt-s8 lg:pt-s9">
+      <nav aria-label="More projects" className="container-page py-s8 lg:py-s9">
         <div className="flex flex-wrap justify-between gap-s5 border-t border-rule pt-s5 text-body">
           {project.previous ? (
             <Link href={`/projects/${project.previous.slug}`} className="text-link">
