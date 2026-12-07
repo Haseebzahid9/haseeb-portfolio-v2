@@ -12,3 +12,6 @@ audit/raw/
 audit/*.png
 
 audit/shots/
+
+# Owner-supplied source images that contain personal contact details (see content/assets/projects/MEDIA_SOURCES.md)
+content/assets/projects/*/source-*.png

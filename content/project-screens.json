@@ -3,7 +3,7 @@
   "projects": [
     {
       "slug": "recruitment-management-system",
-      "repoUrl": "https://github.com/Haseebzahid9/ats-job-portal",
+      "repoUrl": "https://github.com/Haseebzahid9/multi-branch-ats-system",
       "demoUrl": "https://ats-job-portal.vercel.app",
       "pages": [
         { "url": "https://ats-job-portal.vercel.app/", "caption": "Home page" },
@@ -25,6 +25,13 @@
       "repoUrl": "https://github.com/Haseebzahid9/student-activity-portal-2026",
       "pages": [{ "repo": "student-activity-portal-2026", "file": "23F_0644_Haseeb.html", "caption": "Portal page" }]
     },
+    {
+      "slug": "cpu-scheduling-simulator",
+      "repoUrl": "https://github.com/Haseebzahid9/CPU-Scheduling-Simulator",
+      "demoUrl": "https://cpu-scheduling-simulator-ten.vercel.app",
+      "pages": [{ "url": "https://cpu-scheduling-simulator-ten.vercel.app/", "caption": "Simulator" }]
+    },
+    { "slug": "rag-document-assistant", "repoUrl": "https://github.com/Haseebzahid9/RAG-Document-Assistant", "pages": [] },
     { "slug": "ai-github-project-reviewer", "repoUrl": "https://github.com/Haseebzahid9/ai-github-reviewer", "pages": [] },
     {
       "slug": "movie-recommendation-system",
