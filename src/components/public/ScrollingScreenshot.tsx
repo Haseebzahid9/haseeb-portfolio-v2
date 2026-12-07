@@ -8,7 +8,16 @@ const PX_PER_SECOND = 40;
  * A full-page screenshot in a plain browser frame that scrolls slowly to the bottom (Addendum 02 section 5.4). It
  * waits while the visitor hovers, focuses or touches it, never moves with reduced motion, and scrolls by hand anytime.
  */
-export function ScrollingScreenshot({ label, children }: { label: string; children: ReactNode }) {
+export function ScrollingScreenshot({
+  label,
+  controls,
+  children,
+}: {
+  label: string;
+  /** Shown at the end of the title bar, such as the page buttons of ScreenshotPager. */
+  controls?: ReactNode;
+  children: ReactNode;
+}) {
   const frame = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
 
@@ -35,7 +44,10 @@ export function ScrollingScreenshot({ label, children }: { label: string; childr
 
   return (
     <div className="border border-ink bg-sunken">
-      <p className="truncate border-b border-ink px-s3 py-s2 text-small text-ink-2">{label}</p>
+      <div className="flex min-h-target items-center gap-s3 border-b border-ink px-s3">
+        <p className="min-w-0 flex-1 truncate py-s2 text-small text-ink-2">{label}</p>
+        {controls}
+      </div>
       <div
         ref={frame}
         tabIndex={0}

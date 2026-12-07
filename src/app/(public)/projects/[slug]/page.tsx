@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { CaseStudyBody, MediaFigure, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
+import { CaseStudyBody, MediaFigure, MediaImage, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
+import { ScreenshotPager } from "@/components/public/ScreenshotPager";
 import { CompactPlate } from "@/components/public/CompactPlate";
 import { ContentsNav } from "@/components/public/ContentsNav";
 import { Section } from "@/components/public/Section";
@@ -31,6 +32,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const period = yearRange(project.periodStart, project.periodEnd, project.isOngoing) ?? tbd("Period");
   const stack = project.technologies.map((t) => t.name).join(", ");
   const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram") ?? null;
+  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
   const links = [
     ...(project.repoUrl ? [{ label: "Repository", url: project.repoUrl }] : []),
     ...(project.demoUrl ? [{ label: "Live demo", url: project.demoUrl }] : []),
@@ -116,7 +118,16 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
       </header>
 
       <div className="container-page mt-s7 lg:mt-s8">
-        {cover ? (
+        {screenshots.length ? (
+          <ScreenshotPager
+            title={project.title}
+            pages={screenshots.map((shot, index) => ({
+              id: shot.id,
+              caption: shot.caption ?? `Page ${index + 1}`,
+              image: <MediaImage asset={shot} sizes="(min-width: 1240px) 1160px, 100vw" priority={index === 0} />,
+            }))}
+          />
+        ) : cover ? (
           <MediaFigure asset={cover} priority />
         ) : (
           <p>

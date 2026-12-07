@@ -24,7 +24,8 @@
     "storage:setup": "node --env-file-if-exists=.env.local --import tsx scripts/setup-storage.ts",
     "db:add-admin": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/add-admin.ts",
     "test:supabase": "vitest run --config vitest.supabase.config.ts",
-    "test:e2e:supabase": "playwright test --config playwright.supabase.config.ts"
+    "test:e2e:supabase": "playwright test --config playwright.supabase.config.ts",
+    "project-screens": "node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/capture-project-screens.ts"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

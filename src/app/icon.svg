@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <g transform="translate(0 0)">
-<circle cx="24" cy="24" r="24" fill="#1b2b4b"/>
+<circle cx="24" cy="24" r="23.5" fill="#000000" stroke="#4a4a4a" stroke-width="1"/>
 <g transform="translate(24 24) scale(0.62) translate(-22.5 -24)">
-<path d="M10 36L36 21V27L10 42Z" fill="#6cc3db"/>
-<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="#e9eff7"/>
-<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="#e9eff7"/>
+<path d="M10 36L36 21V27L10 42Z" fill="#f6f9fc"/>
+<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="#f6f9fc"/>
+<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="#f6f9fc"/>
 </g>
 </g>
 </svg>

@@ -1,9 +1,10 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The H logo: two forward-leaning blades and a slanted bar, in light colours on a navy disc (owner decision after
- * Task 9). On a navy band the colours flip, so the disc stays visible. The disc departs from Addendum 02 section 2,
- * row 19, which keeps round shapes to the portrait and the guide launcher.
+ * The H logo: two forward-leaning blades and a slanted bar in near-white on a black disc with a faint grey edge
+ * (owner decisions after Task 9 and on 7 Dec 2026). The edge keeps the disc visible on the navy bands, so the colours
+ * no longer flip. The disc departs from Addendum 02 section 2, row 19, which keeps round shapes to the portrait and
+ * the guide launcher.
  *
  * The same geometry is written out in scripts/brand-assets.ts and OgCard; change all three together.
  */
@@ -31,9 +32,8 @@ type LogoProps = {
   className?: string;
 };
 
-function Mark({ size, tone, label }: { size: number; tone: LogoTone; label?: string }) {
+function Mark({ size, label }: { size: number; label?: string }) {
   const { blades, bar, inDisc, viewBox } = markGeometry;
-  const flipped = tone === "on-navy";
   return (
     <svg
       viewBox={`0 0 ${viewBox} ${viewBox}`}
@@ -42,11 +42,11 @@ function Mark({ size, tone, label }: { size: number; tone: LogoTone; label?: str
       className="shrink-0"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true, focusable: false })}
     >
-      <circle cx={viewBox / 2} cy={viewBox / 2} r={viewBox / 2} className={flipped ? "fill-paper" : "fill-navy"} />
-      <g transform={inDisc}>
-        <path d={bar} className={flipped ? "fill-accent" : "fill-teal-on-navy"} />
+      <circle cx={viewBox / 2} cy={viewBox / 2} r={viewBox / 2 - 0.5} className="fill-logo stroke-logo-edge" strokeWidth={1} />
+      <g transform={inDisc} className="fill-on-logo">
+        <path d={bar} />
         {blades.map((d) => (
-          <path key={d} d={d} className={flipped ? "fill-navy" : "fill-paper"} />
+          <path key={d} d={d} />
         ))}
       </g>
     </svg>
@@ -57,7 +57,7 @@ export function Logo({ variant = "mark", tone = "default", size = 32, name = "Ha
   if (variant === "mark") {
     return (
       <span className={cn("inline-flex", tone === "on-navy" ? "text-paper" : "text-ink", className)}>
-        <Mark size={size} tone={tone} label={name} />
+        <Mark size={size} label={name} />
       </span>
     );
   }
@@ -65,7 +65,7 @@ export function Logo({ variant = "mark", tone = "default", size = 32, name = "Ha
     <span
       className={cn("inline-flex items-center gap-s3", tone === "on-navy" ? "text-paper" : "text-ink", className)}
     >
-      <Mark size={size} tone={tone} />
+      <Mark size={size} />
       <span className="text-subheading font-semibold whitespace-nowrap" translate="no">
         {name}
       </span>

@@ -28,6 +28,11 @@
   --color-teal-on-navy: #6cc3db;
   --color-navy-rule: #3a4d70;
 
+  /* Logo disc (owner decision, 7 Dec 2026): black with a faint grey edge and a near-white H, like a framework badge. */
+  --color-logo: #000000;
+  --color-logo-edge: #4a4a4a;
+  --color-on-logo: #f6f9fc;
+
   /* Spacing scale (6.4), 4 px base. Used as p-s4, gap-s5, mt-s8 and so on. */
   --spacing-s1: 4px;
   --spacing-s2: 8px;

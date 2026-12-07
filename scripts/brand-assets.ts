@@ -4,15 +4,16 @@
  *
  *   npm run brand-assets
  *
- * The geometry mirrors src/components/brand/Logo.tsx: the H on a navy disc. Tab icons are transparent outside the
- * disc. Colours are the token values for navy, teal-on-navy and paper.
+ * The geometry mirrors src/components/brand/Logo.tsx: the near-white H on a black disc with a grey edge. Tab icons
+ * are transparent outside the disc. Colours are the token values for logo, logo-edge, on-logo and paper.
  */
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const navy = "#1b2b4b";
-const teal = "#6cc3db";
+const disc = "#000000";
+const edge = "#4a4a4a";
+const mark = "#f6f9fc";
 const paper = "#e9eff7";
 
 function svg(inset: number, tile = false) {
@@ -21,11 +22,11 @@ function svg(inset: number, tile = false) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${total}" height="${total}">
 ${tile ? `<rect width="${total}" height="${total}" fill="${paper}"/>
 ` : ""}<g transform="translate(${inset} ${inset})">
-<circle cx="24" cy="24" r="24" fill="${navy}"/>
+<circle cx="24" cy="24" r="23.5" fill="${disc}" stroke="${edge}" stroke-width="1"/>
 <g transform="translate(24 24) scale(0.62) translate(-22.5 -24)">
-<path d="M10 36L36 21V27L10 42Z" fill="${teal}"/>
-<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="${paper}"/>
-<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="${paper}"/>
+<path d="M10 36L36 21V27L10 42Z" fill="${mark}"/>
+<path d="M2 44C6 31 11 17 19 4C19 15 16 30 11 44Z" fill="${mark}"/>
+<path d="M26 44C30 31 35 17 43 4C43 15 40 30 35 44Z" fill="${mark}"/>
 </g>
 </g>
 </svg>

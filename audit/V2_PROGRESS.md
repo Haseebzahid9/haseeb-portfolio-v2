@@ -271,3 +271,12 @@ Done (Addendum 02 section 7):
 - CSV export of sessions or events for the chosen period (/api/v1/admin/analytics/export), with formula-injection guard. Visitors added to the admin menu.
 - Checked with a throwaway local admin and synthetic data (both deleted): no overflow at 390 and 1440, axe clean on both pages. Lint, typecheck, 195 tests, vibe-check, build, 78 Playwright tests.
 - Owner note mid-task (7 Dec): black logo disc, real project pictures with arrows in the sheet, animated and distinctive admin, full audit; permission to continue without asking.
+
+## Owner requests, 7 Dec: black logo and project pictures
+
+- Logo disc is black with a grey edge and a near-white H everywhere (header, footer, admin, favicon set, sharing images).
+- npm run project-screens (content/project-screens.json): real screenshots and repository links from the owner's public GitHub. Recruitment system (3 pages, live site), ShopEase (3 pages), student portal (1 page); links only for five more. Phone numbers and emails are blanked before capture. All flagged needs_review.
+- Project sheet and project page show the screenshots one page at a time with previous and next buttons; each scrolls down slowly.
+- Local database and storage only: run the script against the hosted project after deploying.
+- For the owner: the repo match is by name and needs confirming; the job portal's own pages show figures and testimonials that look like sample content.
+- Checks: lint, typecheck, 197 tests, vibe-check, build, 78 Playwright tests.

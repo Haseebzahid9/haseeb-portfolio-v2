@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyBody, MediaFigure, MediaImage } from "@/components/public/CaseStudyBody";
 import { SheetBar } from "@/components/public/ProjectSheet";
-import { ScrollingScreenshot } from "@/components/public/ScrollingScreenshot";
+import { ScreenshotPager } from "@/components/public/ScreenshotPager";
 import { TextLink } from "@/components/public/TextLink";
 import { yearRange } from "@/lib/format";
 import { categoryLabels, statusLabels } from "@/lib/projects";
@@ -14,7 +14,7 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
   const project = await getProject(slug);
   if (!project) notFound();
 
-  const screenshot = project.media.find((m) => m.kind === "fullpage_screenshot");
+  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
   const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram");
   const facts = [
     categoryLabels[project.category] ?? project.category,
@@ -51,12 +51,17 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
         ) : null}
       </header>
 
-      {screenshot || cover ? (
+      {screenshots.length || cover ? (
         <div className="container-page pt-s7">
-          {screenshot ? (
-            <ScrollingScreenshot key={screenshot.id} label={project.title}>
-              <MediaImage asset={screenshot} sizes="(min-width: 1240px) 1160px, 100vw" priority />
-            </ScrollingScreenshot>
+          {screenshots.length ? (
+            <ScreenshotPager
+              title={project.title}
+              pages={screenshots.map((shot, index) => ({
+                id: shot.id,
+                caption: shot.caption ?? `Page ${index + 1}`,
+                image: <MediaImage asset={shot} sizes="(min-width: 1240px) 1160px, 100vw" priority={index === 0} />,
+              }))}
+            />
           ) : cover ? (
             <MediaFigure asset={cover} priority />
           ) : null}
