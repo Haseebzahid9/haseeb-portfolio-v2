@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 const line = { stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" } as const;
 
 // The photo disc, and the ink circle offset from it by 12 px at the desktop size.
@@ -17,28 +19,23 @@ const leaders = [
   { x: RING.x + 106, y: RING.y + 106, path: "L325 372 H400", label: "right-0 bottom-0 text-right" },
 ];
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((part) => part.charAt(0))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
 /**
  * The portrait framed like a technical drawing (Addendum 02 section 5.3): one thin circle offset from the disc,
- * registration ticks at 0, 90, 180 and 270 degrees, and up to two leader lines to labels. Static. The disc holds the
- * owner's initials until a portrait can be uploaded (owner decision, Task 7).
+ * registration ticks at 0, 90, 180 and 270 degrees, and up to two leader lines to labels. Static.
  */
 export function PortraitDrawing({ name, labels }: { name: string; labels: string[] }) {
   const shown = leaders.slice(0, labels.length);
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-portrait-sm text-ink lg:max-w-portrait">
-      <svg viewBox="0 0 400 400" className="absolute inset-0 size-full" aria-hidden="true" focusable="false" fill="none">
-        <circle cx={DISC.x} cy={DISC.y} r={DISC.r} className="fill-sunken" />
-        <text x={DISC.x} y={DISC.y} textAnchor="middle" dominantBaseline="central" className="fill-ink-2 font-display text-title">
-          {initials(name)}
-        </text>
+      <svg viewBox="0 0 400 400" className="absolute inset-0 size-full" role="img" aria-label={`Portrait of ${name}`} fill="none">
+        <image
+          href={site.portrait}
+          x={DISC.x - DISC.r}
+          y={DISC.y - DISC.r}
+          width={DISC.r * 2}
+          height={DISC.r * 2}
+          className="[clip-path:circle()]"
+        />
         <circle cx={RING.x} cy={RING.y} r={DISC.r} {...line} />
         {ticks.map(([x1, y1, x2, y2]) => (
           <line key={`${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} {...line} />

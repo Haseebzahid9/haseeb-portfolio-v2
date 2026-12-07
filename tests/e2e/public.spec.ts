@@ -107,4 +107,5 @@ test("the hero offers the projects and the CV (Addendum 02 section 5.3)", async 
   const hero = page.locator("#top");
   await expect(hero.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
   await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume/download");
+  await expect(hero.getByRole("img", { name: /^Portrait of / })).toBeVisible();
 });
