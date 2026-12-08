@@ -21,6 +21,14 @@ export const identitySchema = z.object({
   institution: text(160),
   graduationYear: z.number().int().min(1990).max(2100).optional(),
   location: text(80),
+  /** Spoken languages, for example "Urdu (native)". */
+  languages: z.array(z.string().trim().min(1).max(60)).max(8).optional(),
+  softSkills: z.array(z.string().trim().min(1).max(60)).max(8).optional(),
+  /** Societies and leadership roles. */
+  activities: z
+    .array(z.object({ role: z.string().trim().min(1).max(60), organisation: z.string().trim().min(1).max(120) }))
+    .max(8)
+    .optional(),
 });
 
 export const availabilitySchema = z.object({

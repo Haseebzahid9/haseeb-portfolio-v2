@@ -29,6 +29,19 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
       { name: "institution", label: "Institution", kind: "text" },
       { name: "graduationYear", label: "Graduation year", kind: "number" },
       { name: "location", label: "Location", kind: "text" },
+      { name: "languages", label: "Languages", kind: "lines", hint: "One per line, for example Urdu (native)." },
+      { name: "softSkills", label: "Soft skills", kind: "lines", hint: "One per line." },
+      {
+        name: "activities",
+        label: "Leadership and activities",
+        kind: "list",
+        max: 8,
+        itemLabel: "Activity",
+        fields: [
+          { name: "role", label: "Role", kind: "text" },
+          { name: "organisation", label: "Society or group", kind: "text" },
+        ],
+      },
     ],
   },
   availability: {

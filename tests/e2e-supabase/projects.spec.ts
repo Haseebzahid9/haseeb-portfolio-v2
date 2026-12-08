@@ -46,7 +46,8 @@ test("the first 360x740 viewport has name, statement, status and both actions (F
   ]) {
     await expect(locator.first()).toBeInViewport({ ratio: 1 });
   }
-  await expect(page.locator("h1")).toHaveText("I build web applications from the database up.");
+  await expect(page.locator("h1")).toHaveText("Haseeb Raza");
+  await expect(page.getByText("I build web applications from the database up.")).toBeVisible();
   await expect(main.locator("#top figcaption")).toHaveText(["Haseeb Raza, software developer", "Lahore, Pakistan (PKT)"]);
 });
 
@@ -56,7 +57,7 @@ test("home shows the seeded facts and the contact channels (FR-113 to FR-117)", 
   await expect(main.getByRole("heading", { name: /Backend Web Developer Intern, NexAppra/ })).toBeVisible();
   await expect(main.getByText("Code reviews and Agile")).toBeVisible();
   await expect(main.locator("#education").getByText("FAST-NUCES")).toBeVisible();
-  await expect(main.locator("#technologies").getByRole("tab", { name: "Databases" })).toBeVisible();
+  await expect(main.locator("#technologies").getByRole("heading", { name: "Databases" })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Technical SEO Course" })).toBeVisible();
   await expect(main.locator("#contact").getByRole("link", { name: "haseebzahid4998@gmail.com" })).toBeVisible();
 });

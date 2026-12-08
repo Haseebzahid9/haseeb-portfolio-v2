@@ -819,3 +819,28 @@ body > header :where(a, button),
     }
   }
 }
+
+/* Experience timeline: the line draws as it scrolls past, where the browser supports it; otherwise it is just there. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--color-control);
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline::before {
+      animation: timeline-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes timeline-draw {
+      from {
+        transform: scaleY(0);
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 7: Four featured project cards (`shots/projects/`)
 - [x] Prompt 8: Project sheet (`shots/sheet/`)
 - [x] Prompt 9: Projects index and case-study page (`shots/index/`)
-- [ ] Prompt 10: About, experience, education, technologies, certificates
+- [x] Prompt 10: About, experience, education, technologies, certificates (`shots/about/`)
 - [ ] Prompt 11: Contact, privacy, terms, footer
 - [ ] Prompt 12: Resume page viewer
 - [x] Prompt 13: Admin login page (skipped: already built by the owner, 8 Dec)

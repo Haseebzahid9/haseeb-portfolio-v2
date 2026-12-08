@@ -1,11 +1,11 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { TextBlocks } from "@/components/public/TextBlocks";
 import { TextLink } from "@/components/public/TextLink";
-import { Tag } from "@/components/ui/Tag";
-import { siteImageUrl } from "@/lib/media";
+import { CardShell, Chip } from "@/components/ui/Cards";
 import { OrgMark, TechLogo } from "@/components/ui/TechLogo";
 import { cn } from "@/lib/cn";
 import { monthRange } from "@/lib/format";
+import { siteImageUrl } from "@/lib/media";
 import type { ExperienceEntry } from "@/server/services/public-content";
 
 const employmentLabels = {
@@ -19,56 +19,49 @@ const employmentLabels = {
 const locationLabels = { on_site: "On site", remote: "Remote", hybrid: "Hybrid" } as const;
 
 /**
- * A timeline: one line with a square node per role, filled for a current one (Addendum 02 section 5.7, FR-026,
- * FR-114). Each entry fades in once as it scrolls into view.
+ * A timeline of cards (Addendum 03 section 7, FR-026, FR-114): a line that draws as you scroll, a square node per role
+ * and the current or most recent card marked with the accent edge.
  */
 export function ExperienceList({ entries }: { entries: ExperienceEntry[] }) {
   if (!entries.length) return null;
+  const highlighted = entries.find((entry) => entry.isCurrent) ?? entries[0];
   return (
-    // vibe-ignore: the 1 px line of the timeline (Addendum 02 section 5.7), not a stripe on a card
-    <ol className="ml-s2 border-l border-rule">
+    <ol className="timeline relative ml-s2">
       {entries.map((entry) => {
         const place = [entry.location, entry.locationType && locationLabels[entry.locationType]].filter(Boolean);
         return (
-          <li key={entry.id} className="relative pb-s7 pl-s6 last:pb-0">
+          <li key={entry.id} className="relative pb-s6 pl-s6 last:pb-0">
             <span
               aria-hidden="true"
-              className={cn(
-                "absolute top-s2 left-0 size-s3 -translate-x-1/2 border",
-                entry.isCurrent ? "border-accent bg-accent" : "border-ink bg-paper",
-              )}
+              className={cn("absolute top-s6 left-0 z-10 size-s3 -translate-x-1/2 border", entry === highlighted ? "border-accent bg-accent" : "border-ink bg-paper")}
             />
-            <Reveal className="flex gap-s4">
-              <OrgMark kind="company" logoUrl={entry.logoBase ? siteImageUrl(entry.logoBase) : null} size={40} className="text-ink-2 max-sm:hidden" />
-              <div className="flex min-w-0 flex-col items-start gap-s3">
-                <h3 className="text-subheading wrap-break-word">
-                  {entry.role},{" "}
-                  {entry.organisationUrl ? (
-                    <TextLink href={entry.organisationUrl} translate="no">
-                      {entry.organisation}
-                    </TextLink>
-                  ) : (
-                    <span translate="no">{entry.organisation}</span>
-                  )}
-                </h3>
+            <Reveal>
+              <CardShell active={entry === highlighted}>
+                <div className="flex items-start gap-s4">
+                  <OrgMark kind="company" logoUrl={entry.logoBase ? siteImageUrl(entry.logoBase) : null} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-subheading wrap-break-word">{entry.role}</h3>
+                    <p className="text-body text-ink-2" translate="no">
+                      {entry.organisationUrl ? <TextLink href={entry.organisationUrl}>{entry.organisation}</TextLink> : entry.organisation}
+                    </p>
+                  </div>
+                </div>
                 <div className="flex flex-wrap items-center gap-x-s4 gap-y-s2 text-small text-ink-2">
-                  <Tag>{employmentLabels[entry.employmentType]}</Tag>
-                  <span className="tabular font-mono">
-                    {monthRange(entry.startMonth, entry.endMonth, entry.isCurrent)}
-                  </span>
+                  <Chip>{employmentLabels[entry.employmentType]}</Chip>
+                  <span className="tabular font-mono">{monthRange(entry.startMonth, entry.endMonth, entry.isCurrent)}</span>
                   {place.length ? <span>{place.join(", ")}</span> : null}
                 </div>
                 {entry.description ? <TextBlocks value={entry.description} className="text-body" /> : null}
                 {entry.technologies.length ? (
-                  <ul aria-label="Technologies" className="flex flex-wrap gap-x-s4 gap-y-s2">
+                  <ul aria-label="Technologies" className="flex flex-wrap gap-s2">
                     {entry.technologies.map((name) => (
-                      <li key={name}>
+                      <li key={name} className="rounded-chip border border-rule px-s3 py-s1">
                         <TechLogo name={name} />
                       </li>
                     ))}
                   </ul>
                 ) : null}
-              </div>
+              </CardShell>
             </Reveal>
           </li>
         );

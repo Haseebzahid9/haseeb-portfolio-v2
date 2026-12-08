@@ -18,7 +18,7 @@ export function CertificateImage({ name, image }: { name: string; image: { base:
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();
         }}
-        className="m-auto max-h-[90dvh] w-[min(60rem,calc(100vw-var(--spacing-s6)))] border border-ink bg-surface p-s4 backdrop:bg-navy/60"
+        className="m-auto max-h-[90dvh] w-[min(60rem,calc(100vw-var(--spacing-s6)))] rounded-card border border-rule bg-surface p-s4 backdrop:bg-navy/60"
       >
         <div className="flex justify-end">
           <Button variant="text" onClick={() => dialog.current?.close()}>

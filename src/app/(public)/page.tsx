@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/public/Button";
 import { Fragment, type ReactNode } from "react";
+import { ActivityList } from "@/components/public/ActivityList";
 import { CertificateList } from "@/components/public/CertificateList";
 import { ContactSection } from "@/components/public/ContactSection";
 import { Currently } from "@/components/public/Currently";
@@ -89,13 +90,19 @@ export default async function HomePage() {
         );
       case "about":
         return (
-          <Section id="about" {...head} layout="side">
+          <Section id="about" {...head}>
             <p className="text-body-long">
               {settings.identity?.intro ?? <Tbd>A short introduction in your own words</Tbd>}
             </p>
             <p className="mt-s4">
               <TextLink href="/about">More about me</TextLink>
             </p>
+            {settings.identity?.activities?.length ? (
+              <div className="mt-s6">
+                <p className="mb-s3 text-label text-accent">Leadership and activities</p>
+                <ActivityList items={settings.identity.activities} />
+              </div>
+            ) : null}
           </Section>
         );
       case "experience":
