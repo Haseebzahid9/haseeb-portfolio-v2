@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Fades a block in and lifts it 12 px, once, when it first scrolls into view (320 ms, opacity and transform only).
+ * Fades a block in and lifts it 16 px, once, when it first scrolls into view (320 ms, opacity and transform only).
  * The server renders the content visible, so nothing is hidden without JavaScript and nothing mismatches on
  * hydration. After mount, a block that starts below the fold is hidden and revealed when it comes into view. A block
  * already on screen, and every block with prefers-reduced-motion, is left alone. Use it for one or two blocks a page.

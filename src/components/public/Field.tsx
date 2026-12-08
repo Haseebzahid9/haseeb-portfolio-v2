@@ -14,7 +14,7 @@ type ShellProps = {
 
 // UI_UX 7.9: surface fill, 1 px control border, 6 px radius, 48 px height, 16 px or larger text.
 const control =
-  "w-full rounded-control border bg-surface px-s3 text-body text-ink placeholder:text-ink-3 " +
+  "w-full rounded-button border bg-surface px-s3 text-body text-ink placeholder:text-ink-3 " +
   "transition-[border-color] duration-(--dur-2) ease-out " +
   "focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
 
@@ -52,22 +52,51 @@ function Shell({
   );
 }
 
-type InputProps = ShellProps & Omit<InputHTMLAttributes<HTMLInputElement>, "className" | "required" | "id">;
+type InputProps = ShellProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "className" | "required" | "id"> & {
+    inputClassName?: string;
+    startAdornment?: ReactNode;
+    endAdornment?: ReactNode;
+  };
 
 /** Single-line field with label above, optional hint, and inline error linked by aria-describedby. */
-export function Field({ label, hint, error, required, className, ...rest }: InputProps) {
+export function Field({
+  label,
+  hint,
+  error,
+  required,
+  className,
+  inputClassName,
+  startAdornment,
+  endAdornment,
+  ...rest
+}: InputProps) {
   const id = useId();
   return (
     <Shell id={id} label={label} hint={hint} error={error} required={required} className={className}>
       {({ describedBy, invalid }) => (
-        <input
-          id={id}
-          required={required}
-          aria-invalid={invalid || undefined}
-          aria-describedby={describedBy}
-          className={cn(control, "min-h-field", invalid ? "border-danger" : "border-control")}
-          {...rest}
-        />
+        <div className="relative">
+          {startAdornment ? (
+            <span className="admin-login-field-leading absolute inset-y-0 left-s4 flex items-center text-ink-2">
+              {startAdornment}
+            </span>
+          ) : null}
+          <input
+            id={id}
+            required={required}
+            aria-invalid={invalid || undefined}
+            aria-describedby={describedBy}
+            className={cn(
+              control,
+              "min-h-field",
+              inputClassName,
+              endAdornment ? "pr-s10" : undefined,
+              invalid ? "border-danger" : "border-control",
+            )}
+            {...rest}
+          />
+          {endAdornment ? <span className="absolute inset-y-0 right-s1 flex items-center">{endAdornment}</span> : null}
+        </div>
       )}
     </Shell>
   );

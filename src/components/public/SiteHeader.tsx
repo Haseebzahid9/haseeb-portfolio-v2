@@ -261,7 +261,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
         <button
           type="button"
           onClick={openMenu}
-          className="inline-flex min-h-target items-center gap-s2 rounded-control px-s2 text-small font-medium text-ink md:hidden"
+          className="inline-flex min-h-target items-center gap-s2 rounded-button px-s2 text-small font-medium text-ink md:hidden"
         >
           <Icon icon={List} />
           Menu
@@ -281,7 +281,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
             <button
               type="button"
               onClick={closeMenu}
-              className="inline-flex min-h-target items-center gap-s2 rounded-control px-s2 text-small font-medium"
+              className="inline-flex min-h-target items-center gap-s2 rounded-button px-s2 text-small font-medium"
             >
               <Icon icon={X} />
               Close

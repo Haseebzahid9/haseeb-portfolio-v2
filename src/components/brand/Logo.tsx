@@ -1,10 +1,9 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The H logo: two forward-leaning blades and a slanted bar in near-white on a black disc with a faint grey edge
- * (owner decisions after Task 9 and on 7 Dec 2026). The edge keeps the disc visible on the navy bands, so the colours
- * no longer flip. The disc departs from Addendum 02 section 2, row 19, which keeps round shapes to the portrait and
- * the guide launcher.
+ * The H logo: two forward-leaning blades and a slanted bar in near-white on a navy rounded square with a faint edge
+ * (Addendum 03 section 5, Amendment 1). The edge keeps the square visible on the navy bands, so the colours
+ * never flip. With draw, the strokes draw in once (none with reduced motion).
  *
  * The same geometry is written out in scripts/brand-assets.ts and OgCard; change all three together.
  */
@@ -29,10 +28,12 @@ type LogoProps = {
   size?: number;
   /** The name shown in the wordmark. Also the accessible name of a lone mark. */
   name?: string;
+  /** Draw the strokes in once. */
+  draw?: boolean;
   className?: string;
 };
 
-function Mark({ size, label }: { size: number; label?: string }) {
+function Mark({ size, label, draw }: { size: number; label?: string; draw?: boolean }) {
   const { blades, bar, inDisc, viewBox } = markGeometry;
   return (
     <svg
@@ -42,22 +43,22 @@ function Mark({ size, label }: { size: number; label?: string }) {
       className="shrink-0"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true, focusable: false })}
     >
-      <circle cx={viewBox / 2} cy={viewBox / 2} r={viewBox / 2 - 0.5} className="fill-logo stroke-logo-edge" strokeWidth={1} />
-      <g transform={inDisc} className="fill-on-logo">
-        <path d={bar} />
+      <rect x={0.5} y={0.5} width={viewBox - 1} height={viewBox - 1} rx={viewBox / 4} className="fill-logo stroke-logo-edge" strokeWidth={1} />
+      <g transform={inDisc} className={cn("fill-on-logo", draw && "logo-draw stroke-on-logo")}>
+        <path d={bar} pathLength={1} />
         {blades.map((d) => (
-          <path key={d} d={d} />
+          <path key={d} d={d} pathLength={1} />
         ))}
       </g>
     </svg>
   );
 }
 
-export function Logo({ variant = "mark", tone = "default", size = 32, name = "Haseeb Raza", className }: LogoProps) {
+export function Logo({ variant = "mark", tone = "default", size = 32, name = "Haseeb Raza", draw, className }: LogoProps) {
   if (variant === "mark") {
     return (
       <span className={cn("inline-flex", tone === "on-navy" ? "text-paper" : "text-ink", className)}>
-        <Mark size={size} label={name} />
+        <Mark size={size} label={name} draw={draw} />
       </span>
     );
   }
@@ -65,7 +66,7 @@ export function Logo({ variant = "mark", tone = "default", size = 32, name = "Ha
     <span
       className={cn("inline-flex items-center gap-s3", tone === "on-navy" ? "text-paper" : "text-ink", className)}
     >
-      <Mark size={size} />
+      <Mark size={size} draw={draw} />
       <span className="text-subheading font-semibold whitespace-nowrap" translate="no">
         {name}
       </span>

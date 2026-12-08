@@ -202,7 +202,7 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
           Write in Markdown. Use ![description](media:ID) on its own line for an uploaded image. Footnotes become sidenotes.
         </p>
         {sections.map((s, index) => (
-          <div key={index} className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
+          <div key={index} className="flex flex-col gap-s3 rounded-media border border-rule p-s4">
             <p className="text-small font-medium">Section {index + 1}</p>
             <SelectField label="Type" value={s.type} options={sectionTypes.map((t) => ({ value: t, label: sectionHeadings[t as SectionType] }))} onChange={(v) => editSection(index, { type: v })} />
             <Field label="Heading" hint="Leave blank to use the type's name." value={s.heading ?? ""} onChange={(e) => editSection(index, { heading: e.target.value })} />

@@ -52,7 +52,7 @@ export function DemoVideoUpload({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-s3 rounded-plate border border-rule p-s4">
+    <div className="flex flex-col items-start gap-s3 rounded-media border border-rule p-s4">
       <label htmlFor={inputId} className="text-label font-medium">
         Demo video (MP4 or WebM, up to 50 MB; a new one replaces the old)
       </label>

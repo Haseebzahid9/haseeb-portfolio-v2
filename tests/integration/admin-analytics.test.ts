@@ -10,6 +10,7 @@ import {
   listSessions,
   liveNow,
   projectStats,
+  resumeDownloads,
   sessionJourney,
   sessionsBy,
   topPages,
@@ -51,6 +52,7 @@ beforeAll(async () => {
         { name: "page_leave", path: "/", durationMs: 40_000, scrollPct: 90 },
         { name: "page_view", path: "/resume" },
         { name: "resume_view", path: "/resume" },
+        { name: "resume_download", path: "/resume" },
         { name: "contact_submit", path: "/contact" },
       ],
     },
@@ -65,7 +67,14 @@ beforeAll(async () => {
   // Previous period.
   await recordBatch(
     db,
-    { visitorId: id(3), sessionId: id(13), events: [{ name: "page_view", path: "/about" }] },
+    {
+      visitorId: id(3),
+      sessionId: id(13),
+      events: [
+        { name: "page_view", path: "/about" },
+        { name: "resume_download", path: "/resume" },
+      ],
+    },
     ctx("2026-11-28T10:00:00.000Z"),
   );
 });
@@ -114,6 +123,7 @@ describe("Visitors report queries (Addendum 02 section 7)", () => {
       "page_leave",
       "page_view",
       "resume_view",
+      "resume_download",
       "contact_submit",
     ]);
     await expect(sessionJourney(db, id(99))).rejects.toBeInstanceOf(NotFoundError);
@@ -122,5 +132,10 @@ describe("Visitors report queries (Addendum 02 section 7)", () => {
   it("counts sessions active in the last five minutes", async () => {
     expect(await liveNow(db, new Date("2026-12-06T10:03:00.000Z"))).toBe(1);
     expect(await liveNow(db, new Date("2026-12-06T10:06:00.000Z"))).toBe(0);
+  });
+
+  it("counts CV downloads only inside the requested date range", async () => {
+    expect(await resumeDownloads(db, range)).toBe(1);
+    expect(await resumeDownloads(db, parseRange({ range: "30d" }, new Date("2026-12-07T12:00:00.000Z")))).toBe(2);
   });
 });

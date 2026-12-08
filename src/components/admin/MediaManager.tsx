@@ -110,7 +110,7 @@ function MediaItem({
 
   if (item.kind === "demo_video") {
     return (
-      <li className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
+      <li className="flex flex-col gap-s3 rounded-media border border-rule p-s4">
         <video src={publicUrl("media", item.storageBase)} controls muted preload="metadata" aria-label={item.alt ?? "Demo video"} className="max-h-48 max-w-full self-start" />
         <p className="text-small text-ink-2">Demo video: {item.alt}</p>
         <div className="flex flex-wrap items-center gap-s2">
@@ -124,9 +124,9 @@ function MediaItem({
   }
 
   return (
-    <li className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
+    <li className="flex flex-col gap-s3 rounded-media border border-rule p-s4">
       {/* eslint-disable-next-line @next/next/no-img-element -- Admin preview of a stored derivative. */}
-      <img src={imageUrl(item.storageBase, 640)} width={item.width} height={item.height} alt={item.alt ?? ""} className="h-auto max-h-48 w-auto max-w-full self-start rounded-plate" />
+      <img src={imageUrl(item.storageBase, 640)} width={item.width} height={item.height} alt={item.alt ?? ""} className="h-auto max-h-48 w-auto max-w-full self-start rounded-media" />
       <p className="text-small text-ink-2">{isCover ? "Cover image." : ""} {item.width} by {item.height} pixels.</p>
       <SelectField label="Kind" value={v.kind} options={kinds} onChange={(kind) => setV({ ...v, kind: kind as MediaKind })} />
       <CheckboxField label="Decorative (no description needed)" checked={v.isDecorative} onChange={(isDecorative) => setV({ ...v, isDecorative })} />
@@ -138,7 +138,7 @@ function MediaItem({
           <fieldset className="flex flex-col gap-s3">
             <legend className="text-label font-medium">Numbered notes (up to 6)</legend>
             {v.notes.map((n, i) => (
-              <div key={i} className="flex flex-col gap-s2 rounded-plate border border-rule p-s3">
+              <div key={i} className="flex flex-col gap-s2 rounded-media border border-rule p-s3">
                 <p className="text-small font-medium">Note {i + 1}</p>
                 <div className="grid grid-cols-2 gap-s3">
                   <Field label="Across (0 to 100)" type="number" min={0} max={100} value={n.x} onChange={(e) => setV({ ...v, notes: v.notes.map((m, j) => (j === i ? { ...m, x: e.target.value } : m)) })} />
@@ -238,7 +238,7 @@ export function MediaManager({
         Images
       </h2>
       <p className="text-small text-ink-2">JPEG, PNG, WebP or AVIF, up to 8 MB and 6000 pixels. The first image becomes the cover unless you choose another.</p>
-      <div className="flex flex-col gap-s4 rounded-plate border border-rule p-s4">
+      <div className="flex flex-col gap-s4 rounded-media border border-rule p-s4">
         <div className="flex flex-col gap-s2">
           <label htmlFor="media-file" className="text-label font-medium">
             Image file

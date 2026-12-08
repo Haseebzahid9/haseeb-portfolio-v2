@@ -19,6 +19,12 @@ async function AdminShell({ children }: { children: ReactNode }) {
   const unread = await unreadCount(getDb());
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-s4 focus:left-s4 focus:z-50 focus:rounded-button focus:bg-surface focus:px-s4 focus:py-s3 focus:text-small focus:font-medium"
+      >
+        Skip to content
+      </a>
       <aside className="flex flex-col gap-s4 border-b border-navy-rule bg-navy p-s4 text-on-navy lg:sticky lg:top-0 lg:h-dvh lg:w-62 lg:shrink-0 lg:overflow-y-auto lg:border-b-0">
         <Link href="/admin" aria-label="Admin dashboard" className="self-start">
           <Logo variant="wordmark" tone="on-navy" name="Admin" size={32} />
@@ -26,14 +32,19 @@ async function AdminShell({ children }: { children: ReactNode }) {
         <CommandPalette />
         <AdminNav unread={unread} />
         <div className="mt-auto flex flex-wrap items-center gap-s4 text-small lg:flex-col lg:items-start lg:gap-s2">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="text-teal-on-navy underline underline-offset-4">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-on-navy underline underline-offset-4"
+          >
             View site<span className="sr-only"> (opens in new tab)</span>
           </a>
           <p className="break-all text-on-navy-2">{admin.email}</p>
           <SignOutButton tone="on-navy" />
         </div>
       </aside>
-      <main id="content" className="min-w-0 flex-1 p-s5 lg:p-s7">
+      <main id="content" tabIndex={-1} className="min-w-0 flex-1 p-s5 lg:p-s7">
         <Suspense fallback={null}>
           <Breadcrumbs />
         </Suspense>

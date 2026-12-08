@@ -8,8 +8,8 @@ export const ogPalette = {
   ink: "#1b2b4b",
   ink2: "#46597a",
   accent: "#1f6f8b",
-  logo: "#000000",
-  logoEdge: "#4a4a4a",
+  logo: "#1b2b4b",
+  logoEdge: "#3a4d70",
   onLogo: "#f6f9fc",
   rule: "#c6d2e2",
 } as const;

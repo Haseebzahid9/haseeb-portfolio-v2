@@ -83,7 +83,7 @@ export function ProjectExplorer({
               trackSearch();
               replace(withQuery(event.target.value, window.location.search));
             }}
-            className="min-h-field rounded-control border border-control bg-surface px-s3 text-body text-ink"
+            className="min-h-field rounded-button border border-control bg-surface px-s3 text-body text-ink"
           />
         </label>
         {filterGroups.map((group) =>
@@ -103,7 +103,7 @@ export function ProjectExplorer({
                         track({ name: "filter_use", target: group });
                         apply(toggleFilter(filters, group, option.value));
                       }}
-                      className="inline-flex min-h-target shrink-0 items-center gap-s2 rounded-control border border-control px-s3 text-label whitespace-nowrap text-ink hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-wash aria-pressed:font-medium pointer-fine:min-h-chip"
+                      className="inline-flex min-h-target shrink-0 items-center gap-s2 rounded-button border border-control px-s3 text-label whitespace-nowrap text-ink hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent-wash aria-pressed:font-medium pointer-fine:min-h-chip"
                     >
                       {option.label} <span className="tabular text-ink-3">{option.count}</span>
                     </button>

@@ -81,12 +81,12 @@
   /* Reveal (components/motion/Reveal.tsx): hidden state set after mount, then one 320 ms transition. */
   .reveal-hidden {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   .reveal-shown {
     transition:
-      opacity var(--dur-4) var(--ease-out),
-      transform var(--dur-4) var(--ease-out);
+      opacity var(--dur-reveal) var(--ease-out),
+      transform var(--dur-reveal) var(--ease-out);
   }
 
   /* Tabular numerals only where numbers line up (dates, specs). */
@@ -129,6 +129,359 @@
 }
 
 @layer components {
+  .admin-login {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: var(--spacing-s4);
+  }
+  .admin-login-shell {
+    display: grid;
+    width: 100%;
+    max-width: calc(var(--container-page) + var(--spacing-margin-lg) + var(--spacing-margin-lg));
+    min-height: min(var(--size-admin-login-panel-min), calc(100dvh - var(--spacing-s4) - var(--spacing-s4)));
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-admin-card);
+    background: var(--color-surface);
+  }
+  .admin-login-branding {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding: var(--spacing-s7);
+    background: var(--gradient-admin-login-brand);
+  }
+  .admin-login-branding::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--gradient-admin-login-light);
+    content: "";
+    pointer-events: none;
+  }
+  .admin-login-curve {
+    position: absolute;
+    z-index: 0;
+    inset-block: -10%;
+    right: -8%;
+    width: 20%;
+    background: var(--color-paper);
+    clip-path: ellipse(100% 50% at 100% 50%);
+    pointer-events: none;
+  }
+  .admin-login-particles {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translate3d(var(--login-parallax-x, 0%), var(--login-parallax-y, 0%), 0);
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+  .admin-login-particles span {
+    position: absolute;
+    width: var(--size-admin-login-particle);
+    height: var(--size-admin-login-particle);
+    border: 1px solid var(--color-admin-login-particle);
+    border-radius: var(--radius-admin-login-pill); /* vibe-ignore: owner-approved login-only particle shape. */
+    opacity: 0.72;
+  }
+  .admin-login-particles span:nth-child(1) {
+    top: 16%;
+    right: 24%;
+  }
+  .admin-login-particles span:nth-child(2) {
+    top: 40%;
+    right: 10%;
+    background: var(--color-admin-login-particle-fill);
+    transform: scale(0.65);
+  }
+  .admin-login-particles span:nth-child(3) {
+    bottom: 20%;
+    left: 15%;
+    transform: scale(0.8);
+  }
+  .admin-login-particles span:nth-child(4) {
+    right: 32%;
+    bottom: 13%;
+    background: var(--color-admin-login-particle-fill);
+    transform: scale(0.5);
+  }
+  .admin-login-particles span:nth-child(5) {
+    top: 23%;
+    left: 18%;
+    transform: scale(0.55);
+  }
+  .admin-login-brand-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    padding-right: 35px;
+    padding-left: 35px;
+    font-family: var(--font-admin-login-brand), sans-serif;
+  }
+  .admin-login-brand-identity {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-s5);
+  }
+  .admin-login-brand-wordmark {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--spacing-s3);
+  }
+  .admin-login-brand-logo-wrap {
+    display: grid;
+    width: var(--size-admin-login-brand-logo);
+    height: var(--size-admin-login-brand-logo);
+    flex: none;
+    place-items: center;
+    border: 1px solid var(--color-admin-login-logo-rule);
+    border-radius: var(--radius-admin-icon);
+    background: var(--color-admin-login-logo-surface);
+    box-shadow: var(--shadow-admin-login-logo); /* vibe-ignore: owner-approved login-only logo glow. */
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  .admin-login-brand-name {
+    min-width: 0;
+    color: var(--color-on-navy);
+    font-size: var(--text-admin-login-brand);
+    font-weight: 600;
+    line-height: var(--text-admin-login-brand--line-height);
+    overflow-wrap: anywhere;
+  }
+  .admin-login-brand-copy {
+    width: 100%;
+    max-width: 580px;
+    overflow-wrap: break-word;
+  }
+  .admin-login-brand-copy h2 {
+    white-space: nowrap;
+  }
+  .admin-login-brand-description {
+    max-width: 580px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  .admin-login-portrait-wrap {
+    display: grid;
+    flex: none;
+    align-self: center;
+    place-items: center;
+  }
+  .admin-login-portrait-frame {
+    position: relative;
+    display: grid;
+    width: var(--size-admin-login-portrait);
+    aspect-ratio: 1;
+    overflow: hidden;
+    padding: var(--border-admin-login-frame);
+    border-radius: var(--radius-admin-login-portrait); /* vibe-ignore: owner-approved login-only portrait frame shape. */
+    box-shadow: var(--shadow-admin-login-portrait); /* vibe-ignore: owner-approved login-only portrait glow. */
+    place-items: stretch;
+  }
+  .admin-login-portrait-frame::before {
+    position: absolute;
+    inset: -50%;
+    background: var(--gradient-admin-login-border);
+    content: "";
+    pointer-events: none;
+  }
+  .admin-login-portrait {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius-admin-login-portrait-inner); /* vibe-ignore: owner-approved login-only portrait image shape. */
+    object-fit: contain;
+    object-position: center;
+  }
+  .admin-login-form-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding: var(--spacing-s7);
+    background: var(--color-paper);
+  }
+  .admin-login-form-content {
+    width: 100%;
+    max-width: var(--container-form);
+    margin-inline: auto;
+  }
+  .admin-login-field-leading {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .admin-login-password-toggle {
+    transition:
+      color var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+  .admin-login-password-toggle svg {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .admin-login-password-toggle[aria-pressed="true"] svg {
+    transform: scale(1.08) rotate(-8deg);
+  }
+  .admin-login-submit {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--gradient-admin-login-button);
+    box-shadow: var(--shadow-admin-login-button); /* vibe-ignore: owner-approved login-only action glow. */
+    color: var(--color-on-accent);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  .admin-login-submit::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: var(--gradient-admin-login-sheen);
+    content: "";
+    transform: translateX(-100%);
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+  .admin-login-submit > * {
+    position: relative;
+    z-index: 1;
+  }
+  .admin-login-submit-arrow {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .admin-login-brand-copy {
+      animation: admin-login-brand-copy-enter var(--dur-4) var(--ease-out) both;
+    }
+    .admin-login-form-panel {
+      animation: admin-login-form-enter var(--dur-4) var(--ease-out) both;
+      animation-delay: var(--dur-hero-stagger);
+    }
+    .admin-login-particles span {
+      animation: admin-login-float 5s var(--ease-in-out) infinite alternate;
+    }
+    .admin-login-particles span:nth-child(2n) {
+      animation-delay: -1.6s;
+    }
+    .admin-login-portrait-wrap {
+      animation: admin-login-portrait-float 7s var(--ease-in-out) infinite alternate;
+    }
+    .admin-login-portrait-frame::before {
+      animation: admin-login-border-spin 8s linear infinite;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .admin-login-brand-logo-wrap:hover {
+      transform: scale(1.04);
+      box-shadow: var(--shadow-admin-login-portrait); /* vibe-ignore: owner-approved login-only logo hover glow. */
+    }
+    .admin-login-submit:hover:not(:disabled) {
+      transform: scale(1.015);
+    }
+    .admin-login-submit:hover:not(:disabled)::before {
+      transform: translateX(100%);
+    }
+    .admin-login-submit:hover:not(:disabled) .admin-login-submit-arrow {
+      transform: translateX(var(--spacing-s1));
+    }
+  }
+  @keyframes admin-login-brand-copy-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--spacing-s3));
+    }
+  }
+  @keyframes admin-login-form-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--spacing-s3));
+    }
+  }
+  @keyframes admin-login-float {
+    to {
+      transform: translateY(var(--size-admin-login-float-offset));
+    }
+  }
+  @keyframes admin-login-portrait-float {
+    to {
+      transform: translateY(var(--size-admin-login-portrait-float-offset));
+    }
+  }
+  @keyframes admin-login-border-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .admin-login {
+      padding: var(--spacing-s3);
+    }
+    .admin-login-shell {
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-login-branding {
+      padding: var(--spacing-s4);
+    }
+    .admin-login-brand-content {
+      max-width: none;
+      padding-right: 0;
+      padding-left: 0;
+    }
+    .admin-login-curve {
+      display: none;
+    }
+    .admin-login-brand-identity {
+      align-items: center;
+      gap: var(--spacing-s3);
+    }
+    .admin-login-brand-logo-wrap {
+      width: var(--size-admin-login-brand-logo);
+      height: var(--size-admin-login-brand-logo);
+    }
+    .admin-login-portrait-frame {
+      width: var(--size-admin-login-portrait-tablet);
+    }
+    .admin-login-brand-copy {
+      min-width: 0;
+    }
+    .admin-login-brand-copy h2 {
+      font-size: var(--text-subheading);
+      white-space: normal;
+    }
+    .admin-login-brand-copy p:last-child {
+      font-size: var(--text-small);
+    }
+    .admin-login-form-panel {
+      padding: var(--spacing-s5);
+    }
+  }
+  @media (max-width: 30rem) {
+    .admin-login-portrait-frame {
+      width: var(--size-admin-login-portrait-compact);
+    }
+  }
+
   /* The one page-load sequence (UI_UX 8.2, 12): once per session, never with reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-hero-seen]) .hero-step {
@@ -327,6 +680,52 @@
   @media (min-width: 64rem) {
     .container-page {
       padding-inline: var(--spacing-margin-lg);
+    }
+  }
+}
+
+@utility admin-login-input {
+  &:is(input) {
+    border-radius: var(--radius-admin-login-pill); /* vibe-ignore: owner-approved login-only pill controls. */
+    border-color: var(--color-control);
+    background-color: var(--color-sunken);
+    padding-left: var(--spacing-admin-login-field-start);
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out);
+  }
+}
+@utility admin-login-input-focus {
+  &:is(input) {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-admin-login-focus); /* vibe-ignore: owner-approved login-only focus glow. */
+  }
+}
+@utility admin-login-password-pill {
+  &:is(button) {
+    border-radius: var(--radius-admin-login-pill); /* vibe-ignore: owner-approved login-only rounded password control. */
+  }
+}
+@utility admin-login-submit-pill {
+  &:is(button) {
+    border-radius: var(--radius-admin-login-pill); /* vibe-ignore: owner-approved login-only pill action. */
+  }
+}
+
+/* Logo draw-in, once (owner decision 6). Strokes only; without motion the filled mark is simply there. */
+.logo-draw path {
+  stroke-width: 0.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-draw path {
+    stroke-dasharray: 1;
+    animation: logo-draw var(--dur-count) var(--ease-out) both;
+  }
+  @keyframes logo-draw {
+    from {
+      stroke-dashoffset: 1;
+      fill-opacity: 0;
     }
   }
 }

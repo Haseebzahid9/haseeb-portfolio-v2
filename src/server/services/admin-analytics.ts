@@ -199,6 +199,15 @@ export async function liveNow(db: Database, now = new Date()) {
   return row.sessions;
 }
 
+/** Resume downloads in the selected reporting period. */
+export async function resumeDownloads(db: Database, range: Range) {
+  const [row] = await db
+    .select({ downloads: count() })
+    .from(e)
+    .where(and(eventsIn(range), eq(e.name, "resume_download")));
+  return row.downloads;
+}
+
 export const SESSIONS_PER_PAGE = 25;
 
 export async function listSessions(db: Database, range: Range, page = 1) {

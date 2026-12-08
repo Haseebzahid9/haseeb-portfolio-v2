@@ -84,7 +84,7 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Pro
               name="from"
               required
               defaultValue={dayKey(range.from)}
-              className="min-h-target rounded-control border border-control bg-surface px-s2 text-ink"
+              className="min-h-target rounded-button border border-control bg-surface px-s2 text-ink"
             />
           </label>
           <label className="flex flex-col gap-s1">
@@ -94,12 +94,12 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Pro
               name="to"
               required
               defaultValue={dayKey(new Date(range.to.getTime() - 1))}
-              className="min-h-target rounded-control border border-control bg-surface px-s2 text-ink"
+              className="min-h-target rounded-button border border-control bg-surface px-s2 text-ink"
             />
           </label>
           <button
             type="submit"
-            className="min-h-target rounded-control border border-control px-s4 font-medium text-ink hover:border-ink"
+            className="min-h-target rounded-button border border-control px-s4 font-medium text-ink hover:border-ink"
           >
             Show period
           </button>

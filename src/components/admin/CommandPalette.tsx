@@ -102,7 +102,7 @@ export function CommandPalette() {
         type="button"
         onClick={open}
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex min-h-target items-center gap-s3 rounded-control border border-navy-rule px-s3 text-small text-on-navy-2 hover:border-on-navy hover:text-on-navy"
+        className="flex min-h-target items-center gap-s3 rounded-button border border-navy-rule px-s3 text-small text-on-navy-2 hover:border-on-navy hover:text-on-navy"
       >
         <Icon icon={MagnifyingGlass} />
         Search
@@ -128,7 +128,7 @@ export function CommandPalette() {
             maxLength={60}
             autoComplete="off"
             onChange={(event) => setQuery(event.target.value)}
-            className="mt-s2 min-h-field w-full rounded-control border border-control bg-paper px-s3 text-body"
+            className="mt-s2 min-h-field w-full rounded-button border border-control bg-paper px-s3 text-body"
           />
           <ul ref={list} className="mt-s3 max-h-[50dvh] overflow-y-auto">
             {results.map((item) => (

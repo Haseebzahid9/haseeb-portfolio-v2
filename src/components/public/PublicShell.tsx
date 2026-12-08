@@ -25,7 +25,7 @@ export async function PublicShell({ children }: { children: ReactNode }) {
       {/* First focusable element on every page (NFR-023). */}
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-s4 focus:left-s4 focus:z-50 focus:rounded-control focus:bg-surface focus:px-s4 focus:py-s3 focus:text-small focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-s4 focus:left-s4 focus:z-50 focus:rounded-button focus:bg-surface focus:px-s4 focus:py-s3 focus:text-small focus:font-medium"
       >
         Skip to content
       </a>

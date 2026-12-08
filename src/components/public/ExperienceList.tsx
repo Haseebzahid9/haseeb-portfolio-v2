@@ -3,7 +3,7 @@ import { TextBlocks } from "@/components/public/TextBlocks";
 import { TextLink } from "@/components/public/TextLink";
 import { Tag } from "@/components/ui/Tag";
 import { siteImageUrl } from "@/lib/media";
-import { TechLogo, TechMark } from "@/components/ui/TechLogo";
+import { OrgMark, TechLogo } from "@/components/ui/TechLogo";
 import { cn } from "@/lib/cn";
 import { monthRange } from "@/lib/format";
 import type { ExperienceEntry } from "@/server/services/public-content";
@@ -39,7 +39,7 @@ export function ExperienceList({ entries }: { entries: ExperienceEntry[] }) {
               )}
             />
             <Reveal className="flex gap-s4">
-              <TechMark name={entry.organisation} logoUrl={entry.logoBase ? siteImageUrl(entry.logoBase) : null} size={40} className="text-ink-2 max-sm:hidden" />
+              <OrgMark kind="company" logoUrl={entry.logoBase ? siteImageUrl(entry.logoBase) : null} size={40} className="text-ink-2 max-sm:hidden" />
               <div className="flex min-w-0 flex-col items-start gap-s3">
                 <h3 className="text-subheading wrap-break-word">
                   {entry.role},{" "}

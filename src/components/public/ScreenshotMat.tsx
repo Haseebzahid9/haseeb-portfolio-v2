@@ -13,7 +13,7 @@ export function ScreenshotMat({
 }) {
   return (
     <figure className={cn("m-0", className)}>
-      <div className="rounded-plate bg-sunken p-s4 lg:p-s5">{children}</div>
+      <div className="rounded-media bg-sunken p-s4 lg:p-s5">{children}</div>
       {caption ? <figcaption className="mt-s2 text-small text-ink-3">{caption}</figcaption> : null}
     </figure>
   );

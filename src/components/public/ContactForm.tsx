@@ -173,7 +173,7 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
           name="enquiryType"
           value={values.enquiryType}
           onChange={(e) => set("enquiryType", e.target.value)}
-          className="min-h-field w-full rounded-control border border-control bg-surface px-s3 text-body text-ink focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
+          className="min-h-field w-full rounded-button border border-control bg-surface px-s3 text-body text-ink focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
         >
           <option value="">Choose one (optional)</option>
           {enquiryTypes.map((type) => (

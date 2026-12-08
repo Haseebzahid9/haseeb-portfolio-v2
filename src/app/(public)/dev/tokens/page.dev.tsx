@@ -93,7 +93,7 @@ export default function TokensPage() {
         <ul className="grid grid-cols-2 gap-s5 md:grid-cols-4 lg:grid-cols-7">
           {colours.map(([name, cls]) => (
             <li key={name}>
-              <div className={`${cls} h-s8 rounded-plate border border-rule`} />
+              <div className={`${cls} h-s8 rounded-media border border-rule`} />
               <p className="mt-s2 text-small">{name}</p>
             </li>
           ))}
@@ -121,7 +121,7 @@ export default function TokensPage() {
           ))}
           <li>
             <p className="text-label text-ink-3">code</p>
-            <pre tabIndex={0} aria-label="Code sample" className="rounded-plate bg-sunken p-s4">
+            <pre tabIndex={0} aria-label="Code sample" className="rounded-media bg-sunken p-s4">
               <code>const slug = title.toLowerCase();</code>
             </pre>
           </li>
@@ -130,8 +130,8 @@ export default function TokensPage() {
 
       <Section title="Radius (no shadows)">
         <ul className="flex flex-wrap gap-s6 text-small">
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-plate border border-control">0</li>
-          <li className="flex h-s9 w-s9 items-center justify-center rounded-control border border-control">2</li>
+          <li className="flex h-s9 w-s9 items-center justify-center rounded-media border border-control">0</li>
+          <li className="flex h-s9 w-s9 items-center justify-center rounded-button border border-control">2</li>
         </ul>
       </Section>
 
@@ -214,7 +214,7 @@ export default function TokensPage() {
         </ul>
       </Section>
 
-      <Section title="Technology logos (Simple Icons, monogram fallback)">
+      <Section title="Technology logos (Devicon, Simple Icons, concept icons)">
         <ul className="flex flex-wrap gap-x-s5 gap-y-s3">
           {["Python", "Flask", "React.js", "SQLite", "FastAPI", "YOLO11s", "BoT-SORT", "SHA-256"].map((name) => (
             <li key={name}>

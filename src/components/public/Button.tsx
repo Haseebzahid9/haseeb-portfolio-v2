@@ -32,9 +32,9 @@ export type ButtonProps = AsButton | AsLink;
 
 // UI_UX 7.6. Hover and press change colour and transform only (never transition: all).
 const base =
-  "inline-flex min-h-target items-center justify-center gap-s2 rounded-control px-s4 " +
+  "inline-flex min-h-target items-center justify-center gap-s2 rounded-button px-s4 " +
   "text-small font-medium transition-[background-color,border-color,color,transform] " +
-  "duration-(--dur-1) ease-out active:scale-[0.98] lg:pointer-fine:min-h-target-fine " +
+  "duration-(--dur-press) ease-out active:scale-[0.97] lg:pointer-fine:min-h-target-fine " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
 
 // On a navy band the accent colours change to the on-navy set (Addendum 02 section 3).

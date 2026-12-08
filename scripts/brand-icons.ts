@@ -8,9 +8,9 @@ import * as icons from "simple-icons";
  */
 const names = readFileSync("scripts/brand-icons.txt", "utf8").split(/\s+/).filter(Boolean).sort();
 const lines = names.map((name) => {
-  const icon = (icons as unknown as Record<string, { title: string; path: string }>)[name];
+  const icon = (icons as unknown as Record<string, { title: string; path: string; hex: string }>)[name];
   if (!icon) throw new Error(`simple-icons has no ${name}`);
-  return `export const ${name} = { title: ${JSON.stringify(icon.title)}, path: ${JSON.stringify(icon.path)} };`;
+  return `export const ${name} = { title: ${JSON.stringify(icon.title)}, hex: ${JSON.stringify(icon.hex)}, path: ${JSON.stringify(icon.path)} };`;
 });
 writeFileSync(
   "src/components/ui/simple-icons.ts",

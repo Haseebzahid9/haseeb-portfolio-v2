@@ -98,7 +98,7 @@ export function SpecFields({
               <fieldset key={field.name} className="flex flex-col gap-s4">
                 <legend className="text-label font-medium text-ink">{field.label}</legend>
                 {rows.map((row, index) => (
-                  <div key={index} className="flex flex-col gap-s3 rounded-plate border border-rule p-s4">
+                  <div key={index} className="flex flex-col gap-s3 rounded-media border border-rule p-s4">
                     <p className="text-small font-medium">
                       {field.itemLabel} {index + 1}
                     </p>

@@ -207,7 +207,7 @@ export function GuidePanel({ open, questions, onClose }: Props) {
                               type="button"
                               aria-pressed={item.feedback === value}
                               onClick={() => rate(item, value)}
-                              className="inline-flex min-h-target min-w-target items-center justify-center rounded-control text-ink-2 hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-ink"
+                              className="inline-flex min-h-target min-w-target items-center justify-center rounded-button text-ink-2 hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-ink"
                             >
                               <Icon icon={value === 1 ? ThumbsUp : ThumbsDown} />
                               <span className="sr-only">{value === 1 ? "This answer helped" : "This answer did not help"}</span>
@@ -247,7 +247,7 @@ export function GuidePanel({ open, questions, onClose }: Props) {
               event.preventDefault();
               ask(draft);
             }}
-            className="min-w-0 flex-1 resize-none rounded-control border border-control bg-paper px-s3 py-s2 text-body"
+            className="min-w-0 flex-1 resize-none rounded-button border border-control bg-paper px-s3 py-s2 text-body"
           />
           <Button type="submit" disabled={!draft.trim() || busy}>
             Ask

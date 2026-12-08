@@ -204,7 +204,7 @@ export function ResourceEditor({
   return (
     <div className="flex max-w-form flex-col gap-s5">
       {adding ? (
-        <section aria-label={`New ${spec.itemLabel}`} className="rounded-plate border border-rule p-s4">
+        <section aria-label={`New ${spec.itemLabel}`} className="rounded-media border border-rule p-s4">
           <h2 className="mb-s4 text-subheading">New {spec.itemLabel}</h2>
           <ItemForm resource={resource} initial={null} context={context} onDone={() => setAdding(false)} onDirty={markDirty("new")} />
         </section>
@@ -218,7 +218,7 @@ export function ResourceEditor({
           {ordered.map((id, index) => {
             const item = known.get(id)!;
             return (
-              <li key={id} className="rounded-plate border border-rule">
+              <li key={id} className="rounded-media border border-rule">
                 <details>
                   <summary className="flex min-h-target cursor-pointer items-center justify-between gap-s3 px-s4 py-s2">
                     <span className="min-w-0 wrap-break-word">

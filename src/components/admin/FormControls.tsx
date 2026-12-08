@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-control border bg-surface px-s3 text-body text-ink focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
+  "w-full rounded-button border bg-surface px-s3 text-body text-ink focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
 
 /** A labelled select with an inline error, matching the Field primitive. */
 export function SelectField({

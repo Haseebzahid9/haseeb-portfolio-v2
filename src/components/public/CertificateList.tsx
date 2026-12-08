@@ -1,7 +1,7 @@
 import { CertificateImage } from "@/components/public/CertificateImage";
 import { TextLink } from "@/components/public/TextLink";
 import { siteImageUrl } from "@/lib/media";
-import { TechMark } from "@/components/ui/TechLogo";
+import { OrgMark } from "@/components/ui/TechLogo";
 import type { Certificate } from "@/server/services/public-content";
 
 /**
@@ -14,7 +14,7 @@ export function CertificateList({ items }: { items: Certificate[] }) {
     <ul className="grid md:grid-cols-2 md:gap-x-s7">
       {items.map((item) => (
         <li key={item.id} className="flex min-w-0 gap-s4 border-t border-rule py-s5">
-          <TechMark name={item.issuer} logoUrl={item.logoBase ? siteImageUrl(item.logoBase) : null} size={40} className="text-ink-2" />
+          <OrgMark kind="certificate" logoUrl={item.logoBase ? siteImageUrl(item.logoBase) : null} size={40} className="text-ink-2" />
           <div className="flex min-w-0 flex-col gap-s2">
             <h3 className="text-subheading wrap-break-word">{item.name}</h3>
             <p className="text-small text-ink-2">

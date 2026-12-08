@@ -5,7 +5,7 @@ test.describe("admin access (E2E-07, FR-053)", () => {
   test("signed-out visitors are redirected from /admin to the login page", async ({ page }) => {
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin$/);
-    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
   });
 
   test("a deep admin link keeps its destination in next", async ({ page }) => {
@@ -13,7 +13,10 @@ test.describe("admin access (E2E-07, FR-053)", () => {
     await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fprojects$/);
   });
 
-  test("the Visitors report and its CSV export need a signed-in owner (Addendum 02 section 7)", async ({ page, request }) => {
+  test("the Visitors report and its CSV export need a signed-in owner (Addendum 02 section 7)", async ({
+    page,
+    request,
+  }) => {
     await page.goto("/admin/visitors");
     await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fvisitors$/);
     const response = await request.get("/api/v1/admin/analytics/export?kind=events&range=7d");
@@ -66,12 +69,185 @@ test.describe("login page", () => {
     expect(serious, serious.map((v) => v.id).join(", ")).toEqual([]);
   });
 
+  test("uses portfolio identity and offers only owner sign-in", async ({ page }) => {
+    await page.goto("/admin/login");
+    await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
+    await expect(page.getByText("Sign in to access your admin dashboard.")).toBeVisible();
+    const portrait = page.getByRole("img", { name: "Haseeb Raza", exact: true });
+    await expect(portrait).toBeVisible();
+    await expect(portrait).toHaveAttribute("src", /admin-profile\.jpeg/);
+    await expect(page.getByLabel(/Email/)).toBeVisible();
+    await expect(page.getByLabel(/Password/)).toBeVisible();
+    await expect(page.getByText(/sign up|create account/i)).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /forgot password/i })).toHaveCount(0);
+    await expect(page.getByLabel(/Email/)).toHaveValue("");
+    await expect(page.getByLabel(/Password/)).toHaveValue("");
+  });
+
+  test("keeps branding text inside the navy panel and outside the curved divider", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Desktop and tablet dimensions cover the divider layout.");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/admin/login");
+
+    const branding = page.locator(".admin-login-branding");
+    const content = page.locator(".admin-login-brand-content");
+    const copy = page.locator(".admin-login-brand-copy");
+    const description = page.locator(".admin-login-brand-description");
+    const curve = page.locator(".admin-login-curve");
+
+    await expect
+      .poll(() => content.evaluate((element) => getComputedStyle(element).paddingRight))
+      .toBe("35px");
+    await expect
+      .poll(() => copy.evaluate((element) => getComputedStyle(element).overflowWrap))
+      .toBe("break-word");
+    await expect(description).toHaveCSS("max-width", "580px");
+
+    const [brandingBounds, copyBounds, curveBounds] = await Promise.all([
+      branding.boundingBox(),
+      copy.boundingBox(),
+      curve.boundingBox(),
+    ]);
+    if (!brandingBounds || !copyBounds || !curveBounds) {
+      throw new Error("Branding overflow geometry is incomplete.");
+    }
+    expect(copyBounds.x + copyBounds.width).toBeLessThan(curveBounds.x);
+    expect(copyBounds.x + copyBounds.width).toBeLessThanOrEqual(brandingBounds.x + brandingBounds.width);
+  });
+
+  test("centers the portrait below the wordmark with responsive sizing and natural framing", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/admin/login");
+
+    const branding = page.locator(".admin-login-branding");
+    const logo = branding.getByRole("img", { name: "Haseeb Raza Portfolio" });
+    const wordmark = branding.locator(".admin-login-brand-wordmark");
+    const portrait = branding.locator(".admin-login-portrait-frame");
+    const portraitImage = branding.locator(".admin-login-portrait");
+    const welcome = branding.getByRole("heading", { name: "Welcome back, Haseeb." });
+    const description = branding.getByText("Manage your projects, messages, and portfolio content in one place.");
+
+    await expect(logo).toBeVisible();
+    await expect(wordmark.getByText("Haseeb Raza Portfolio", { exact: true })).toBeVisible();
+    const wordmarkBounds = await wordmark.boundingBox();
+    const portraitBounds = await portrait.boundingBox();
+    const welcomeBounds = await welcome.boundingBox();
+    const descriptionBounds = await description.boundingBox();
+    const brandingBounds = await branding.boundingBox();
+    if (!wordmarkBounds || !portraitBounds || !welcomeBounds || !descriptionBounds || !brandingBounds) {
+      throw new Error("The branding hierarchy has incomplete layout bounds.");
+    }
+
+    expect(Math.round(portraitBounds.width)).toBe(isMobile ? 140 : 180);
+    expect(wordmarkBounds.y).toBeLessThan(portraitBounds.y);
+    expect(portraitBounds.y).toBeLessThan(welcomeBounds.y);
+    expect(welcomeBounds.y).toBeLessThan(descriptionBounds.y);
+    await expect(welcome).toHaveCSS("white-space", isMobile ? "normal" : "nowrap");
+    expect(Math.abs(portraitBounds.x + portraitBounds.width / 2 - (brandingBounds.x + brandingBounds.width / 2))).toBeLessThanOrEqual(1);
+    await expect(portraitImage).toHaveCSS("object-fit", "contain");
+    await expect(portraitImage).toHaveCSS("object-position", "50% 50%");
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect.poll(() => portrait.evaluate((element) => Math.round(element.getBoundingClientRect().width))).toBe(160);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => portrait.evaluate((element) => Math.round(element.getBoundingClientRect().width))).toBe(140);
+  });
+
+  test("uses the approved pill controls and branded sign-in treatment", async ({ page }) => {
+    await page.goto("/admin/login");
+
+    const email = page.getByLabel(/Email/);
+    const password = page.getByLabel(/Password/);
+    const signIn = page.getByRole("button", { name: "Sign In" });
+
+    await expect(email).toHaveAttribute("placeholder", "Enter your email address");
+    await expect(page.locator(".admin-login-field-leading svg")).toHaveCount(2);
+    await expect
+      .poll(() => email.evaluate((element) => getComputedStyle(element).borderRadius))
+      .toBe("999px");
+    await expect
+      .poll(() => password.evaluate((element) => getComputedStyle(element).borderRadius))
+      .toBe("999px");
+    await expect
+      .poll(() => signIn.evaluate((element) => getComputedStyle(element).borderRadius))
+      .toBe("999px");
+    await expect
+      .poll(() => signIn.evaluate((element) => getComputedStyle(element).backgroundImage))
+      .toContain("linear-gradient");
+    await expect(signIn.locator("svg")).toHaveCount(1);
+  });
+
+  test("adds subtle pointer parallax to the branding panel on desktop", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Pointer parallax is for fine-pointer desktop devices.");
+
+    await page.goto("/admin/login");
+    const branding = page.locator(".admin-login-branding");
+    const bounds = await branding.boundingBox();
+    if (!bounds) throw new Error("The branding panel has no visible bounds.");
+    await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.3);
+
+    await expect
+      .poll(() =>
+        branding.evaluate((element) => element.style.getPropertyValue("--login-parallax-x")),
+      )
+      .toMatch(/^-?(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)%$/);
+  });
+
+  test("keeps the portrait anchored while allowing gentle float and background parallax", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Pointer interactions are for fine-pointer desktop devices.");
+
+    await page.goto("/admin/login");
+    const portraitWrap = page.locator(".admin-login-portrait-wrap");
+    const portraitFrame = page.locator(".admin-login-portrait-frame");
+    const brandContent = page.locator(".admin-login-brand-content");
+    const portraitBounds = await portraitFrame.boundingBox();
+    if (!portraitBounds) throw new Error("The portrait frame has no visible bounds.");
+
+    await expect(portraitWrap).toHaveCSS("animation-name", "admin-login-portrait-float");
+    await page.mouse.move(
+      portraitBounds.x + portraitBounds.width / 2,
+      portraitBounds.y + portraitBounds.height / 2,
+    );
+    await expect(portraitFrame).toHaveCSS("transform", "none");
+
+    const branding = page.locator(".admin-login-branding");
+    const brandingBounds = await branding.boundingBox();
+    if (!brandingBounds) throw new Error("The branding panel has no visible bounds.");
+    await page.mouse.move(
+      brandingBounds.x + brandingBounds.width * 0.8,
+      brandingBounds.y + brandingBounds.height * 0.3,
+    );
+    await expect(brandContent).toHaveCSS("transform", "none");
+  });
+
+  test("shows and hides the password without clearing it", async ({ page }) => {
+    await page.goto("/admin/login");
+    const password = page.getByLabel(/Password/);
+    await password.fill("correct horse battery staple");
+    await expect(password).toHaveAttribute("type", "password");
+    await page.getByRole("button", { name: "Show password" }).click();
+    await expect(password).toHaveAttribute("type", "text");
+    await expect(password).toHaveValue("correct horse battery staple");
+    await page.getByRole("button", { name: "Hide password" }).click();
+    await expect(password).toHaveAttribute("type", "password");
+  });
+
+  test("fits a 360px mobile viewport without horizontal scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/admin/login");
+    await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   test("shows inline errors, keeps input and moves focus to the first invalid field (FR-032 pattern)", async ({
     page,
   }) => {
     await page.goto("/admin/login");
     await page.getByLabel(/Password/).fill("something");
-    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.getByRole("button", { name: "Sign In" }).click();
     const email = page.getByLabel(/Email/);
     await expect(email).toBeFocused();
     await expect(email).toHaveAttribute("aria-invalid", "true");
@@ -90,6 +266,6 @@ test.describe("login page", () => {
     page,
   }) => {
     await page.goto("/admin/login?next=https%3A%2F%2Fevil.example");
-    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
   });
 });

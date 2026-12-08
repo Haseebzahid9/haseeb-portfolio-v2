@@ -59,7 +59,7 @@ export function AdminNav({ unread }: { unread: number }) {
               href={item.href}
               aria-current={active(item.href) ? "page" : undefined}
               className={cn(
-                "flex min-h-target shrink-0 items-center gap-s3 rounded-control border px-s3 whitespace-nowrap",
+                "flex min-h-target shrink-0 items-center gap-s3 rounded-button border px-s3 whitespace-nowrap",
                 active(item.href)
                   ? "border-teal-on-navy font-medium text-on-navy"
                   : "border-transparent text-on-navy-2 hover:border-navy-rule hover:text-on-navy",

@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 export type ScreenshotPage = { id: string; caption: string; image: ReactNode };
 
 const step =
-  "inline-flex min-h-target min-w-target items-center justify-center rounded-control text-ink-2 hover:text-ink " +
+  "inline-flex min-h-target min-w-target items-center justify-center rounded-button text-ink-2 hover:text-ink " +
   "disabled:text-ink-3 disabled:opacity-50";
 
 /**
