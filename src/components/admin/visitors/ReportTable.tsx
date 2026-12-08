@@ -21,7 +21,7 @@ export function ReportTable({
   empty?: string;
 }) {
   return (
-    <section aria-labelledby={id} className="min-w-0">
+    <section aria-labelledby={id} className="min-w-0 rounded-card border border-rule bg-surface p-s5 shadow-card">
       <h2 id={id} className="text-subheading">
         {title}
       </h2>

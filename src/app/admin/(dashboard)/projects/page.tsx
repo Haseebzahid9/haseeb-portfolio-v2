@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EditPill } from "@/components/admin/EditCard";
 import { NewProjectForm } from "@/components/admin/NewProjectForm";
 import { RowActions } from "@/components/admin/RowActions";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
@@ -18,9 +19,9 @@ export default async function AdminProjectsPage() {
       <div className="mt-s5">
         <NewProjectForm />
       </div>
-      <ul className="mt-s6 max-w-3xl divide-y divide-rule border-y border-rule">
+      <ul className="mt-s6 flex max-w-3xl flex-col gap-s3">
         {rows.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-center justify-between gap-s4 py-s3">
+          <li key={p.id} className="flex flex-wrap items-center justify-between gap-s4 rounded-card border border-rule bg-surface p-s4 shadow-card hover:border-accent">
             <div className="min-w-0">
               <p className="font-medium wrap-break-word">
                 <Link href={`/admin/projects/${p.id}`} className="text-link">
@@ -37,6 +38,10 @@ export default async function AdminProjectsPage() {
                 ) : null}
               </p>
             </div>
+            <Link href={`/admin/projects/${p.id}`} className="ml-auto rounded-button">
+              <EditPill />
+              <span className="sr-only">Edit {p.title}</span>
+            </Link>
             <RowActions
               actions={[
                 p.publication === "published"

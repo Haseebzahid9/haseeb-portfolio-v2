@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson } from "@/components/admin/api";
+import { FileDrop } from "@/components/admin/FileDrop";
 import { FormMessage } from "@/components/admin/FormControls";
 import { uploadFile } from "@/components/admin/MediaManager";
 import { RowActions } from "@/components/admin/RowActions";
@@ -50,13 +51,13 @@ export function ResumeManager({ rows }: { rows: ResumeRow[] }) {
 
   return (
     <div className="flex max-w-form flex-col gap-s7">
-      <div className="flex flex-col gap-s4">
+      <div className="flex flex-col gap-s4 rounded-card border border-rule bg-surface p-s5 shadow-card">
         <h2 className="text-heading">Upload a new version</h2>
         <div className="flex flex-col gap-s2">
           <label htmlFor="resume-file" className="text-label font-medium">
             PDF file (up to 5 MB)
           </label>
-          <input id="resume-file" type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <FileDrop key={rows.length} id="resume-file" accept="application/pdf" hint="One PDF" onFile={setFile} />
         </div>
         <Field label="Label" hint="For example: December 2026" required value={label} error={errors.label} onChange={(e) => setLabel(e.target.value)} />
         <Field label="Download file name" hint="Optional. Default: Haseeb-Raza-Resume.pdf" value={filename} error={errors.downloadFilename} onChange={(e) => setFilename(e.target.value)} />
@@ -70,9 +71,9 @@ export function ResumeManager({ rows }: { rows: ResumeRow[] }) {
       <div>
         <h2 className="text-heading">Versions</h2>
         {rows.length ? (
-          <ul className="mt-s4 divide-y divide-rule border-y border-rule">
+          <ul className="mt-s4 flex flex-col gap-s3">
             {rows.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center justify-between gap-s4 py-s3">
+              <li key={r.id} className="flex flex-wrap items-center justify-between gap-s4 rounded-card border border-rule bg-surface p-s4 shadow-card">
                 <div>
                   <p className="font-medium">
                     {r.label}

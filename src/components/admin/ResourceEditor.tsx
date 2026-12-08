@@ -1,5 +1,6 @@
 "use client";
 
+import { EditPill } from "@/components/admin/EditCard";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson, useUnsavedGuard } from "@/components/admin/api";
@@ -204,7 +205,7 @@ export function ResourceEditor({
   return (
     <div className="flex max-w-form flex-col gap-s5">
       {adding ? (
-        <section aria-label={`New ${spec.itemLabel}`} className="rounded-media border border-rule p-s4">
+        <section aria-label={`New ${spec.itemLabel}`} className="rounded-card border border-accent bg-surface p-s5 shadow-card">
           <h2 className="mb-s4 text-subheading">New {spec.itemLabel}</h2>
           <ItemForm resource={resource} initial={null} context={context} onDone={() => setAdding(false)} onDirty={markDirty("new")} />
         </section>
@@ -218,14 +219,14 @@ export function ResourceEditor({
           {ordered.map((id, index) => {
             const item = known.get(id)!;
             return (
-              <li key={id} className="rounded-media border border-rule">
+              <li key={id} className="overflow-hidden rounded-card border border-rule bg-surface shadow-card hover:border-accent">
                 <details>
-                  <summary className="flex min-h-target cursor-pointer items-center justify-between gap-s3 px-s4 py-s2">
+                  <summary className="flex min-h-target cursor-pointer list-none items-center justify-between gap-s3 p-s4 hover:bg-accent-wash [&::-webkit-details-marker]:hidden">
                     <span className="min-w-0 wrap-break-word">
                       <span className="font-medium">{titleOf(item)}</span>
                       {item.isVisible === false ? <span className="text-small text-ink-2"> (hidden)</span> : null}
                     </span>
-                    <span className="text-small text-ink-2">Edit</span>
+                    <EditPill />
                   </summary>
                   <div className="border-t border-rule p-s4">
                     <ItemForm resource={resource} initial={item} context={context} onDone={() => undefined} onDirty={markDirty(id)} />

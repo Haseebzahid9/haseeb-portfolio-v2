@@ -25,7 +25,7 @@ export default async function SettingsGroupPage({ params }: { params: Promise<{ 
       </p>
       <h1 className="mt-s3 text-title">{spec.title}</h1>
       <p className="mt-s3 max-w-reading text-body text-ink-2">{spec.intro}</p>
-      <div className="mt-s6">
+      <div className="mt-s6 max-w-2xl rounded-card border border-rule bg-surface p-s5 shadow-card">
         <SettingsForm settingKey={key} spec={spec} initial={value} updatedAt={updatedAt} />
       </div>
     </>

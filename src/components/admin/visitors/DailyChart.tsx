@@ -19,12 +19,13 @@ const shortDay = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /**
- * Visitors per day as one 2 px line (one series, so no legend; the heading names it). Pointer and arrow keys move a
- * crosshair that reads the day, visitors and page views. The same numbers are in the table below the chart.
+ * Page views per day as bars with visitors as a line over them, on one scale, with a legend. Pointer and arrow keys
+ * move a crosshair that reads the day, visitors and page views.
  */
 export function DailyChart({ points, labelledBy }: { points: Point[]; labelledBy: string }) {
   const [active, setActive] = useState<number | null>(null);
-  const top = niceMax(Math.max(0, ...points.map((p) => p.visitors)));
+  const top = niceMax(Math.max(0, ...points.flatMap((p) => [p.visitors, p.pageViews])));
+  const slot = W / Math.max(1, points.length);
   const x = (i: number) => (points.length > 1 ? (i / (points.length - 1)) * W : W / 2);
   const y = (v: number) => H - (v / top) * H;
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.visitors).toFixed(1)}`).join(" ");
@@ -50,7 +51,7 @@ export function DailyChart({ points, labelledBy }: { points: Point[]; labelledBy
         <span>{(top / 2).toLocaleString("en-GB")}</span>
         <span>0</span>
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col">
         <div
           role="img"
           tabIndex={0}
@@ -75,11 +76,23 @@ export function DailyChart({ points, labelledBy }: { points: Point[]; labelledBy
                 vectorEffect="non-scaling-stroke"
               />
             ))}
+            {points.map((p, i) => (
+              <rect
+                key={p.day}
+                x={Math.min(Math.max(x(i) - slot * 0.3, 0), W - slot * 0.6)}
+                y={y(p.pageViews)}
+                width={slot * 0.6}
+                height={H - y(p.pageViews)}
+                rx={2}
+                className={active === i ? "admin-column fill-accent/40" : "admin-column fill-accent/20"}
+              />
+            ))}
+            {points.length > 1 ? <path d={`${line} L${W},${H} L0,${H} Z`} className="fill-accent/10" /> : null}
             <path
               d={line}
               fill="none"
               className="stroke-accent"
-              strokeWidth={2}
+              strokeWidth={2.5}
               strokeLinejoin="round"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -100,12 +113,12 @@ export function DailyChart({ points, labelledBy }: { points: Point[]; labelledBy
             <>
               <span
                 aria-hidden="true"
-                className="absolute size-s3 -translate-x-1/2 -translate-y-1/2 border-2 border-paper bg-accent"
+                className="absolute size-s3 -translate-x-1/2 -translate-y-1/2 rounded-chip border-2 border-surface bg-accent"
                 style={{ left: `${(x(active) / W) * 100}%`, top: `${(y(point.visitors) / H) * 100}%` }}
               />
               <div
                 id="daily-chart-readout"
-                className="tabular pointer-events-none absolute top-0 z-10 flex flex-col border border-rule bg-surface px-s3 py-s2 text-small whitespace-nowrap"
+                className="tabular pointer-events-none absolute top-0 z-10 flex flex-col rounded-media border border-rule bg-surface px-s3 py-s2 shadow-card text-small whitespace-nowrap"
                 style={
                   x(active) > W / 2
                     ? { right: `calc(${100 - (x(active) / W) * 100}% + 12px)` }
@@ -119,6 +132,16 @@ export function DailyChart({ points, labelledBy }: { points: Point[]; labelledBy
             </>
           ) : null}
         </div>
+        <ul className="order-last mt-s3 flex flex-wrap gap-s5 text-label text-ink-2">
+          <li className="inline-flex items-center gap-s2">
+            <span aria-hidden="true" className="h-0.5 w-s5 bg-accent" />
+            Visitors
+          </li>
+          <li className="inline-flex items-center gap-s2">
+            <span aria-hidden="true" className="size-s3 rounded-media bg-accent/20" />
+            Page views
+          </li>
+        </ul>
         <div className="mt-s2 flex justify-between text-small text-ink-3" aria-hidden="true">
           <span>{points.length ? shortDay(points[0].day) : ""}</span>
           <span>{points.length > 2 ? shortDay(points[Math.floor((points.length - 1) / 2)].day) : ""}</span>

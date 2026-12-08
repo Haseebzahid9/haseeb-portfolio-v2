@@ -17,7 +17,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 11: Contact, privacy, terms, footer (`shots/contact/`)
 - [x] Prompt 12: Resume page viewer (`shots/resume/`)
 - [x] Prompt 13: Admin login page (skipped: already built by the owner, 8 Dec)
-- [ ] Prompt 14: Admin shell and dashboard
+- [x] Prompt 14: Admin shell and dashboard (owner checked signed in; photo, password and activity added)
 - [ ] Prompt 15: Admin pages
 - [ ] Prompt 16: Responsive, accessibility, performance and motion pass
 - [ ] Prompt 17: Analytics and AI guide polish

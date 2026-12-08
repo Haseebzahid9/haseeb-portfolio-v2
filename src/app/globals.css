@@ -898,3 +898,17 @@ body > header :where(a, button),
     break-after: page;
   }
 }
+
+/* Chart columns grow from the baseline once. */
+@media (prefers-reduced-motion: no-preference) {
+  .admin-column {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: admin-column var(--dur-slow) var(--ease-out) both;
+  }
+  @keyframes admin-column {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}

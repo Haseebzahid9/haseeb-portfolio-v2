@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson } from "@/components/admin/api";
+import { FileDrop } from "@/components/admin/FileDrop";
 import { DemoVideoUpload } from "@/components/admin/DemoVideoUpload";
 import { CheckboxField, FormMessage, SelectField } from "@/components/admin/FormControls";
 import { Button } from "@/components/public/Button";
@@ -243,7 +244,7 @@ export function MediaManager({
           <label htmlFor="media-file" className="text-label font-medium">
             Image file
           </label>
-          <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="text-body" />
+          <FileDrop key={media.length} id="media-file" accept="image/jpeg,image/png,image/webp,image/avif" hint="JPEG, PNG, WebP or AVIF" onFile={setFile} />
         </div>
         <SelectField label="Kind" value={kind} options={kinds} onChange={setKind} />
         <CheckboxField label="Decorative (no description needed)" checked={decorative} onChange={setDecorative} />

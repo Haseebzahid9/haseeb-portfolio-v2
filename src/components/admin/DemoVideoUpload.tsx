@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { sendJson } from "@/components/admin/api";
+import { FileDrop } from "@/components/admin/FileDrop";
 import { FormMessage } from "@/components/admin/FormControls";
 import { uploadFile } from "@/components/admin/MediaManager";
 import { Button } from "@/components/public/Button";
@@ -31,6 +32,7 @@ export function DemoVideoUpload({ projectId }: { projectId: string }) {
   const [alt, setAlt] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [uploads, setUploads] = useState(0);
 
   async function upload() {
     if (!file) return setError("Choose a video first.");
@@ -48,6 +50,7 @@ export function DemoVideoUpload({ projectId }: { projectId: string }) {
     if (!result.ok) return setError(result.message);
     setFile(null);
     setAlt("");
+    setUploads((n) => n + 1);
     router.refresh();
   }
 
@@ -56,7 +59,7 @@ export function DemoVideoUpload({ projectId }: { projectId: string }) {
       <label htmlFor={inputId} className="text-label font-medium">
         Demo video (MP4 or WebM, up to 50 MB; a new one replaces the old)
       </label>
-      <input id={inputId} type="file" accept="video/mp4,video/webm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="max-w-full text-small" />
+      <FileDrop key={uploads} id={inputId} accept="video/mp4,video/webm" hint="MP4 or WebM" onFile={setFile} />
       <div className="w-full">
         <Field label="What the video shows" value={alt} onChange={(e) => setAlt(e.target.value)} />
       </div>

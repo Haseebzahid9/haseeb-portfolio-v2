@@ -13,12 +13,14 @@ import { Gear } from "@phosphor-icons/react/dist/ssr/Gear";
 import { GraduationCap } from "@phosphor-icons/react/dist/ssr/GraduationCap";
 import { SquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { Stack } from "@phosphor-icons/react/dist/ssr/Stack";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Icon } from "@/components/ui/Icon";
+import { useId } from "react";
+import { ease, motionV4 } from "@/components/motion/timing";
 import { cn } from "@/lib/cn";
 
-const groups = [
+export const adminGroups = [
   {
     title: "Watch",
     items: [
@@ -44,39 +46,60 @@ const groups = [
   },
 ];
 
-/** The admin menu on navy (Addendum 02 section 8). One scrolling row on narrow screens, a column from 1024 px. */
-export function AdminNav({ unread }: { unread: number }) {
+/**
+ * The admin menu on navy (owner decision 9): grouped, each item with a circular icon holder. One highlight glides to
+ * the current page and fills its circle. Collapsed, only the circles show and the names stay for screen readers.
+ */
+export function AdminNav({ unread, collapsed = false, onNavigate }: { unread: number; collapsed?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const glide = useId();
   const active = (href: string) => (href === "/admin" ? pathname === href : pathname.startsWith(href));
   return (
-    <nav aria-label="Admin" className="flex gap-s1 overflow-x-auto p-s1 text-small lg:flex-col lg:gap-s5 lg:overflow-visible">
-      {groups.map((group) => (
-        <div key={group.title} className="flex gap-s1 lg:flex-col">
-          <p className="hidden px-s3 pb-s1 text-on-navy-2 lg:block">{group.title}</p>
-          {group.items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active(item.href) ? "page" : undefined}
-              className={cn(
-                "flex min-h-target shrink-0 items-center gap-s3 rounded-button border px-s3 whitespace-nowrap",
-                active(item.href)
-                  ? "border-teal-on-navy font-medium text-on-navy"
-                  : "border-transparent text-on-navy-2 hover:border-navy-rule hover:text-on-navy",
-              )}
-            >
-              <Icon icon={item.icon} />
-              {item.label}
-              {item.href === "/admin/messages" && unread ? (
-                <span className="tabular ml-auto text-teal-on-navy">
-                  {unread}
-                  <span className="sr-only"> unread</span>
+    <motion.nav layoutRoot aria-label="Admin" className="flex flex-col gap-s4 text-small">
+      {adminGroups.map((group) => (
+        <div key={group.title} className="flex flex-col gap-s1">
+          <p className={cn("px-s2 text-label text-on-navy-2", collapsed && "sr-only")}>{group.title}</p>
+          {group.items.map((item) => {
+            const on = active(item.href);
+            const badge = item.href === "/admin/messages" && unread > 0;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onNavigate}
+                title={collapsed ? item.label : undefined}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "relative flex min-h-target items-center gap-s3 rounded-chip pr-s3 pl-s1 whitespace-nowrap transition-colors",
+                  on ? "font-medium text-on-navy" : "text-on-navy-2 hover:text-on-navy",
+                  collapsed && "w-target justify-center px-0",
+                )}
+              >
+                {on ? (
+                  <motion.span
+                    aria-hidden="true"
+                    layoutId={glide}
+                    className="absolute inset-0 bg-navy-rule"
+                    style={{ borderRadius: 999 }}
+                    transition={{ duration: reduce ? 0 : motionV4.glide, ease: ease.inOut }}
+                  />
+                ) : null}
+                <span aria-hidden="true" className={cn("relative inline-grid size-chip shrink-0 place-items-center rounded-chip transition-colors", on ? "bg-teal-on-navy text-navy" : "border border-navy-rule")}>
+                  <item.icon size={18} />
                 </span>
-              ) : null}
-            </Link>
-          ))}
+                <span className={cn("relative", collapsed && "sr-only")}>{item.label}</span>
+                {badge ? (
+                  <span className={cn("tabular relative inline-grid min-w-s5 place-items-center rounded-chip bg-teal-on-navy px-s1 text-label text-navy", collapsed ? "absolute -top-s1 -right-s1" : "ml-auto")}>
+                    {unread}
+                    <span className="sr-only"> unread</span>
+                  </span>
+                ) : null}
+              </Link>
+            );
+          })}
         </div>
       ))}
-    </nav>
+    </motion.nav>
   );
 }

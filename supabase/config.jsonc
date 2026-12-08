@@ -286,6 +286,13 @@
       //   "sender_name": "Admin"
       // },
 
+      // The one-time code that confirms a password change in the admin. Set the same template on the hosted project.
+      "template": {
+        "magic_link": {
+          "subject": "Your portfolio admin code",
+          "content_path": "./supabase/templates/magic_link.html"
+        }
+      },
       // Uncomment to customize email template
       // "template": {
       //   "invite": {

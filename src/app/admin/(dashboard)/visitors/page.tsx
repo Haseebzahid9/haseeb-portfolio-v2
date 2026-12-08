@@ -1,6 +1,8 @@
+import { DownloadSimple } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DailyChart } from "@/components/admin/visitors/DailyChart";
+import { FilterPills } from "@/components/admin/FilterPills";
 import { ReportSkeleton, ReportTable } from "@/components/admin/visitors/ReportTable";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { change, dayKey, formatDuration, parseRange, presets, rangeQuery, type Range } from "@/lib/analytics/range";
@@ -64,18 +66,7 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Pro
       </p>
 
       <div className="mt-s5 flex flex-wrap items-end gap-x-s6 gap-y-s4">
-        <nav aria-label="Period" className="flex flex-wrap gap-s4 text-small">
-          {presets.map((preset) => (
-            <Link
-              key={preset.key}
-              href={`/admin/visitors?range=${preset.key}`}
-              aria-current={preset.key === range.key ? "page" : undefined}
-              className={preset.key === range.key ? "font-medium underline underline-offset-4" : "text-link"}
-            >
-              {preset.label}
-            </Link>
-          ))}
-        </nav>
+        <FilterPills label="Period" items={presets.map((preset) => ({ href: `/admin/visitors?range=${preset.key}`, label: preset.label, active: preset.key === range.key }))} />
         <form action="/admin/visitors" className="flex flex-wrap items-end gap-s3 text-small">
           <label className="flex flex-col gap-s1">
             From
@@ -104,11 +95,13 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Pro
             Show period
           </button>
         </form>
-        <p className="flex gap-s4 text-small">
-          <a href={`/api/v1/admin/analytics/export?kind=sessions&${query}`} className="text-link" download>
+        <p className="flex flex-wrap gap-s3 text-small">
+          <a href={`/api/v1/admin/analytics/export?kind=sessions&${query}`} className="inline-flex min-h-target items-center gap-s2 rounded-button border border-control bg-surface px-s4 font-medium transition-[border-color,color,transform] duration-(--dur-press) hover:border-accent hover:text-accent-strong active:scale-[0.97]" download>
+            <DownloadSimple size={16} aria-hidden="true" />
             Sessions as CSV
           </a>
-          <a href={`/api/v1/admin/analytics/export?kind=events&${query}`} className="text-link" download>
+          <a href={`/api/v1/admin/analytics/export?kind=events&${query}`} className="inline-flex min-h-target items-center gap-s2 rounded-button border border-control bg-surface px-s4 font-medium transition-[border-color,color,transform] duration-(--dur-press) hover:border-accent hover:text-accent-strong active:scale-[0.97]" download>
+            <DownloadSimple size={16} aria-hidden="true" />
             Events as CSV
           </a>
         </p>

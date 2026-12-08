@@ -9,6 +9,7 @@ import { Pulse } from "@phosphor-icons/react/dist/ssr/Pulse";
 import { Users } from "@phosphor-icons/react/dist/ssr/Users";
 import { DashboardMetric } from "@/components/admin/DashboardMetric";
 import { LiveRefresh } from "@/components/admin/LiveRefresh";
+import { CountUp, ProgressRing } from "@/components/ui/Indicators";
 import { DailyChart } from "@/components/admin/visitors/DailyChart";
 import { ReportSkeleton } from "@/components/admin/visitors/ReportTable";
 import { describeActivity } from "@/lib/activity";
@@ -28,7 +29,8 @@ import {
   resumeDownloads,
 } from "@/server/services/admin-analytics";
 import { listMessages, unreadCount } from "@/server/services/admin-messages";
-import { needsReview } from "@/server/services/admin-review";
+import { needsReview, reviewList } from "@/server/services/admin-review";
+import { readSettings } from "@/server/services/public-content";
 
 export const metadata = { title: "Dashboard" };
 export const instant = false;
@@ -60,7 +62,9 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap items-baseline justify-between gap-s4">
         <div>
           <h1 className="text-title">Dashboard</h1>
-          <p className="mt-s2 text-small text-ink-2">Your portfolio, at a glance.</p>
+          <Suspense fallback={<p className="mt-s2 text-small text-ink-2">Your portfolio, at a glance.</p>}>
+            <Greeting />
+          </Suspense>
         </div>
         <div className="flex flex-wrap items-center gap-s4">
           <p className="text-small text-ink-2">Times are in UTC. Figures refresh every 30 seconds.</p>
@@ -78,6 +82,12 @@ export default async function DashboardPage() {
         </Suspense>
       </div>
       <div className="mt-s4 grid grid-cols-1 gap-s4 xl:grid-cols-12">
+        <Block step={0} className="xl:col-span-7">
+          <Rings />
+        </Block>
+        <Block step={0} className="xl:col-span-5">
+          <QuickActions />
+        </Block>
         <Block step={0} className="xl:col-span-8">
           <Fortnight />
         </Block>
@@ -102,6 +112,72 @@ export default async function DashboardPage() {
       </div>
     </>
   );
+}
+
+/** Two shares of real content: published projects that have a picture and a summary, and items already reviewed. */
+async function Rings() {
+  const db = getDb();
+  const [published, areas] = await Promise.all([
+    db.select({ summary: projects.summary, cover: projects.coverMediaId }).from(projects).where(eq(projects.publication, "published")),
+    reviewList(db),
+  ]);
+  const complete = published.filter((p) => p.summary && p.cover).length;
+  const items = areas.flatMap((area) => area.items);
+  const reviewed = items.filter((item) => !item.needsReview).length;
+  const rings = [
+    { label: "Projects complete", value: complete, total: published.length, note: "Published, with a picture and a summary", href: "/admin/projects" },
+    { label: "Content reviewed", value: reviewed, total: items.length, note: `${items.length - reviewed} items still need review`, href: "/admin/review" },
+  ];
+  return (
+    <section aria-label="Content progress" className="grid gap-s5 sm:grid-cols-2">
+      {rings.map((ring) => (
+        <div key={ring.label} className="flex items-center gap-s4">
+          <ProgressRing value={ring.value} total={ring.total} label={ring.label} size={72} />
+          <div className="min-w-0">
+            <h2 className="text-body font-semibold">
+              <Link href={ring.href} className="hover:underline">
+                {ring.label}
+              </Link>
+            </h2>
+            <p className="tabular text-small">
+              {n(ring.value)} of {n(ring.total)}
+            </p>
+            <p className="text-label text-ink-3">{ring.note}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function QuickActions() {
+  const actions = [
+    { href: "/admin/projects", label: "Edit projects" },
+    { href: "/admin/resume", label: "Upload a CV" },
+    { href: "/admin/settings/currently", label: "Update what I am building" },
+    { href: "/admin/settings/availability", label: "Change availability" },
+  ];
+  return (
+    <section aria-labelledby="quick-heading">
+      <h2 id="quick-heading" className="text-subheading">
+        Quick actions
+      </h2>
+      <ul className="mt-s3 flex flex-wrap gap-s2">
+        {actions.map((action) => (
+          <li key={action.href}>
+            <Link href={action.href} className="inline-flex min-h-target items-center rounded-chip border border-control px-s4 text-small hover:border-accent hover:text-accent-strong">
+              {action.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function Greeting() {
+  const name = (await readSettings(getDb())).identity?.displayName;
+  return <p className="mt-s2 text-body text-ink-2">{name ? `Welcome back, ${name}.` : "Welcome back."} Here is your portfolio at a glance.</p>;
 }
 
 function MetricsSkeleton() {
@@ -142,31 +218,31 @@ async function Metrics() {
     <section aria-label="Site overview metrics" className="grid grid-cols-2 gap-s3 md:grid-cols-3 xl:grid-cols-6">
       <DashboardMetric
         label="Visitors"
-        value={n(week.current.visitors)}
+        value={<CountUp value={week.current.visitors} label="visitors" />}
         detail="Last 7 days"
         icon={<Users size={20} weight="regular" />}
       />
       <DashboardMetric
         label="Active sessions"
-        value={n(live)}
+        value={<CountUp value={live} label="active sessions" />}
         detail="Last 5 minutes"
         icon={<Pulse size={20} weight="regular" />}
       />
       <DashboardMetric
         label="Page views"
-        value={n(week.current.pageViews)}
+        value={<CountUp value={week.current.pageViews} label="page views" />}
         detail="Last 7 days"
         icon={<Eye size={20} weight="regular" />}
       />
       <DashboardMetric
         label="Project opens"
-        value={n(week.current.projectOpens)}
+        value={<CountUp value={week.current.projectOpens} label="project opens" />}
         detail="Last 7 days"
         icon={<FolderSimple size={20} weight="regular" />}
       />
       <DashboardMetric
         label="CV downloads"
-        value={n(downloads)}
+        value={<CountUp value={downloads} label="CV downloads" />}
         detail={
           <>
             Last 30 days.{" "}
@@ -179,7 +255,7 @@ async function Metrics() {
       />
       <DashboardMetric
         label="Unread messages"
-        value={n(unread)}
+        value={<CountUp value={unread} label="unread messages" />}
         detail="Waiting to be read"
         icon={<Envelope size={20} weight="regular" />}
       />

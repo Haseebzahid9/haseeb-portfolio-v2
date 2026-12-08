@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const names: Record<string, string> = { review: "Needs review", sessions: "Session" };
+const names: Record<string, string> = { review: "Needs review", sessions: "Session", account: "Account" };
 const details: Record<string, string> = { projects: "Edit project", messages: "Message", sessions: "Session" };
 
 const title = (part: string) => names[part] ?? part.charAt(0).toUpperCase() + part.slice(1).replace(/[-_]/g, " ");

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FilterPills } from "@/components/admin/FilterPills";
 import { enquiryLabels } from "@/lib/schemas/contact";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
@@ -23,23 +24,17 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <h1 className="text-title">Messages</h1>
-      <nav aria-label="Filter messages" className="mt-s5 flex gap-s4 text-small">
-        {filters.map((f) => (
-          <Link
-            key={f.value}
-            href={f.value === "all" ? "/admin/messages" : `/admin/messages?status=${f.value}`}
-            aria-current={f.value === active ? "page" : undefined}
-            className={f.value === active ? "font-medium underline underline-offset-4" : "text-link"}
-          >
-            {f.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="mt-s5">
+        <FilterPills
+          label="Filter messages"
+          items={filters.map((f) => ({ href: f.value === "all" ? "/admin/messages" : `/admin/messages?status=${f.value}`, label: f.label, active: f.value === active }))}
+        />
+      </div>
       {rows.length ? (
-        <ul className="mt-s5 max-w-3xl divide-y divide-rule border-y border-rule">
+        <ul className="mt-s5 flex max-w-3xl flex-col gap-s3">
           {rows.map((m) => (
             <li key={m.id}>
-              <Link href={`/admin/messages/${m.id}`} className="flex flex-wrap items-baseline justify-between gap-x-s5 gap-y-s1 py-s3">
+              <Link href={`/admin/messages/${m.id}`} className="flex flex-wrap items-baseline justify-between gap-x-s5 gap-y-s1 rounded-card border border-rule bg-surface p-s4 shadow-card hover:border-accent">
                 <span className={m.status === "unread" ? "font-semibold" : ""}>
                   {m.name}
                   {m.company ? `, ${m.company}` : ""}

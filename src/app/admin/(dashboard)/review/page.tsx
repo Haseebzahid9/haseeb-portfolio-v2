@@ -1,3 +1,4 @@
+import { PencilSimple } from "@phosphor-icons/react/dist/ssr/PencilSimple";
 import Link from "next/link";
 import { RowActions } from "@/components/admin/RowActions";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
@@ -31,10 +32,11 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rev
             <h2 id={`${group.area}-heading`} className="text-subheading">
               {group.label}
             </h2>
-            <ul className="mt-s3 divide-y divide-rule border-y border-rule">
+            <ul className="mt-s3 divide-y divide-rule rounded-card border border-rule bg-surface px-s4 shadow-card">
               {group.items.map((item) => (
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-s3 py-s2">
-                  <Link href={item.href} className="text-link min-w-0 wrap-break-word">
+                  <Link href={item.href} className="text-link inline-flex min-h-target min-w-0 items-center gap-s2 wrap-break-word">
+                    <PencilSimple size={16} aria-hidden="true" />
                     {item.name}
                   </Link>
                   <RowActions

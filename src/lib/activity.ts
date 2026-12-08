@@ -27,6 +27,9 @@ const labels: Record<string, string> = {
   "admin.resumes.delete": "Deleted a CV",
   "admin.settings.put": "Saved settings",
   "admin.review": "Changed a review mark",
+  "admin.account.code": "Asked for a password code",
+  "admin.account.password": "Changed the password",
+  "admin.account.avatar": "Changed the profile photo",
 };
 
 /** Reads and the upload ticket that precedes every upload are not changes. */
@@ -38,4 +41,22 @@ export function describeActivity(action: string, target: string): string {
   const [area, second] = target.split("/");
   const detail = area === "settings" ? second : action.startsWith("admin.content.") ? area : "";
   return detail ? `${label}: ${detail.replace(/[-_]/g, " ")}` : label;
+}
+
+export type ActivityKind = "signin" | "failed" | "security" | "added" | "uploaded" | "removed" | "edited";
+
+/** What sort of event this is, for its icon in the activity list. */
+export function activityKind(action: string): ActivityKind {
+  if (action === "admin.auth.login_failed") return "failed";
+  if (action.startsWith("admin.auth.")) return "signin";
+  if (action.startsWith("admin.account.")) return "security";
+  if (/delete|unpublish/.test(action)) return "removed";
+  if (/media\.(create|video)|images\.set|resumes\.create/.test(action)) return "uploaded";
+  if (/\.create/.test(action)) return "added";
+  return "edited";
+}
+
+/** The changed item's id, or the settings group, from a target such as "projects/<id>/publish". */
+export function itemIdOf(target: string): string | null {
+  return target.split("/")[1] ?? null;
 }

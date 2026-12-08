@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { sendJson } from "@/components/admin/api";
+import { FileDrop } from "@/components/admin/FileDrop";
 import { FormMessage } from "@/components/admin/FormControls";
 import { uploadFile } from "@/components/admin/MediaManager";
 import { Button } from "@/components/public/Button";
@@ -73,23 +74,22 @@ export function ImageSlot({
   }
 
   return (
-    <div className="mt-s4 flex flex-col items-start gap-s3 border-t border-rule pt-s4">
+    <div className="mt-s4 flex flex-col items-start gap-s3 rounded-card border border-rule bg-surface p-s4 shadow-card">
       <label htmlFor={inputId} className="text-label font-medium">
         {label}
       </label>
       {current ? (
         // eslint-disable-next-line @next/next/no-img-element -- Admin preview of a stored file.
-        <img src={certificate ? imageUrl(current, 640, "site") : siteImageUrl(current)} alt={`Current: ${label}`} className="max-h-32 max-w-full border border-rule" />
+        <img src={certificate ? imageUrl(current, 640, "site") : siteImageUrl(current)} alt={`Current: ${label}`} className="max-h-32 max-w-full rounded-media border border-rule" />
       ) : (
         <p className="text-small text-ink-2">{target === "portrait" ? "Using the photo that came with the site." : "None yet."}</p>
       )}
-      <input
-        id={inputId}
+      <FileDrop
         key={current ?? "none"}
-        type="file"
+        id={inputId}
         accept={target === "portrait" || certificate ? "image/jpeg,image/png,image/webp,image/avif" : "image/png,image/webp"}
-        onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-        className="max-w-full text-small"
+        hint={target === "portrait" || certificate ? "JPEG, PNG, WebP or AVIF" : "PNG or WebP"}
+        onFile={setFile}
       />
       {certificate ? (
         <div className="w-full">

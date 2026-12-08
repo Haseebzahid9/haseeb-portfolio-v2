@@ -1,9 +1,7 @@
 "use client";
 
-import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Icon } from "@/components/ui/Icon";
 import { settingsSpec } from "@/lib/admin-settings-spec";
 import type { SearchHit } from "@/lib/schemas/admin-tools";
 
@@ -22,11 +20,15 @@ const pages: SearchHit[] = [
     ["Resume", "/admin/resume"],
     ["Needs review", "/admin/review"],
     ["Settings", "/admin/settings"],
+    ["Account: photo and password", "/admin/account"],
   ].map(([label, href]) => ({ kind: "Page", label, href })),
   ...Object.entries(settingsSpec).map(([key, spec]) => ({ kind: "Setting", label: spec.title, href: `/admin/settings/${key}` })),
 ];
 
-/** Ctrl or Cmd plus K: jump to a page or find an item by name (Addendum 02 section 8). */
+const OPEN_EVENT = "admin-open-search";
+export const openSearch = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
+/** Ctrl or Cmd plus K, or the search button: jump to a page or find an item by name (Addendum 02 section 8). */
 export function CommandPalette() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -49,7 +51,11 @@ export function CommandPalette() {
       open();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_EVENT, open);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_EVENT, open);
+    };
   }, []);
 
   const wanted = query.trim().toLowerCase();
@@ -98,16 +104,6 @@ export function CommandPalette() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        aria-keyshortcuts="Control+K Meta+K"
-        className="flex min-h-target items-center gap-s3 rounded-button border border-navy-rule px-s3 text-small text-on-navy-2 hover:border-on-navy hover:text-on-navy"
-      >
-        <Icon icon={MagnifyingGlass} />
-        Search
-        <span className="ml-auto pl-s3">Ctrl K</span>
-      </button>
       <dialog
         ref={dialog}
         aria-label="Search the admin"
@@ -115,7 +111,7 @@ export function CommandPalette() {
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();
         }}
-        className="m-auto mt-s9 w-[min(36rem,calc(100vw-var(--spacing-s6)))] border border-ink bg-surface p-0 text-ink backdrop:bg-navy/60"
+        className="m-auto mt-s9 w-[min(36rem,calc(100vw-var(--spacing-s6)))] rounded-card border border-rule bg-surface p-0 text-ink backdrop:bg-navy/60"
       >
         <div className="p-s4">
           <label htmlFor="palette-query" className="text-label font-medium">

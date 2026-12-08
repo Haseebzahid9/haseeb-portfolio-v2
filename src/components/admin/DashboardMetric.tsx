@@ -7,7 +7,7 @@ export function DashboardMetric({
   icon,
 }: {
   label: string;
-  value: string;
+  value: ReactNode;
   detail: ReactNode;
   icon: ReactNode;
 }) {
@@ -24,7 +24,7 @@ export function DashboardMetric({
         </h2>
         <span
           aria-hidden="true"
-          className="flex size-s6 shrink-0 items-center justify-center rounded-admin-icon bg-accent-wash text-accent"
+          className="flex size-chip shrink-0 items-center justify-center rounded-chip bg-accent-wash text-accent-strong"
         >
           {icon}
         </span>
