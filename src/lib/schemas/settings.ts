@@ -67,6 +67,7 @@ export const socialSchema = z.object({
 });
 
 export const footerSchema = z.object({
+  heading: text(80),
   roleLine: text(160),
   locationLine: text(80),
   showNav: z.boolean(),

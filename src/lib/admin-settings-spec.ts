@@ -119,6 +119,7 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
     title: "Footer",
     intro: "The lines in the site footer.",
     fields: [
+      { name: "heading", label: "Heading", kind: "text", hint: "Shown above the email in the footer." },
       { name: "roleLine", label: "Role line", kind: "text" },
       { name: "locationLine", label: "Location line", kind: "text" },
       { name: "showNav", label: "Show navigation links", kind: "checkbox" },

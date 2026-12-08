@@ -41,7 +41,7 @@ export function ContactSection({
             </p>
           ) : null}
         </div>
-        <div className="min-w-0 self-start bg-surface p-s5 text-ink lg:col-span-6 lg:col-start-7 lg:p-s6">
+        <div className="min-w-0 self-start rounded-card bg-surface p-s5 text-ink lg:col-span-6 lg:col-start-7 lg:p-s6">
           <ContactForm email={contact?.publicEmail} replyTimeText={contact?.replyTimeText} />
         </div>
       </div>

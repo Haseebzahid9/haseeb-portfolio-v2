@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { CopyEmail } from "@/components/public/CopyEmail";
 import { SocialLinks } from "@/components/public/SocialLinks";
 import { navItems, socialLinks } from "@/lib/layout-content";
 import type { PublicSettings } from "@/lib/schemas/settings";
@@ -23,7 +24,7 @@ const legal = [
 
 /**
  * The end of every public page, on navy (Addendum 02 section 5.9, FR-120): who this is, where to go, how to reach
- * him, then the legal links and the year. No back-to-top control.
+ * him, then the legal links, the year and a way back to the top (Addendum 03 section 7).
  */
 export function SiteFooter({ settings, launcher = false }: { settings: PublicSettings; launcher?: boolean }) {
   const { footer } = settings;
@@ -33,6 +34,10 @@ export function SiteFooter({ settings, launcher = false }: { settings: PublicSet
     <footer className="display-headings mt-auto border-t border-navy-rule bg-navy text-on-navy">
       {/* The extra space keeps the guide button off the last links. */}
       <div className={`container-page flex flex-col gap-s7 pt-s8 ${launcher ? "pb-s9" : "pb-s6"}`}>
+        <div className="flex flex-col gap-s4 border-b border-navy-rule pb-s7 lg:flex-row lg:items-center lg:justify-between">
+          <h2 className="text-title">{footer?.heading ?? "Let's build something together"}</h2>
+          {settings.contact?.publicEmail ? <CopyEmail email={settings.contact.publicEmail} tone="on-navy" /> : null}
+        </div>
         <div className="grid gap-s7 md:grid-cols-12 md:gap-x-s5">
           <div className="flex flex-col gap-s2 md:col-span-5">
             <Logo variant="wordmark" tone="on-navy" name={name} size={32} />
@@ -82,6 +87,11 @@ export function SiteFooter({ settings, launcher = false }: { settings: PublicSet
               <Link href="/about#colophon" className={linkClass}>
                 How this site is built
               </Link>
+            </li>
+            <li>
+              <a href="#content" className={linkClass}>
+                Back to top
+              </a>
             </li>
           </ul>
         </div>

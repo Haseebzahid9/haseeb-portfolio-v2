@@ -41,7 +41,7 @@ export function CopyEmail({ email, tone = "default" }: { email: string; tone?: "
       </a>
       <Button variant="text" tone={tone} onClick={copy}>
         {/* vibe-ignore: Check confirms the copy action, which the check-icon rule allows */}
-        <Icon icon={state === "copied" ? Check : Copy} size="inline" />
+        <Icon icon={state === "copied" ? Check : Copy} size="inline" className={state === "copied" ? "pop" : undefined} />
         {state === "copied" ? "Copied" : "Copy email"}
       </Button>
       <p aria-live="polite" className="sr-only">

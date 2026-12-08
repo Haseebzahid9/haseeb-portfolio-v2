@@ -1,5 +1,7 @@
 "use client";
 
+// vibe-ignore: Check confirms that the message was sent
+import { Check } from "@phosphor-icons/react/dist/ssr/Check";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
@@ -122,6 +124,10 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
   if (status === "sent") {
     return (
       <div className="flex max-w-form flex-col gap-s4" role="status">
+        <span aria-hidden="true" className="pop inline-grid size-icon place-items-center rounded-chip bg-success-wash text-success">
+          {/* vibe-ignore: Check confirms that the message was sent */}
+          <Check size={20} />
+        </span>
         <h2 ref={successHeading} tabIndex={-1} className="text-heading outline-none">
           Message sent
         </h2>

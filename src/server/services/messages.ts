@@ -1,5 +1,5 @@
 import "server-only";
-import { eq } from "drizzle-orm";
+import { and, eq, lt, ne } from "drizzle-orm";
 import type { ContactInput } from "@/lib/schemas/contact";
 import type { Database } from "@/server/db/client";
 import { messages, siteSettings } from "@/server/db/schema";
@@ -31,4 +31,17 @@ export async function readNotificationEmail(db: Database): Promise<string | null
   const [row] = await db.select({ value: siteSettings.value }).from(siteSettings).where(eq(siteSettings.key, "contact"));
   const email = (row?.value as { notificationEmail?: string } | undefined)?.notificationEmail;
   return email ?? null;
+}
+
+/** Messages are kept for 18 months, unless archived or marked to keep (FR-085, and the privacy page). */
+export const MESSAGE_RETENTION_MONTHS = 18;
+
+export async function purgeOldMessages(db: Database, now = new Date()): Promise<number> {
+  const cutoff = new Date(now);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - MESSAGE_RETENTION_MONTHS);
+  const gone = await db
+    .delete(messages)
+    .where(and(lt(messages.createdAt, cutoff), ne(messages.status, "archived"), eq(messages.keep, false)))
+    .returning({ id: messages.id });
+  return gone.length;
 }
