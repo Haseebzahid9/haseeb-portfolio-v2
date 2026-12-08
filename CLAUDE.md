@@ -6,7 +6,8 @@ Personal engineering portfolio for Haseeb Raza (CS student, FAST-NUCES Lahore). 
 
 The full specification is in `docs/product-specification/`. Read the relevant section before every task and cite requirement IDs (FR-xxx, NFR-xxx, SEC-xx) in plans, commits and PRs.
 
-- **`SPEC_ADDENDUM_02_REDESIGN.md` overrides everything** (v2 design, anti-vibe-coded rules in §2, project sheet, AI guide, analytics). Then `SPEC_ADDENDUM_01_CONTENT_MAP.md` overrides the original documents (Projects naming, home sections, CV page, certificates, footer icons, everything editable in admin)
+- **`SPEC_ADDENDUM_03_VISUAL_UPGRADE.md` overrides everything** (8 Dec 2026: cards, radius, one soft shadow, colour logos, projects like the reference site, performance targets in §9). Rule 3 below still lists the Addendum 02 bans until the vibe check is updated in Prompt 3 of `docs/PROMPT_PACK_V4_VISUAL_UPGRADE.md`; where they disagree, Addendum 03 wins.
+- Then **`SPEC_ADDENDUM_02_REDESIGN.md`** (v2 design, anti-vibe-coded rules in §2, project sheet, AI guide, analytics). Then `SPEC_ADDENDUM_01_CONTENT_MAP.md` overrides the original documents (Projects naming, home sections, CV page, certificates, footer icons, everything editable in admin)
 - What to build: `SRS.md` (FR/NFR), `PRD.md` §11 (MVP scope)
 - How it looks: `UI_UX_SPECIFICATION.md` (tokens §7, sections §8, layouts §9, restrictions §16, checklist §17)
 - How it is built: `SYSTEM_ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_SPECIFICATION.md`
@@ -33,7 +34,7 @@ Follow `SYSTEM_ARCHITECTURE.md` §4.2. Key rules:
 
 1. Never invent facts about Haseeb or his projects. No made-up metrics, users, dates, results, testimonials or screenshots. Use `[TBD]` placeholders that are visibly marked.
 2. No emojis anywhere: UI, copy, alt text, code comments, commit messages.
-3. Obey the 30 anti-vibe-coded rules in `SPEC_ADDENDUM_02_REDESIGN.md` §2 (no gradients, shadows, blur, Lucide, bento grids, em dashes, hover movement, soft radius, sparkle icons; `npm run vibe-check` must pass) and the remaining restrictions in `UI_UX_SPECIFICATION.md` §16 (no gradients, glows, skill bars, fake terminals, all-caps eyebrows, middle-dot meta strings, arrows appended to links, identical rounded cards, monospace labels).
+3. Visual style follows `docs/redesign/OWNER_DECISIONS_V4.md` (Amendment 1): radius 12px cards and 8px controls, the two card shadow tokens, a 4px card lift and 1.03 image zoom on hover, browser frames around real screenshots. Where that is silent, obey the anti-vibe-coded rules in `SPEC_ADDENDUM_02_REDESIGN.md` §2 (no gradients, shadows, blur, Lucide, bento grids, em dashes, hover movement, soft radius, sparkle icons; `npm run vibe-check` must pass) and the remaining restrictions in `UI_UX_SPECIFICATION.md` §16 (no gradients, glows, skill bars, fake terminals, all-caps eyebrows, middle-dot meta strings, arrows appended to links, identical rounded cards, monospace labels).
 4. Use design tokens only. No raw hex colours or arbitrary spacing values in components.
 5. Every admin page and admin route handler calls `requireAdmin()`. Never rely on `proxy.ts` alone. Mutations also call `assertSameOrigin()`.
 6. Validate every input with Zod on the server. Parameterised queries only (Drizzle). No raw HTML from Markdown.

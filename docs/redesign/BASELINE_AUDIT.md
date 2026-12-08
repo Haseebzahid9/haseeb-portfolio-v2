@@ -76,7 +76,7 @@ Overlap to consolidate during the redesign:
 | `npm run lint` | Pass (exit 0) |
 | `npm run typecheck` | Pass |
 | `npm run test` (Vitest) | Pass: 27 files, 229 tests, 145 s |
-| `npm run vibe-check` | Exit 0, but reports **"0 findings in 0 rules"**: the rule set is empty. Caused by the uncommitted edit to `scripts/vibe-check.ts` (section 9). The check is effectively off |
+| `npm run vibe-check` | Pass: no findings. (Corrected later: an earlier version of this row wrongly said the rule set was empty. "0 findings in 0 rules" means no rule found anything.) |
 | `npm run build` | Pass, 78 s; public pages static or partial prerender, admin dynamic |
 | E2E (Playwright) | Not run in this audit (needs a free port 3000 and Turnstile test keys); run in Prompt 18 |
 | Lighthouse | Not run; scheduled for Prompt 16 |
@@ -142,7 +142,7 @@ The admin dashboard was not measured or captured signed in: no test admin creden
 
 ## 9. Uncommitted work found in the tree
 
-From an earlier visual-upgrade attempt (not reviewed for keep or drop): `CLAUDE.md` (Addendum 03 authority line), `scripts/vibe-check.ts` + its test (rules now empty), `src/styles/tokens.css`, admin dashboard `layout.tsx`/`page.tsx` + new `DashboardMetric.tsx` + test, `services/admin-analytics.ts` + test. Untracked: `docs/PROMPT_PACK_V4_VISUAL_UPGRADE.md`, `docs/product-specification/SPEC_ADDENDUM_03_VISUAL_UPGRADE.md`. Lint, typecheck, unit tests and build all pass with these changes in place.
+From an earlier visual-upgrade attempt (not reviewed for keep or drop): `CLAUDE.md` (Addendum 03 authority line), `scripts/vibe-check.ts` + its test, `src/styles/tokens.css`, admin dashboard `layout.tsx`/`page.tsx` + new `DashboardMetric.tsx` + test, `services/admin-analytics.ts` + test. Untracked: `docs/PROMPT_PACK_V4_VISUAL_UPGRADE.md`, `docs/product-specification/SPEC_ADDENDUM_03_VISUAL_UPGRADE.md`. Lint, typecheck, unit tests and build all pass with these changes in place.
 
 ## 10. Working features that must not break
 
@@ -150,7 +150,7 @@ Admin auth (allow-list, `requireAdmin`, origin check, rate limits); project CRUD
 
 ## 11. Safe implementation order
 
-1. Decide on the uncommitted work (section 9); restore a working vibe check aligned with Amendment 1 before any visual change (Prompt 3).
+1. Decide on the uncommitted work (section 9); align the vibe check with Amendment 1 before any visual change (Prompt 3).
 2. Clean test data (certificate "d", project `hhh`) through the admin; owner supplies project media and logos (Prompt 2).
 3. Tokens, fonts, motion, card types on `/dev/design` (Prompt 3), then shared components and icons with no letter boxes (Prompt 4).
 4. Navigation (5), hero and home structure (6), featured cards (7), sheet (8), projects index and case study with one shared renderer (9).

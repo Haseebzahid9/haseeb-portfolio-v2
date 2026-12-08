@@ -1,5 +1,6 @@
 /**
- * Anti "vibe-coded" check (SPEC_ADDENDUM_02_REDESIGN section 2, UI_UX_SPECIFICATION section 16).
+ * Anti "vibe-coded" check (SPEC_ADDENDUM_03_VISUAL_UPGRADE, SPEC_ADDENDUM_02_REDESIGN section 2,
+ * UI_UX_SPECIFICATION section 16).
  *
  *   npm run vibe-check                 scan src/ and the database, print findings, exit 1 if any
  *   npm run vibe-check -- --no-db      skip the database scan
@@ -79,6 +80,16 @@ const exclaimRe = /[A-Za-z0-9)"'”]!(?:\s|$)/;
 // Radius: Tailwind sizes above 2px. Token names are read from tokens.css so renaming a token cannot hide one.
 const tailwindRadiusAbove2 = new Set(["", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]);
 const roundedFullAllowed = [/Portrait/i, /GuideLauncher/i, /Launcher/i];
+const approvedAdminCardShadow = "0 1px 2px rgba(27, 43, 75, 0.06), 0 8px 24px -12px rgba(27, 43, 75, 0.18)";
+const approvedRadiusTokens = new Set(["admin-card", "admin-icon", "card", "media", "button", "chip"]);
+// Redesign v4 (Amendment 1): the card shadow and its hover step, with these exact values only.
+const approvedShadows: Record<string, string> = {
+  "admin-card": approvedAdminCardShadow,
+  card: approvedAdminCardShadow,
+  "card-hover": "0 2px 4px rgba(27, 43, 75, 0.08), 0 16px 32px -12px rgba(27, 43, 75, 0.26)",
+};
+// The only two movements allowed on hover: the 4px card lift and the 1.03 image zoom.
+const approvedHoverMotion = /(?<![\w-])(?:group-)?hover:(?:-translate-y-1|scale-\[1\.03\])(?![\w.[-])/g;
 
 type LineRule = { id: string; why: string; test: (line: string, file: string, ctx: Ctx) => string | null };
 type Ctx = { radiusTokensAbove2: Set<string> };
@@ -96,12 +107,23 @@ const styleRules: LineRule[] = [
   },
   {
     id: "shadow",
-    why: "No box-shadow, drop-shadow or text-shadow (tell 5). Depth comes from borders and background steps.",
-    test: (l) =>
-      m(/\bbox-shadow\s*:\s*(?!none\b)[^;]+/, l) ??
-      m(/(?<![\w-])(?:drop-|text-)?shadow(?!-none\b)(?:-[\w[\]./,()%#-]+)?(?=[\s"'`:;)]|$)/, l.replace(/--color-[\w-]+/g, "")) ??
-      m(/--shadow-[\w-]+\s*:/, l) ??
-      m(/\bfilter\s*:\s*drop-shadow/, l),
+    why: "Only the card shadow tokens of Amendment 1 are allowed; no other shadows or glows.",
+    test: (l, file) => {
+      let rest = l;
+      if (file.endsWith("tokens.css")) {
+        for (const [name, value] of Object.entries(approvedShadows)) rest = rest.replace(`--shadow-${name}: ${value};`, "");
+      }
+      const withoutAdminCard = rest.replace(/(?<![\w-])shadow-(?:admin-card|card-hover|card)(?=[\s"'`:;)]|$)/g, "");
+      return (
+        m(/\bbox-shadow\s*:\s*(?!none\b)[^;]+/, withoutAdminCard) ??
+        m(
+          /(?<![\w-])(?:drop-|text-)?shadow(?!-none\b)(?:-[\w[\]./,()%#-]+)?(?=[\s"'`:;)]|$)/,
+          withoutAdminCard.replace(/--color-[\w-]+/g, ""),
+        ) ??
+        m(/--shadow-[\w-]+\s*:/, withoutAdminCard) ??
+        m(/\bfilter\s*:\s*drop-shadow/, withoutAdminCard)
+      );
+    },
   },
   {
     id: "blur",
@@ -152,7 +174,7 @@ const styleRules: LineRule[] = [
   },
   {
     id: "radius",
-    why: "Radius is 0 or 2px; only the portrait and the guide launcher are round (tell 19).",
+    why: "Radius comes from the tokens (Amendment 1); rounded-full only on the portrait and the guide launcher.",
     test: (l, file, ctx) => {
       for (const hit of l.matchAll(/(?<![\w-])rounded(?:-(?:t|r|b|l|s|e|tl|tr|bl|br|ss|se|es|ee))?(?:-([\w[\]./%#-]+))?(?=[\s"'`:]|$)/g)) {
         const size = hit[1] ?? "";
@@ -160,7 +182,11 @@ const styleRules: LineRule[] = [
           if (!roundedFullAllowed.some((re) => re.test(file))) return hit[0];
           continue;
         }
-        if (tailwindRadiusAbove2.has(size) || ctx.radiusTokensAbove2.has(size)) return hit[0];
+        if (
+          tailwindRadiusAbove2.has(size) ||
+          (ctx.radiusTokensAbove2.has(size) && !approvedRadiusTokens.has(size))
+        )
+          return hit[0];
         const arbitrary = /^\[(\d+(?:\.\d+)?)(px|rem|em)?\]$/.exec(size);
         if (arbitrary) {
           const px = Number(arbitrary[1]) * (arbitrary[2] === "rem" || arbitrary[2] === "em" ? 16 : 1);
@@ -168,7 +194,13 @@ const styleRules: LineRule[] = [
         }
       }
       const css = /\bborder-radius\s*:\s*([^;]+)/.exec(l);
-      if (css && !/^\s*(?:0|0px|1px|2px|inherit|var\(--radius-(?:none|plate|control|hair)\))\s*$/.test(css[1]) && !(/50%|9999px|999px/.test(css[1]) && roundedFullAllowed.some((re) => re.test(file))))
+      if (
+        css &&
+        !/^\s*(?:0|0px|1px|2px|inherit|var\(--radius-(?:none|plate|control|hair|admin-card|admin-icon|card|media|button|chip)\))\s*$/.test(
+          css[1],
+        ) &&
+        !(/50%|9999px|999px/.test(css[1]) && roundedFullAllowed.some((re) => re.test(file)))
+      )
         return css[0];
       return null;
     },
@@ -180,8 +212,8 @@ const styleRules: LineRule[] = [
   },
   {
     id: "hover-motion",
-    why: "Hover changes colour or underline only; nothing moves on hover (tell 28).",
-    test: (l) => m(/\b(?:hover|group-hover|peer-hover):(?:-?translate|-?scale|-?rotate|-?skew|animate-)[\w[\]./%-]*/, l),
+    why: "Only the 4px card lift and the 1.03 image zoom may move on hover (Amendment 1).",
+    test: (l) => m(/\b(?:hover|group-hover|peer-hover):(?:-?translate|-?scale|-?rotate|-?skew|animate-)[\w[\]./%-]*/, l.replace(approvedHoverMotion, "")),
   },
   {
     id: "transition-all",

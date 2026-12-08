@@ -6,8 +6,8 @@ import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 /**
- * The vibe check (SPEC_ADDENDUM_02 section 2) run against small fixture projects. Characters that the check bans
- * are built from code points so this file itself stays clean.
+ * The vibe check (SPEC_ADDENDUM_03_VISUAL_UPGRADE and SPEC_ADDENDUM_02 section 2) runs against small fixture projects.
+ * Characters that the check bans are built from code points so this file itself stays clean.
  */
 const EM = String.fromCharCode(0x2014);
 const EN = String.fromCharCode(0x2013);
@@ -38,7 +38,7 @@ function run(files: Record<string, string>, extra: string[] = []) {
 
 const tokens = "@theme { --radius-control: 6px; --radius-plate: 2px; --color-on-accent: #ffffff; --color-paper: #e9eff7; }";
 
-describe("vibe check (Addendum 02 section 2)", () => {
+describe("vibe check (Addendum 03 and Addendum 02)", () => {
   it("passes a clean project", () => {
     const { status, findings } = run({
       "src/styles/tokens.css": tokens.replace("--radius-control: 6px", "--radius-control: 2px"),
@@ -55,7 +55,7 @@ describe("vibe check (Addendum 02 section 2)", () => {
       "src/b.tsx": `import { Sparkle, Check } from "@phosphor-icons/react";
 import { Camera } from "lucide-react";
 import { Inter } from "next/font/google";
-export const B = () => <div className="rounded-lg shadow-md bg-white hover:-translate-y-1 transition-all border-l-4 uppercase bg-linear-to-r"><Sparkle /><Check /></div>;`,
+export const B = () => <div className="rounded-lg shadow-md bg-white hover:-translate-y-4 transition-all border-l-4 uppercase bg-linear-to-r"><Sparkle /><Check /></div>;`,
       "src/c.tsx": `export const C = () => <div className="rounded-control rounded-[12px] blur-md">x</div>;`,
     });
     expect(status).toBe(1);
@@ -76,6 +76,47 @@ export const B = () => <div className="rounded-lg shadow-md bg-white hover:-tran
         "transition-all",
       ]),
     );
+  });
+
+  it("allows the approved Addendum 03 dashboard card radius and shadow", () => {
+    const shadow = "0 1px 2px rgba(27, 43, 75, 0.06), 0 8px 24px -12px rgba(27, 43, 75, 0.18)";
+    const { status, findings } = run({
+      "src/styles/tokens.css": [
+        "@theme {",
+        "  --radius-admin-card: 12px;",
+        "  --radius-admin-icon: 8px;",
+        `  --shadow-admin-card: ${shadow};`,
+        "}",
+      ].join("\n"),
+      "src/components/admin/DashboardMetric.tsx": `export const Metric = () => <article className="rounded-admin-card shadow-admin-card"><span className="rounded-admin-icon" /></article>;`,
+    });
+    const unapproved = run({
+      "src/styles/tokens.css": `@theme { --shadow-admin-card: ${shadow.replace("0 1px 2px", "0 2px 4px")}; }`,
+    });
+
+    expect(findings).toEqual([]);
+    expect(status).toBe(0);
+    expect(unapproved.rules).toContain("shadow");
+  });
+
+  it("allows the Amendment 1 card shape, shadow tokens, lift and zoom, and nothing close to them", () => {
+    const card = "0 1px 2px rgba(27, 43, 75, 0.06), 0 8px 24px -12px rgba(27, 43, 75, 0.18)";
+    const hover = "0 2px 4px rgba(27, 43, 75, 0.08), 0 16px 32px -12px rgba(27, 43, 75, 0.26)";
+    const css = [
+      "@theme {",
+      "  --radius-card: 12px;",
+      "  --radius-chip: 999px;",
+      `  --shadow-card: ${card};`,
+      `  --shadow-card-hover: ${hover};`,
+      "}",
+    ].join("\n");
+    const good = run({
+      "src/styles/tokens.css": css,
+      "src/Card.tsx": `export const C = () => <div className="group rounded-card shadow-card motion-safe:hover:-translate-y-1 hover:after:shadow-card-hover"><span className="rounded-chip motion-safe:group-hover:scale-[1.03]" /></div>;`,
+    });
+    const bad = run({ "src/Card.tsx": `export const C = () => <div className="hover:-translate-y-2 group-hover:scale-110 shadow-card-big">x</div>;` });
+    expect(good.findings).toEqual([]);
+    expect(bad.rules).toEqual(["hover-motion", "shadow"]);
   });
 
   it("allows rounded-full only on the portrait and the launcher", () => {

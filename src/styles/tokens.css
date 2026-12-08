@@ -61,6 +61,62 @@
   --container-page: 1240px;
   --container-reading: 680px;
   --container-form: 560px;
+  --size-admin-login-panel-min: 42rem;
+  --size-admin-login-portrait: 180px;
+  --size-admin-login-portrait-tablet: 160px;
+  --size-admin-login-portrait-compact: 140px;
+  --radius-admin-login-portrait: 22px;
+  --radius-admin-login-portrait-inner: 19px;
+  --size-admin-login-portrait-float-offset: -4px;
+  --size-admin-login-brand-logo: 44px;
+  --size-admin-login-brand-mark: 28px;
+  --text-admin-login-brand: 20px;
+  --text-admin-login-brand--line-height: 1.4;
+  --size-admin-login-particle: 8px;
+  --size-admin-login-float-offset: -10px;
+  --spacing-admin-login-field-start: 52px;
+  --border-admin-login-frame: 2px;
+  --radius-admin-login-pill: 999px;
+  --color-admin-login-particle: rgba(185, 199, 220, 0.42);
+  --color-admin-login-particle-fill: rgba(108, 195, 219, 0.22);
+  --color-admin-login-logo-surface: rgba(255, 255, 255, 0.08);
+  --color-admin-login-logo-rule: rgba(255, 255, 255, 0.16);
+  /* vibe-ignore: owner-approved login-only gradient treatments. */
+  --gradient-admin-login-brand: linear-gradient(135deg, var(--color-navy) 0%, var(--color-ink) 100%);
+  /* vibe-ignore: owner-approved login-only animated portrait border. */
+  --gradient-admin-login-border: conic-gradient(
+    from 180deg,
+    var(--color-teal-on-navy),
+    var(--color-accent),
+    var(--color-accent-wash),
+    var(--color-teal-on-navy)
+  );
+  /* vibe-ignore: owner-approved login-only gradient button. */
+  --gradient-admin-login-button: linear-gradient(
+    110deg,
+    var(--color-accent-strong) 0%,
+    var(--color-accent) 52%,
+    var(--color-accent-strong) 100%
+  );
+  /* vibe-ignore: owner-approved login-only gradient button sheen. */
+  --gradient-admin-login-sheen: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 35%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.02) 65%,
+    transparent 100%
+  );
+  /* vibe-ignore: owner-approved login-only blue lighting. */
+  --gradient-admin-login-light: radial-gradient(circle at 22% 25%, rgba(108, 195, 219, 0.16), transparent 44%);
+  /* vibe-ignore: owner-approved login-only soft focus and portrait glow. */
+  --shadow-admin-login-focus: 0 0 0 4px rgba(31, 111, 139, 0.16);
+  /* vibe-ignore: owner-approved login-only button glow. */
+  --shadow-admin-login-button: 0 10px 24px -12px rgba(31, 111, 139, 0.55);
+  /* vibe-ignore: owner-approved login-only portrait glow. */
+  --shadow-admin-login-portrait: 0 6px 24px rgba(108, 195, 219, 0.28);
+  /* vibe-ignore: owner-approved login-only logo glow. */
+  --shadow-admin-login-logo: 0 0 18px rgba(108, 195, 219, 0.2);
   /* Hero portrait drawing: the circle is three quarters of the width, so 340 px and 220 px (Addendum 02 5.3). */
   --container-portrait: 453px;
   --container-portrait-sm: 293px;
@@ -91,6 +147,9 @@
   --text-small: 15px;
   --text-small--line-height: 1.45;
   --text-small--letter-spacing: 0.002em;
+  --text-metric: clamp(22px, 1.7vw, 28px);
+  --text-metric--line-height: 1.05;
+  --text-metric--font-weight: 600;
   --text-label: 14px;
   --text-label--line-height: 1.35;
   --text-label--letter-spacing: 0.01em;
@@ -111,17 +170,36 @@
   --shiki-token-punctuation: var(--color-ink-2);
   --shiki-token-link: var(--color-accent);
 
-  /* Radius (Addendum 02 section 2, row 9). Three values only: square for images, plates, panels and sections,
-     2 px for buttons, inputs and tags, and full for the portrait and the guide launcher (rounded-full). */
+  /* Legacy radius tokens remain for surfaces outside this dashboard change. */
   --radius-plate: 0px;
   --radius-control: 2px;
 
-  /* No shadows anywhere (Addendum 02 section 2, row 3). Surfaces are separated by borders and background steps. */
+  /* Dashboard cards use the single elevation treatment allowed by Addendum 03. */
+  --radius-admin-card: 12px;
+  --radius-admin-icon: 8px;
+  --shadow-admin-card: 0 1px 2px rgba(27, 43, 75, 0.06), 0 8px 24px -12px rgba(27, 43, 75, 0.18);
 
   /* Display face: the chosen serif for statements and titles. Body stays Schibsted Grotesk. */
   --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 
+  /* Redesign v4 shape and depth (Amendment 1, Addendum 03 section 2). */
+  --radius-card: 12px;
+  --radius-media: 8px;
+  --radius-button: 8px;
+  --radius-chip: 999px;
+  --shadow-card: 0 1px 2px rgba(27, 43, 75, 0.06), 0 8px 24px -12px rgba(27, 43, 75, 0.18);
+  --shadow-card-hover: 0 2px 4px rgba(27, 43, 75, 0.08), 0 16px 32px -12px rgba(27, 43, 75, 0.26);
+
+  /* Status pills (Addendum 03 section 3). Always a dot plus the word. */
+  --color-success-wash: #ddefe5;
+  --color-note-wash: #f6e8d5;
+
+  /* Layout v4: 12 columns, section padding and the icon circle. */
+  --spacing-section: clamp(64px, 8vw, 96px);
+  --spacing-icon: 40px;
+
   /* Motion (12). */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -133,5 +211,14 @@
   --dur-4: 320ms;
   --dur-hero: 360ms;
   --dur-hero-stagger: 60ms;
+  /* Motion v4 (docs/redesign/RESEARCH_DECISIONS.md). */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 420ms;
+  --dur-press: 160ms;
+  --dur-hover: 200ms;
+  --dur-reveal: 320ms;
+  --dur-glide: 300ms;
+  --dur-count: 900ms;
   color-scheme: light;
 }
