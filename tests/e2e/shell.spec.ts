@@ -83,7 +83,7 @@ test("home first viewport shows the header on a 360x740 phone", async ({ page })
 });
 
 test.describe("header indicator and footer (FR-111, FR-120)", () => {
-  test("the underline marks Home on the home page and the route on other pages", async ({ page }) => {
+  test("the outline marks Home on the home page and the route on other pages", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
@@ -95,7 +95,7 @@ test.describe("header indicator and footer (FR-111, FR-120)", () => {
     await expect(nav.locator("a[aria-current]")).toHaveCount(1);
   });
 
-  test("the indicator never moves on hover", async ({ page }) => {
+  test("the outline never moves on hover", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
@@ -125,4 +125,15 @@ test.describe("header indicator and footer (FR-111, FR-120)", () => {
     await page.setViewportSize({ width: 900, height: 800 });
     await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   });
+});
+
+test("opening the mobile menu does not scroll the page (FR-012)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/privacy");
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+  const before = await page.evaluate(() => window.scrollY);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });

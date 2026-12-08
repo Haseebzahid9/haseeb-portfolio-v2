@@ -3,23 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
-import { List } from "@phosphor-icons/react/dist/ssr/List";
-import { X } from "@phosphor-icons/react/dist/ssr/X";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/public/Button";
+import { ease, motionV4 } from "@/components/motion/timing";
 import { cn } from "@/lib/cn";
 import type { NavItem } from "@/lib/layout-content";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 
-const HIDE_AFTER = 64; // px scrolled before the header hides on small screens (UI_UX 8.1)
-const SCROLLED_AT = 8; // px scrolled before the bottom rule appears
+const SCROLLED_AT = 8; // px scrolled before the bottom line appears
 
 /** Between 768 and 1023 px these move into the "More" menu (Addendum 01 section 2). */
 const inMore = (item: NavItem) => item.key === "experience" || item.key === "certificates";
 
-// The current item is marked by colour and aria-current; the moving indicator draws the underline.
-const linkClass = "inline-flex min-h-target items-center text-small text-ink-2 hover:text-ink aria-[current]:text-ink";
+// The current item is marked three ways: aria-current, weight and the outline. The hidden bold copy of the label
+// (data-label) keeps the width steady, so nothing shifts when the weight changes.
+const linkClass =
+  "relative inline-flex min-h-target flex-col items-center justify-center text-small text-on-navy-2 transition-colors duration-(--dur-fast) hover:text-on-navy aria-[current]:font-semibold aria-[current]:text-on-navy after:invisible after:block after:h-0 after:overflow-hidden after:font-semibold after:content-[attr(data-label)]";
 
 /** Home sections that have a navigation item. Sections without one (education, technologies) mark nothing. */
 const sectionNav: Record<string, string> = {
@@ -60,39 +61,6 @@ function useSectionInView(pathname: string) {
   return pathname === "/" ? active : null;
 }
 
-type Mark = { x: number; y: number; width: number };
-
-/**
- * One underline that slides between the items of a nav (no hover movement; it follows the current page or section).
- * It moves with transform and fades with opacity only. Measured after layout and again when the nav or fonts resize.
- */
-function useIndicator(nav: React.RefObject<HTMLElement | null>, key: string) {
-  const [mark, setMark] = useState<Mark | null>(null);
-  const [settled, setSettled] = useState(false);
-  useLayoutEffect(() => {
-    const root = nav.current;
-    if (!root) return;
-    const measure = () => {
-      const target = root.querySelector<HTMLElement>("a[data-nav][aria-current]");
-      if (!target || !target.offsetWidth) return setMark(null);
-      setMark({ x: target.offsetLeft, y: target.offsetTop + target.offsetHeight - 2, width: target.offsetWidth });
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(root);
-    void document.fonts?.ready.then(measure);
-    return () => observer.disconnect();
-  }, [nav, key]);
-  // The first placement jumps; later ones slide.
-  useEffect(() => {
-    if (mark && !settled) {
-      const frame = requestAnimationFrame(() => setSettled(true));
-      return () => cancelAnimationFrame(frame);
-    }
-  }, [mark, settled]);
-  return { mark, settled };
-}
-
 function MoreMenu({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -129,7 +97,7 @@ function MoreMenu({ children }: { children: ReactNode }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-target items-center gap-s1 text-small text-ink-2 hover:text-ink"
+        className="inline-flex min-h-target items-center gap-s1 px-s3 text-small text-on-navy-2 transition-colors duration-(--dur-fast) hover:text-on-navy"
       >
         More
         <Icon icon={CaretDown} size="inline" />
@@ -137,7 +105,7 @@ function MoreMenu({ children }: { children: ReactNode }) {
       <div
         hidden={!open}
         onClick={() => setOpen(false)}
-        className="absolute top-full right-0 flex min-w-full flex-col gap-s4 border border-rule bg-surface p-s4 whitespace-nowrap [&[hidden]]:hidden"
+        className="absolute top-full right-0 flex min-w-full flex-col gap-s4 rounded-card border border-navy-rule bg-navy p-s4 whitespace-nowrap [&[hidden]]:hidden"
       >
         {children}
       </div>
@@ -157,24 +125,12 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const section = useSectionInView(pathname);
-  const navRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
 
-  // Sticky header: rule after 8 px; on small screens it hides on scroll down and returns on scroll up.
-  // It never hides while focus is inside it, and stays visible with reduced motion.
+  // Always visible (owner decision 6). A faint line appears after a little scrolling.
   useEffect(() => {
-    let last = window.scrollY;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > SCROLLED_AT);
-      const focusInside = headerRef.current?.contains(document.activeElement) ?? false;
-      if (reduced.matches || focusInside || y <= HIDE_AFTER) setHidden(false);
-      else if (y > last) setHidden(true);
-      else if (y < last) setHidden(false);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > SCROLLED_AT);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -207,16 +163,25 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
     if (item.href.startsWith("/#")) return undefined;
     return pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined;
   };
-  const { mark, settled } = useIndicator(navRef, `${pathname}|${section}|${items.length}`);
   // The resume download is a file, and "/resume" is a page, so every item is an ordinary link.
-  const link = (item: NavItem, className?: string, inline = true) => (
+  const link = (item: NavItem, inline = true, className?: string) => (
     <Link
       key={item.key}
       href={item.href}
-      className={cn(linkClass, className)}
+      className={cn(linkClass, inline && "px-s3 xl:px-s4", className)}
       aria-current={current(item)}
-      {...(inline ? { "data-nav": "" } : {})}
+      data-label={item.label}
     >
+      {inline && current(item) ? (
+        // The one outline of the navigation: it glides to the new item (300 ms).
+        <motion.span
+          aria-hidden="true"
+          layoutId="nav-outline"
+          className="pointer-events-none absolute inset-x-0 inset-y-s1 border border-teal-on-navy"
+          style={{ borderRadius: "50%" }}
+          transition={{ duration: reduce ? 0 : motionV4.glide, ease: ease.inOut }}
+        />
+      ) : null}
       {item.label}
     </Link>
   );
@@ -229,41 +194,39 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-40 transition-transform duration-(--dur-3) ease-out",
-        scrolled ? "border-b border-rule bg-paper" : "border-b border-transparent bg-paper",
-        hidden && "max-md:-translate-y-full",
+        "sticky top-0 z-40 border-b bg-navy text-on-navy [&_:focus-visible]:outline-teal-on-navy",
+        scrolled ? "border-on-navy-2/20" : "border-transparent",
       )}
     >
-      <div className="container-page flex h-header items-center justify-between gap-s4 md:h-header-md">
+      <div className="container-page flex h-header items-center justify-between gap-s4">
         <Link href="/" aria-label={`${name}, home`}>
-          <Logo variant="wordmark" name={name} size={28} />
+          <Logo variant="wordmark" tone="on-navy" name={name} size={28} draw />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-s5 md:flex xl:gap-s6">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute top-0 left-0 h-0.5 w-px origin-left bg-ink",
-              settled && "transition-[transform,opacity] duration-(--dur-3) ease-out",
-              mark ? "opacity-100" : "opacity-0",
-            )}
-            style={mark ? { transform: `translate(${mark.x}px, ${mark.y}px) scaleX(${mark.width})` } : undefined}
-          />
-          {others.map((item) => link(item, inMore(item) ? "max-lg:hidden" : undefined))}
-          {more.length ? <MoreMenu>{more.map((item) => link(item, undefined, false))}</MoreMenu> : null}
+        {/* layoutRoot: the header is sticky, so the outline is measured against the nav, not the page. */}
+        <motion.nav layoutRoot aria-label="Main" className="relative hidden items-center md:flex">
+          {others.map((item) => link(item, true, inMore(item) ? "max-lg:hidden" : undefined))}
+          {more.length ? <MoreMenu>{more.map((item) => link(item, false))}</MoreMenu> : null}
           {contact ? (
-            <Button variant="outline" href={contact.href} aria-current={current(contact)}>
+            <Link
+              href={contact.href}
+              aria-current={current(contact)}
+              className="ml-s3 inline-flex min-h-target-fine items-center rounded-chip border border-teal-on-navy px-s5 text-small font-medium text-teal-on-navy transition-[background-color,color,transform] duration-(--dur-fast) hover:bg-teal-on-navy hover:text-navy active:scale-[0.97] aria-[current]:bg-teal-on-navy aria-[current]:text-navy pointer-coarse:min-h-target"
+            >
               {contact.label}
-            </Button>
+            </Link>
           ) : null}
-        </nav>
+        </motion.nav>
 
         <button
           type="button"
           onClick={openMenu}
-          className="inline-flex min-h-target items-center gap-s2 rounded-button px-s2 text-small font-medium text-ink md:hidden"
+          className="inline-flex min-h-target items-center gap-s2 rounded-button px-s2 text-small font-medium text-on-navy md:hidden"
         >
-          <Icon icon={List} />
+          <span aria-hidden="true" className="menu-bars">
+            <span />
+            <span />
+          </span>
           Menu
         </button>
       </div>
@@ -273,39 +236,43 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
         ref={dialogRef}
         aria-label="Menu"
         onClose={onMenuClosed}
-        className="display-headings fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-paper p-0 text-ink backdrop:bg-transparent"
+        className="menu-sheet display-headings fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-navy p-0 text-on-navy backdrop:bg-transparent [&_:focus-visible]:outline-teal-on-navy"
       >
         <div className="container-page flex min-h-full flex-col">
           <div className="flex h-header shrink-0 items-center justify-between">
-            <Logo variant="wordmark" name={name} size={28} />
+            <Logo variant="wordmark" tone="on-navy" name={name} size={28} />
             <button
               type="button"
               onClick={closeMenu}
               className="inline-flex min-h-target items-center gap-s2 rounded-button px-s2 text-small font-medium"
             >
-              <Icon icon={X} />
+              <span aria-hidden="true" className="menu-bars menu-bars-close">
+                <span />
+                <span />
+              </span>
               Close
             </button>
           </div>
-          <nav aria-label="Menu" className="mt-s6 flex flex-col items-start gap-s2 border-t border-rule pt-s5">
-            {others.map((item) => (
+          <nav aria-label="Menu" className="mt-s6 flex flex-col items-start gap-s2 border-t border-navy-rule pt-s5">
+            {others.map((item, index) => (
               <Link
+                style={{ "--item": index } as React.CSSProperties}
                 key={item.key}
                 href={item.href}
                 onClick={closeMenu}
                 aria-current={current(item)}
-                className="inline-flex min-h-target items-center text-title text-ink aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-8"
+                className="menu-item inline-flex min-h-target items-center text-title text-on-navy aria-[current]:text-teal-on-navy aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-8"
               >
                 {item.label}
               </Link>
             ))}
             {contact ? (
-              <Button href={contact.href} onClick={closeMenu} className="mt-s4">
+              <Button href={contact.href} tone="on-navy" onClick={closeMenu} className="mt-s4">
                 {contact.label}
               </Button>
             ) : null}
           </nav>
-          <div className="mt-auto border-t border-rule pt-s5 pb-s6" onClick={closeMenu}>
+          <div className="mt-auto border-t border-navy-rule pt-s5 pb-s6" onClick={closeMenu}>
             {menuFooter}
           </div>
         </div>

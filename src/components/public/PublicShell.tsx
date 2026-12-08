@@ -18,7 +18,7 @@ export async function PublicShell({ children }: { children: ReactNode }) {
   const header = {
     name: settings.identity?.displayName ?? site.name,
     items: navItems(settings),
-    menuFooter: <SocialLinks items={socialLinks(settings)} cv />,
+    menuFooter: <SocialLinks items={socialLinks(settings)} tone="on-navy" cv />,
   };
   return (
     <>
