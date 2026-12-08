@@ -33,8 +33,8 @@ export function CopyEmail({ email, tone = "default" }: { email: string; tone?: "
     <div className="flex flex-wrap items-center gap-x-s4 gap-y-s2">
       <a ref={address} href={`mailto:${email}`} className={
           tone === "on-navy"
-            ? "min-w-0 text-subheading text-teal-on-navy underline underline-offset-4 wrap-anywhere hover:text-on-navy"
-            : "text-link min-w-0 text-subheading wrap-anywhere"
+            ? "inline-flex min-h-target min-w-0 items-center text-subheading text-teal-on-navy underline underline-offset-4 wrap-anywhere hover:text-on-navy"
+            : "text-link inline-flex min-h-target min-w-0 items-center text-subheading wrap-anywhere"
         }
       >
         {email}

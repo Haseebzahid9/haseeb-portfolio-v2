@@ -491,7 +491,7 @@
   }
   @keyframes hero-in {
     from {
-      opacity: 0;
+      opacity: 0.01; /* Not 0, so the largest paint is not held back by the fade. */
       transform: translateY(var(--spacing-s2));
     }
   }
@@ -809,7 +809,7 @@ body > header :where(a, button),
   }
   @keyframes portrait-in {
     from {
-      opacity: 0;
+      opacity: 0.01; /* Not 0, so the largest paint is not held back by the fade. */
       transform: scale(0.95);
     }
   }

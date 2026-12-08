@@ -79,7 +79,7 @@ export default async function ProjectsPage() {
                 </p>
                 {project.repoUrl ? (
                   <p className="text-small lg:col-span-2">
-                    <TextLink href={project.repoUrl} external>
+                    <TextLink href={project.repoUrl} external className="inline-flex min-h-target items-center">
                       Repository<span className="sr-only">: {project.title}</span>
                     </TextLink>
                   </p>

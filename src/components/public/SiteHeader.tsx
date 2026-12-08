@@ -199,7 +199,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
       )}
     >
       <div className="container-page flex h-header items-center justify-between gap-s4">
-        <Link href="/" aria-label={`${name}, home`}>
+        <Link href="/" aria-label={`${name}, home`} className="inline-flex min-h-target items-center">
           <Logo variant="wordmark" tone="on-navy" name={name} size={28} draw />
         </Link>
 
