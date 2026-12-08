@@ -857,3 +857,44 @@ body > header :where(a, button),
     }
   }
 }
+
+/* The PDF text layer sits invisibly over the drawing, so words can be selected and found. */
+.textLayer {
+  text-align: initial;
+}
+.textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  font-size: calc(var(--total-scale-factor) * var(--font-height, 10px));
+}
+
+/* Printing from the resume viewer prints the pages only. */
+@media print {
+  body:has(.resume-pages) * {
+    visibility: hidden;
+  }
+  body:has(.resume-pages) .resume-pages,
+  body:has(.resume-pages) .resume-pages * {
+    visibility: visible;
+  }
+  body:has(.resume-pages) .resume-pages {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0;
+    gap: 0;
+  }
+  body:has(.resume-pages) [aria-label="Resume pages"] {
+    height: auto;
+    overflow: visible;
+  }
+  .resume-pages [data-page] {
+    width: 100% !important;
+    height: auto !important;
+    border: 0;
+    break-after: page;
+  }
+}

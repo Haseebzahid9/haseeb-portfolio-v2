@@ -31,19 +31,15 @@ async function Resume() {
   }
   const month = (resume?.uploadedAt ?? new Date()).toISOString().slice(0, 7);
   return (
-    <div className="container-page pt-s7 pb-s8 md:pt-s9 lg:pb-s9">
-      <h1 className="text-title">Resume</h1>
-      {resume ? <p className="mt-s3 text-body text-ink-2">Last updated {monthRange(month, null, false)}</p> : null}
-      <p className="mt-s5 flex flex-wrap gap-s3">
-        <Button href="/resume/download">Download PDF</Button>
-        <Button variant="outline" href={url} target="_blank" rel="noopener noreferrer">
-          Open in new tab
-        </Button>
-      </p>
-      <a href="/resume/download" className="sr-only focus:not-sr-only">
-        Download the resume as PDF
-      </a>
-      <div className="mt-s7">
+    <div className="container-page pt-s7 pb-s8 md:pt-s8">
+      <div className="text-center">
+        <h1 className="text-title">Resume</h1>
+        {resume ? <p className="mt-s2 text-body text-ink-2">Last updated {monthRange(month, null, false)}</p> : null}
+        <a href="/resume/download" className="sr-only focus:not-sr-only">
+          Download the resume as PDF
+        </a>
+      </div>
+      <div className="mt-s6">
         <ResumeViewer url={url} />
       </div>
     </div>
@@ -56,7 +52,7 @@ export default function ResumePage() {
       fallback={
         <div className="container-page pt-s7 pb-s8 md:pt-s9" aria-busy="true">
           <h1 className="text-title">Resume</h1>
-          <Skeleton className="mt-s7 aspect-[1/1.414] w-full max-w-reading" />
+          <Skeleton className="mx-auto mt-s6 h-[75dvh] w-full max-w-viewer" />
         </div>
       }
     >

@@ -11,11 +11,11 @@ import { ExperienceList } from "@/components/public/ExperienceList";
 import { Hero } from "@/components/public/Hero";
 import { JsonLd } from "@/components/public/JsonLd";
 import { FeaturedProject } from "@/components/public/FeaturedProject";
+import { ResumePreview } from "@/components/public/ResumePreview";
 import { Section } from "@/components/public/Section";
 import { SectionRail } from "@/components/public/SectionRail";
 import { TechMarquee } from "@/components/public/TechMarquee";
 import { ResumeCard } from "@/components/ui/Cards";
-import { FileText } from "@phosphor-icons/react/dist/ssr/FileText";
 import { monthRange } from "@/lib/format";
 import { techSourceFor } from "@/lib/tech-icons";
 import { Tbd } from "@/components/public/Tbd";
@@ -169,11 +169,7 @@ export default async function HomePage() {
           <Reveal>
             <ResumeCard
               updated={`Last updated ${monthRange(resumeMonth, null, false)}`}
-              preview={
-                <div aria-hidden="true" className="grid aspect-[3/4] place-items-center text-accent-strong">
-                  <FileText size={64} />
-                </div>
-              }
+              preview={<ResumePreview />}
               actions={
                 <>
                   <Button href="/resume">View</Button>
