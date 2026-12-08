@@ -269,3 +269,16 @@ test.describe("login page", () => {
     await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
   });
 });
+
+test("changing and deleting admin data needs a signed-in owner (SEC-02)", async ({ request }) => {
+  const id = "00000000-0000-4000-8000-000000000000";
+  const attempts = [
+    request.put("/api/v1/admin/projects/featured", { data: { ids: [] } }),
+    request.post("/api/v1/admin/preview", { data: { markdown: "text" } }),
+    request.delete(`/api/v1/admin/projects/${id}`, { data: { confirmTitle: "x" } }),
+    request.delete(`/api/v1/admin/messages/${id}`),
+    request.delete("/api/v1/admin/account/avatar"),
+    request.post("/api/v1/admin/account/password", { data: {} }),
+  ];
+  for (const response of await Promise.all(attempts)) expect(response.status()).toBe(401);
+});

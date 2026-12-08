@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { FilterPills } from "@/components/admin/FilterPills";
-import { enquiryLabels } from "@/lib/schemas/contact";
+import { MessageList } from "@/components/admin/MessageList";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
 import { listMessages, type MessageStatusFilter } from "@/server/services/admin-messages";
@@ -30,27 +29,9 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
           items={filters.map((f) => ({ href: f.value === "all" ? "/admin/messages" : `/admin/messages?status=${f.value}`, label: f.label, active: f.value === active }))}
         />
       </div>
-      {rows.length ? (
-        <ul className="mt-s5 flex max-w-3xl flex-col gap-s3">
-          {rows.map((m) => (
-            <li key={m.id}>
-              <Link href={`/admin/messages/${m.id}`} className="flex flex-wrap items-baseline justify-between gap-x-s5 gap-y-s1 rounded-card border border-rule bg-surface p-s4 shadow-card hover:border-accent">
-                <span className={m.status === "unread" ? "font-semibold" : ""}>
-                  {m.name}
-                  {m.company ? `, ${m.company}` : ""}
-                </span>
-                <span className="text-small text-ink-2">
-                  {m.enquiryType ? `${enquiryLabels[m.enquiryType]}. ` : ""}
-                  {m.createdAt.toISOString().slice(0, 10)}
-                  {m.status === "unread" ? ". Unread" : m.status === "archived" ? ". Archived" : ""}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-s5 text-body text-ink-2">No messages here.</p>
-      )}
+      <div className="mt-s5 max-w-3xl">
+        <MessageList rows={rows} />
+      </div>
     </>
   );
 }

@@ -34,7 +34,7 @@ export async function setFeaturedProjects(db: Database, ids: string[]): Promise<
   });
 }
 
-/** Rows for the admin project list (FR-059): every state, newest edit first. */
+/** Rows for the admin project list (FR-059): every state, with what each page still lacks. */
 export async function listAdminProjects(db: Database) {
   return db
     .select({
@@ -44,7 +44,14 @@ export async function listAdminProjects(db: Database) {
       summary: projects.summary,
       publication: projects.publication,
       isFeatured: projects.isFeatured,
+      featuredOrder: projects.featuredOrder,
+      needsReview: projects.needsReview,
       updatedAt: projects.updatedAt,
+      // One each for a summary, a visible section, a cover and a demo or screenshot.
+      parts: sql<number>`(case when coalesce(trim(${projects.summary}), '') <> '' then 1 else 0 end)
+        + (case when exists (select 1 from project_sections s where s.project_id = projects.id and s.is_visible) then 1 else 0 end)
+        + (case when ${projects.coverMediaId} is not null then 1 else 0 end)
+        + (case when exists (select 1 from project_media m where m.project_id = projects.id and m.kind in ('demo_video', 'fullpage_screenshot')) then 1 else 0 end)`.mapWith(Number),
     })
     .from(projects)
     .orderBy(asc(projects.sortOrder), desc(projects.updatedAt));

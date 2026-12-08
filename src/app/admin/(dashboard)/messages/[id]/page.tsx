@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { MessageList } from "@/components/admin/MessageList";
 import { RowActions } from "@/components/admin/RowActions";
 import { SpecBlock } from "@/components/public/SpecBlock";
 import { enquiryLabels } from "@/lib/schemas/contact";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
 import { NotFoundError } from "@/server/errors";
-import { readMessage } from "@/server/services/admin-messages";
+import { listMessages, readMessage } from "@/server/services/admin-messages";
 
 export const metadata = { title: "Message" };
 export const instant = false;
@@ -22,8 +23,14 @@ export default async function MessagePage({ params }: { params: Promise<{ id: st
     throw error;
   });
   const url = `/api/v1/admin/messages/${message.id}`;
+  const rows = await listMessages(getDb(), "all");
   return (
-    <>
+    <div className="grid items-start gap-s6 xl:grid-cols-12">
+      {/* On wide screens the inbox stays beside the open message. */}
+      <div className="hidden xl:col-span-5 xl:block">
+        <MessageList rows={rows} open={message.id} />
+      </div>
+      <article className="min-w-0 rounded-card border border-rule bg-surface p-s5 shadow-card xl:col-span-7">
       <p className="text-small">
         <Link href="/admin/messages" className="text-link">
           Messages
@@ -53,6 +60,7 @@ export default async function MessagePage({ params }: { params: Promise<{ id: st
           ]}
         />
       </div>
-    </>
+      </article>
+    </div>
   );
 }

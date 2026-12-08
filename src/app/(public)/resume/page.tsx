@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Button } from "@/components/public/Button";
 import { ResumeViewer } from "@/components/public/ResumeViewer";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { monthRange } from "@/lib/format";

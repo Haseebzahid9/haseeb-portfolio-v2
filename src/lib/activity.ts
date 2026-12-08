@@ -22,6 +22,8 @@ const labels: Record<string, string> = {
   "admin.projects.publish": "Published a project",
   "admin.projects.unpublish": "Unpublished a project",
   "admin.projects.delete": "Deleted a project",
+  "admin.projects.featured": "Changed the home page projects",
+  "admin.preview": "Previewed a section",
   "admin.resumes.create": "Uploaded a CV",
   "admin.resumes.current": "Changed the current CV",
   "admin.resumes.delete": "Deleted a CV",

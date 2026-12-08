@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { sendJson, useUnsavedGuard } from "@/components/admin/api";
 import { CheckboxField, FormMessage, SelectField } from "@/components/admin/FormControls";
+import { EditorTabs, type Tab } from "@/components/admin/EditorTabs";
 import { MediaManager, type AdminMedia } from "@/components/admin/MediaManager";
+import { SectionPreview } from "@/components/admin/SectionPreview";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
 import { categoryLabels } from "@/lib/projects";
@@ -156,8 +158,27 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
     router.refresh();
   }
 
+  const [tab, setTab] = useState<Tab>("Details");
+  const checks = [
+    { label: "A summary", done: Boolean(d.summary.trim()) },
+    { label: "A visible section", done: sections.some((s) => s.isVisible && s.bodyMd.trim()) },
+    { label: "A cover image", done: Boolean(project.coverMediaId) },
+  ];
+
   return (
-    <div className="flex max-w-form flex-col gap-s8">
+    <div className="flex max-w-form flex-col gap-s5">
+      <ul aria-label="Needed before publishing" className="flex flex-wrap gap-s2">
+        {checks.map((check) => (
+          <li key={check.label} className={`inline-flex items-center gap-s2 rounded-chip px-s3 py-s1 text-label ${check.done ? "bg-success-wash text-success" : "bg-note-wash text-note"}`}>
+            <span aria-hidden="true" className="size-s2 rounded-chip bg-current" />
+            {check.label}
+            <span className="sr-only">{check.done ? " is there" : " is missing"}</span>
+            {check.done ? null : <span aria-hidden="true">missing</span>}
+          </li>
+        ))}
+      </ul>
+      <EditorTabs active={tab} onChange={setTab} />
+      <div hidden={tab !== "Details" && tab !== "SEO"}>
       <form
         aria-labelledby="details-heading"
         className="flex flex-col gap-s5"
@@ -167,8 +188,9 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
         }}
       >
         <h2 id="details-heading" className="text-heading">
-          Details
+          {tab === "SEO" ? "Search and sharing" : "Details"}
         </h2>
+        <div hidden={tab === "SEO"} className={tab === "SEO" ? undefined : "flex flex-col gap-s5"}>
         <Field label="Title" required value={d.title} error={dErrors.title} onChange={(e) => setField("title", e.target.value)} />
         <Field label="Address" hint="Lowercase letters, numbers and hyphens. It is the page address." value={d.slug} error={dErrors.slug} onChange={(e) => setField("slug", e.target.value)} />
         <TextareaField label="Summary" hint="Up to 200 characters. Required to publish." value={d.summary} error={dErrors.summary} onChange={(e) => setField("summary", e.target.value)} />
@@ -184,16 +206,21 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
         <Field label="Repository address" type="url" value={d.repoUrl} error={dErrors.repoUrl} onChange={(e) => setField("repoUrl", e.target.value)} />
         <Field label="Live demo address" type="url" value={d.demoUrl} error={dErrors.demoUrl} onChange={(e) => setField("demoUrl", e.target.value)} />
         <Field label="Note about links" hint="Shown when there are no links, for example why a repository is private." value={d.linksNote} error={dErrors.linksNote} onChange={(e) => setField("linksNote", e.target.value)} />
+        </div>
+        <div hidden={tab !== "SEO"} className={tab === "SEO" ? "flex flex-col gap-s5" : undefined}>
         <Field label="Search title" hint="Up to 60 characters." value={d.seoTitle} error={dErrors.seoTitle} onChange={(e) => setField("seoTitle", e.target.value)} />
         <Field label="Search description" hint="Up to 160 characters." value={d.seoDescription} error={dErrors.seoDescription} onChange={(e) => setField("seoDescription", e.target.value)} />
+        </div>
         <div className="flex flex-wrap items-center gap-s4">
           <Button type="submit" loading={dBusy}>
-            Save details
+            {tab === "SEO" ? "Save search settings" : "Save details"}
           </Button>
           {dMsg ? <FormMessage tone={dMsg.tone}>{dMsg.text}</FormMessage> : null}
         </div>
       </form>
+      </div>
 
+      <div hidden={tab !== "Sections"}>
       <section aria-labelledby="sections-heading" className="flex flex-col gap-s5">
         <h2 id="sections-heading" className="text-heading">
           Case study sections
@@ -207,6 +234,7 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
             <SelectField label="Type" value={s.type} options={sectionTypes.map((t) => ({ value: t, label: sectionHeadings[t as SectionType] }))} onChange={(v) => editSection(index, { type: v })} />
             <Field label="Heading" hint="Leave blank to use the type's name." value={s.heading ?? ""} onChange={(e) => editSection(index, { heading: e.target.value })} />
             <TextareaField label="Text" value={s.bodyMd} onChange={(e) => editSection(index, { bodyMd: e.target.value })} />
+            <SectionPreview markdown={s.bodyMd} number={index + 1} />
             <CheckboxField label="Visible on the page" checked={s.isVisible} onChange={(v) => editSection(index, { isVisible: v })} />
             <div className="flex flex-wrap gap-s2">
               <Button variant="outline" disabled={index === 0} onClick={() => move(index, -1)}>
@@ -243,14 +271,13 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
           {sErr ? <FormMessage tone={sErr.tone}>{sErr.text}</FormMessage> : null}
         </div>
       </section>
+      </div>
 
-      <MediaManager
-        projectId={project.id}
-        media={project.media}
-        coverId={project.coverMediaId}
-        onStamp={(next) => next && setStamp(next)}
-      />
+      <div hidden={tab !== "Media"}>
+        <MediaManager projectId={project.id} media={project.media} coverId={project.coverMediaId} onStamp={(next) => next && setStamp(next)} />
+      </div>
 
+      <div hidden={tab !== "Technologies"}>
       <section aria-labelledby="tech-heading" className="flex flex-col gap-s4">
         <h2 id="tech-heading" className="text-heading">
           Technologies
@@ -278,8 +305,10 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
           {tMsg ? <FormMessage tone={tMsg.tone}>{tMsg.text}</FormMessage> : null}
         </div>
       </section>
+      </div>
 
-      <section aria-labelledby="delete-heading" className="flex flex-col gap-s4 border-t border-rule pt-s6">
+      <div hidden={tab !== "Delete"}>
+      <section aria-labelledby="delete-heading" className="flex flex-col gap-s4">
         <h2 id="delete-heading" className="text-heading">
           Delete project
         </h2>
@@ -291,6 +320,7 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
           {delMsg ? <FormMessage tone="error">{delMsg}</FormMessage> : null}
         </div>
       </section>
+      </div>
     </div>
   );
 }
