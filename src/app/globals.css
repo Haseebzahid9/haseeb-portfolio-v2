@@ -793,3 +793,29 @@ body > header :where(a, button),
 .menu-sheet * {
   scroll-margin-top: calc(-1 * (var(--spacing-header) + var(--spacing-s4)));
 }
+
+/* Hero portrait settles in once; the technology strip drifts, and stops on hover, focus or its button. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-hero-seen]) .hero-portrait {
+    animation: portrait-in var(--dur-slow) var(--ease-out) both;
+  }
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee-track.marquee-paused {
+    animation-play-state: paused;
+  }
+  @keyframes portrait-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

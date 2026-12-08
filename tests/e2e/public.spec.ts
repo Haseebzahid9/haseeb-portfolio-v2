@@ -49,7 +49,8 @@ test("old work addresses redirect permanently to projects (FR-112, E2E-13)", asy
 
 test("home sections follow the order in Addendum 01", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("main").locator("h2")).toHaveText([
+  // "Currently building" only exists when it has content, so it is left out of this check.
+  await expect(page.getByRole("main").locator("h2").filter({ hasNotText: "Currently building" })).toHaveText([
     "Projects",
     "About",
     "Experience",
@@ -107,7 +108,7 @@ test("reduced motion skips the hero sequence (NFR-026)", async ({ page }) => {
 test("the hero offers the projects and the CV (Addendum 02 section 5.3)", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("#top");
-  await expect(hero.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#projects");
+  await expect(hero.getByRole("link", { name: "See my projects" })).toHaveAttribute("href", "#projects");
   await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume/download");
   await expect(hero.getByRole("img", { name: /^Portrait of / })).toBeVisible();
 });

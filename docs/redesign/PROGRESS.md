@@ -9,7 +9,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 3: Design system, type, motion and card system (approved 8 Dec with font A, `DESIGN_SYSTEM_V4.md`)
 - [x] Prompt 4: Brand, icons and component foundation
 - [x] Prompt 5: Public navigation (`shots/nav/`)
-- [ ] Prompt 6: Hero and homepage structure
+- [x] Prompt 6: Hero and homepage structure (`shots/home/`)
 - [ ] Prompt 7: Four featured project cards
 - [ ] Prompt 8: Project sheet
 - [ ] Prompt 9: Projects index and case-study page

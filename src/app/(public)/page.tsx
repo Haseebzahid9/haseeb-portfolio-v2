@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/public/Button";
 import { Fragment, type ReactNode } from "react";
 import { CertificateList } from "@/components/public/CertificateList";
 import { ContactSection } from "@/components/public/ContactSection";
@@ -8,14 +9,19 @@ import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Hero } from "@/components/public/Hero";
 import { JsonLd } from "@/components/public/JsonLd";
-import { ProjectIndex } from "@/components/public/ProjectIndex";
 import { ProjectPlate } from "@/components/public/ProjectPlate";
 import { Section } from "@/components/public/Section";
+import { SectionRail } from "@/components/public/SectionRail";
+import { TechMarquee } from "@/components/public/TechMarquee";
+import { ResumeCard } from "@/components/ui/Cards";
+import { FileText } from "@phosphor-icons/react/dist/ssr/FileText";
+import { monthRange } from "@/lib/format";
+import { techSourceFor } from "@/lib/tech-icons";
 import { Tbd } from "@/components/public/Tbd";
 import { TechnologyList } from "@/components/public/TechnologyList";
 import { TextLink } from "@/components/public/TextLink";
 import { homeSections, type HomeSection } from "@/lib/layout-content";
-import { mainProjects, projectIndex, selectFeatured } from "@/lib/projects";
+import { mainProjects, selectFeatured } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 import { personLd } from "@/lib/structured-data";
 import {
@@ -23,6 +29,7 @@ import {
   getEducation,
   getExperience,
   getProjects,
+  getResumeMonth,
   getSettings,
   getSkillGroups,
 } from "@/server/content";
@@ -40,16 +47,16 @@ export const metadata: Metadata = pageMetadata({
  * owner's order and visibility (FR-113 to FR-121).
  */
 export default async function HomePage() {
-  const [settings, allProjects, experience, education, groups, certificates] = await Promise.all([
+  const [settings, allProjects, experience, education, groups, certificates, resumeMonth] = await Promise.all([
     getSettings(),
     getProjects(),
     getExperience(),
     getEducation(),
     getSkillGroups(),
     getCertifications(),
+    getResumeMonth(),
   ]);
   const plates = selectFeatured(mainProjects(allProjects));
-  const index = projectIndex(allProjects, plates);
   const newestFirst = [...experience].sort((a, b) => b.startMonth.localeCompare(a.startMonth));
 
   // The bands alternate in whatever order the owner has chosen (Addendum 02 section 5.1).
@@ -59,23 +66,21 @@ export default async function HomePage() {
     switch (key) {
       case "projects":
         return (
-          <Section
-            id="projects"
-            {...head}
-            action={
-              allProjects.length ? (
-                <Link href="/projects" className="text-link text-small">
-                  All projects ({allProjects.length})
-                </Link>
-              ) : null
-            }
-          >
+          <Section id="projects" {...head}>
             {plates.map((project, position) => (
               <ProjectPlate key={project.slug} project={project} number={position + 1} />
             ))}
-            {index.length ? <ProjectIndex projects={index} start={plates.length + 1} /> : null}
-            {/* The section stays while nothing is published, so "View projects" has a target. */}
-            {allProjects.length ? null : <p className="text-body">No projects are published yet.</p>}
+            {/* No other project list on the home page (Amendment 1), only the way to all of them. */}
+            {allProjects.length ? (
+              <p className="mt-s6 text-center">
+                <Button variant="outline" href="/projects">
+                  View all projects
+                </Button>
+              </p>
+            ) : (
+              // The section stays while nothing is published, so the hero button has a target.
+              <p className="text-body">No projects are published yet.</p>
+            )}
           </Section>
         );
       case "about":
@@ -118,11 +123,23 @@ export default async function HomePage() {
     }
   };
 
+  const sections = homeSections(settings);
+  // Brand logos only: concept icons would make the strip read as a list of words.
+  const marquee = [...new Set(groups.flatMap((group) => group.skills.map((skill) => skill.name)))].filter(
+    (name) => !("concept" in techSourceFor(name)),
+  );
+  const rail = [
+    { id: "top", label: "Top" },
+    ...sections.map((section) => ({ id: section.key === "currently" ? "now" : section.key, label: section.heading })),
+    { id: "contact", label: "Contact" },
+  ];
+
   return (
     <div>
       <JsonLd data={{ "@context": "https://schema.org", ...personLd(settings) }} />
       <Hero
         settings={settings}
+        recent={newestFirst[0]}
         counts={{
           projects: allProjects.length,
           internships: experience.filter((entry) => entry.employmentType === "internship").length,
@@ -130,10 +147,36 @@ export default async function HomePage() {
           certificates: certificates.length,
         }}
       />
-      {homeSections(settings).map((section, position) => (
-        <Fragment key={section.key}>{render(section, position)}</Fragment>
+      <TechMarquee names={marquee} />
+      {sections.map((section, position) => (
+        <Reveal key={section.key}>
+          <Fragment>{render(section, position)}</Fragment>
+        </Reveal>
       ))}
+      {resumeMonth ? (
+        <section id="resume-card" aria-label="Resume" className="container-page py-s8 lg:py-s9">
+          <Reveal>
+            <ResumeCard
+              updated={`Last updated ${monthRange(resumeMonth, null, false)}`}
+              preview={
+                <div aria-hidden="true" className="grid aspect-[3/4] place-items-center text-accent-strong">
+                  <FileText size={64} />
+                </div>
+              }
+              actions={
+                <>
+                  <Button href="/resume">View</Button>
+                  <Button variant="outline" href="/resume/download" download>
+                    Download
+                  </Button>
+                </>
+              }
+            />
+          </Reveal>
+        </section>
+      ) : null}
       <ContactSection settings={settings} headingLevel="h2" />
+      <SectionRail items={rail} />
     </div>
   );
 }

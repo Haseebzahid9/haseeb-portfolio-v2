@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getDb, type Database } from "@/server/db/client";
 import { renderMarkdown, type ContentBlock } from "@/server/services/markdown";
+import { readCurrentResume } from "@/server/services/resume";
 import * as cv from "@/server/cv-content";
 import * as read from "@/server/services/public-content";
 
@@ -85,4 +86,12 @@ export async function getCertifications() {
   cacheTag("certifications");
   cacheLife("hours");
   return withDb(read.listCertifications, [], () => cv.cvCertificates);
+}
+
+/** The month of the current CV, for the home page card. Null without a database or a CV. */
+export async function getResumeMonth(): Promise<string | null> {
+  "use cache";
+  cacheTag("resume", "settings");
+  cacheLife("hours");
+  return withDb(async (db) => (await readCurrentResume(db))?.uploadedAt.toISOString().slice(0, 7) ?? null, null);
 }

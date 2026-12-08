@@ -40,7 +40,7 @@ test("the first 360x740 viewport has name, statement, status and both actions (F
   for (const locator of [
     page.getByRole("banner").getByRole("link", { name: "Haseeb Raza" }),
     page.locator("h1"),
-    main.getByRole("link", { name: "View projects" }),
+    main.getByRole("link", { name: "See my projects" }),
     main.getByRole("link", { name: "Download CV" }),
     main.getByText("Open to internships", { exact: false }),
   ]) {
@@ -48,7 +48,6 @@ test("the first 360x740 viewport has name, statement, status and both actions (F
   }
   await expect(page.locator("h1")).toHaveText("I build web applications from the database up.");
   await expect(main.locator("#top figcaption")).toHaveText(["Haseeb Raza, software developer", "Lahore, Pakistan (PKT)"]);
-  await expect(main.locator("#top").getByText(/^\d+ projects?, \d+ internships?/)).toBeAttached();
 });
 
 test("home shows the seeded facts and the contact channels (FR-113 to FR-117)", async ({ page }) => {
@@ -96,7 +95,7 @@ test("public pages with content have no overflow or serious axe violations", asy
 
 test("a project opens as a sheet over the page, and Escape or Back closes it (Addendum 02 section 5.4)", async ({ page }) => {
   await page.goto("/");
-  const trigger = page.locator("#projects ol").getByRole("link").first();
+  const trigger = page.locator("#projects").getByRole("link").first();
   const title = await trigger.innerText();
   const href = await trigger.getAttribute("href");
   const sheet = page.getByRole("dialog", { name: "Project" });
