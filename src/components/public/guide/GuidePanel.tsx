@@ -116,7 +116,7 @@ export function GuidePanel({ open, questions, onClose }: Props) {
         event.preventDefault();
         onClose(true);
       }}
-      className="fixed inset-0 z-50 m-0 hidden h-dvh max-h-dvh w-full max-w-full flex-col border border-control bg-paper p-0 text-ink backdrop:bg-navy/60 open:flex md:top-auto md:right-s4 md:bottom-s4 md:left-auto md:h-[min(40rem,calc(100dvh-var(--spacing-s7)))] md:w-[26rem]"
+      className="guide-sheet fixed inset-0 z-50 m-0 hidden h-dvh max-h-dvh w-full max-w-full flex-col border border-control bg-paper p-0 text-ink backdrop:bg-navy/60 open:flex md:top-auto md:right-s4 md:bottom-s4 md:left-auto md:h-[min(40rem,calc(100dvh-var(--spacing-s7)))] md:w-[26rem] md:overflow-hidden md:rounded-card md:shadow-card"
     >
       <div className="flex items-center gap-s3 border-b border-rule bg-surface py-s2 pr-s2 pl-s4">
         <span aria-hidden="true" className="inline-flex">
@@ -133,7 +133,7 @@ export function GuidePanel({ open, questions, onClose }: Props) {
         <button
           type="button"
           onClick={() => onClose(true)}
-          className="inline-flex min-h-target min-w-target items-center justify-center text-ink-2 hover:text-ink"
+          className="inline-flex min-h-target min-w-target items-center justify-center rounded-chip text-ink-2 hover:bg-sunken hover:text-ink"
         >
           <Icon icon={X} />
           <span className="sr-only">Close the guide</span>
@@ -162,16 +162,16 @@ export function GuidePanel({ open, questions, onClose }: Props) {
             {exchanges.map((item) => {
               const project = item.sources.find(isProject);
               return (
-                <li key={item.key} className="flex flex-col gap-s2">
-                  <p className="max-w-[85%] self-end border border-rule bg-sunken px-s3 py-s2 text-small break-words">
+                <li key={item.key} className="guide-turn flex flex-col gap-s2">
+                  <p className="max-w-[85%] self-end rounded-card border border-rule bg-accent-wash px-s3 py-s2 text-small break-words">
                     <span className="sr-only">You asked: </span>
                     {item.question}
                   </p>
                   {item.status === "waiting" ? (
                     <div aria-hidden="true" className="flex animate-pulse flex-col gap-s2 py-s1">
-                      <span className="h-s3 w-full bg-sunken" />
-                      <span className="h-s3 w-4/5 bg-sunken" />
-                      <span className="h-s3 w-3/5 bg-sunken" />
+                      <span className="h-s3 w-full rounded-chip bg-sunken" />
+                      <span className="h-s3 w-4/5 rounded-chip bg-sunken" />
+                      <span className="h-s3 w-3/5 rounded-chip bg-sunken" />
                     </div>
                   ) : null}
                   {item.answer ? <p className="text-small break-words whitespace-pre-line">{item.answer}</p> : null}
@@ -207,7 +207,7 @@ export function GuidePanel({ open, questions, onClose }: Props) {
                               type="button"
                               aria-pressed={item.feedback === value}
                               onClick={() => rate(item, value)}
-                              className="inline-flex min-h-target min-w-target items-center justify-center rounded-button text-ink-2 hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-ink"
+                              className="inline-flex min-h-target min-w-target items-center justify-center rounded-chip text-ink-2 hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-ink"
                             >
                               <Icon icon={value === 1 ? ThumbsUp : ThumbsDown} />
                               <span className="sr-only">{value === 1 ? "This answer helped" : "This answer did not help"}</span>

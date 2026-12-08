@@ -93,6 +93,14 @@ describe("context bundle (FR-103)", () => {
     expect(text).not.toMatch(/\b03\d{9}\b/);
     expect(text).not.toContain("NexAppra Software House website");
   });
+  it("includes spoken languages, soft skills and activities", async () => {
+    const identity = { displayName: "Test Owner", languages: ["Urdu (native)"], softSkills: ["Teamwork"], activities: [{ role: "Lead", organisation: "Test Society" }] };
+    await db.insert(siteSettings).values({ key: "identity", value: identity }).onConflictDoUpdate({ target: siteSettings.key, set: { value: identity } });
+    const { text } = await buildContext(db);
+    expect(text).toContain("Languages spoken: Urdu (native)");
+    expect(text).toContain("Soft skills: Teamwork");
+    expect(text).toContain("Activity: Lead, Test Society");
+  });
 });
 
 describe("POST /api/v1/assistant", () => {

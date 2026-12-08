@@ -44,7 +44,7 @@ export function GuideLauncher({ questions }: { questions: string[] }) {
         </button>
         <span
           aria-hidden="true"
-          className="pointer-events-none order-1 border border-control bg-surface px-s3 py-s2 text-label text-ink opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
+          className="pointer-events-none order-1 rounded-chip border border-rule bg-surface shadow-card px-s3 py-s2 text-label text-ink opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
         >
           Ask about my work
         </span>

@@ -912,3 +912,17 @@ body > header :where(a, button),
     }
   }
 }
+
+/* The guide panel and each new exchange rise into place. Transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .guide-sheet[open],
+  .guide-turn {
+    animation: guide-in var(--dur-slow) var(--ease-out) both;
+  }
+  @keyframes guide-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--spacing-s3));
+    }
+  }
+}

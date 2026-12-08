@@ -20,7 +20,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 14: Admin shell and dashboard (owner checked signed in; photo, password and activity added)
 - [x] Prompt 15: Admin pages (owner still to check signed in. Not built: side-sheet editor for experience and education, Simple Icons search for technology logos; upload works)
 - [x] Prompt 16: Responsive, accessibility, performance and motion pass (public routes and admin login; signed-in admin not checked. Lighthouse at normal CPU: home 99, case study 94)
-- [ ] Prompt 17: Analytics and AI guide polish
+- [x] Prompt 17: Analytics and AI guide polish (no live Gemini answer tested: no key set; signed-in admin not checked)
 - [ ] Prompt 18: Final visual QA and tests
 - [ ] Prompt 19: Cleanup and release checklist
 

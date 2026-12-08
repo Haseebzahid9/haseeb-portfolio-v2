@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Chip } from "@/components/ui/Cards";
 import { requireAdminPage } from "@/server/auth/requireAdmin";
 import { getDb } from "@/server/db/client";
 import { getEnv } from "@/server/env";
@@ -29,20 +30,16 @@ export default async function GuidePage() {
         </h2>
         <p className="mt-s1 text-small text-ink-2">Kept for {RETENTION_DAYS} days. Times are in UTC.</p>
         {rows.length ? (
-          <ul className="mt-s4 divide-y divide-rule border-y border-rule">
+          <ul className="mt-s4 flex flex-col gap-s3">
             {rows.map((row) => (
-              <li key={row.id} className="py-s4 text-small">
+              <li key={row.id} className="rounded-card border border-rule bg-surface p-s4 text-small shadow-card">
                 <p className="font-medium wrap-break-word">{row.question}</p>
                 <p className="mt-s2 whitespace-pre-line wrap-break-word text-ink-2">{row.answer || "No answer."}</p>
-                <p className="tabular mt-s2 text-ink-3">
-                  {[
-                    row.createdAt.toISOString().slice(0, 16).replace("T", " "),
-                    row.errorCode ? `Failed (${row.errorCode})` : null,
-                    row.refused ? "Not in the content" : null,
-                    row.feedback === 1 ? "Marked helpful" : row.feedback === -1 ? "Marked not helpful" : null,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}
+                <p className="tabular mt-s3 flex flex-wrap items-center gap-s2 text-ink-3">
+                  <span>{row.createdAt.toISOString().slice(0, 16).replace("T", " ")}</span>
+                  {row.errorCode ? <Chip className="border-transparent bg-note-wash text-note">Failed ({row.errorCode})</Chip> : null}
+                  {row.refused ? <Chip>Not in the content</Chip> : null}
+                  {row.feedback ? <Chip className="border-transparent bg-accent-wash text-accent-strong">{row.feedback === 1 ? "Marked helpful" : "Marked not helpful"}</Chip> : null}
                 </p>
               </li>
             ))}

@@ -39,6 +39,9 @@ export async function buildContext(db: Database): Promise<ContextBundle> {
     identity?.bioMd ?? identity?.intro,
     identity?.programme && `Studying: ${identity.programme}${identity.institution ? `, ${identity.institution}` : ""}`,
     identity?.location && `Location: ${identity.location}`,
+    identity?.languages?.length ? `Languages spoken: ${identity.languages.join(", ")}` : null,
+    identity?.softSkills?.length ? `Soft skills: ${identity.softSkills.join(", ")}` : null,
+    ...(identity?.activities?.map((a) => `Activity: ${a.role}, ${a.organisation}`) ?? []),
     settings.availability && `Open to: ${settings.availability.state.replace("_", " ")} ${settings.availability.detail ?? ""}`,
     ...(settings.currently?.items.map((item) => `Currently building: ${item.text}`) ?? []),
   ]);
