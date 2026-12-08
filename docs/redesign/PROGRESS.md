@@ -4,7 +4,7 @@ Source: `FINAL_GUIDE_V4.md` (root). Authority: `docs/redesign/OWNER_DECISIONS_V4
 Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and docs/redesign/PROGRESS.md first."
 
 - [x] Prompt 0: Baseline audit and owner decisions (`BASELINE_AUDIT.md`, `shots/baseline/`)
-- [ ] Prompt 1: Skills and design research (`RESEARCH_DECISIONS.md`)
+- [x] Prompt 1: Skills and design research (`RESEARCH_DECISIONS.md`)
 - [ ] Prompt 2: Content and project evidence (`PROJECT_EVIDENCE_MATRIX.md`, `CONTENT_REVIEW_REQUIRED.md`)
 - [ ] Prompt 3: Design system, type, motion and card system (approval step)
 - [ ] Prompt 4: Brand, icons and component foundation

@@ -17,6 +17,8 @@ Design authority: no skill overrides `docs/product-specification/SPEC_ADDENDUM_0
 | 7 | https://github.com/supabase/agent-skills (c9be0e9, 2026-10-02) | MIT | `npx skills add` or manual copy. | Copied |
 | 8 | https://github.com/trailofbits/skills (149d7b2, 2026-11-12) | CC BY-SA 4.0 | Plugin marketplace per plugin. Three of four plugins contain a real skill folder. | Copied (3 of 4) |
 | 9 | https://github.com/obra/superpowers (22f0b46, 2026-11-03) | MIT | Full plugin with hooks. Not used. | Four skill folders copied |
+| 10 | https://github.com/emilkowalski/skills (f2a50de, 2026-12-02); the older `emilkowalski/skill` URL redirects here | MIT | Claude plugin marketplace (`.claude-plugin/`) or manual copy. | Three skill folders copied (8 Dec 2026, redesign Prompt 1) |
+| 11 | https://github.com/Dammyjay93/interface-design (2f9be32, 2026-06-20) | MIT | Manual copy of `.claude/skills/interface-design`. | Copied (8 Dec 2026, redesign Prompt 1) |
 
 Install method used for every copy: shallow `git clone --depth 1` into a scratch folder outside the project, then `cp -r` of the selected skill folder into `.claude/skills/<name>`. No plugin, hook, MCP server or global package was installed.
 
@@ -49,6 +51,10 @@ Install method used for every copy: shallow `git clone --depth 1` into a scratch
 | `test-driven-development` | 9 | Red, green, refactor | |
 | `verification-before-completion` | 9 | Evidence before claiming done | |
 | `receiving-code-review` | 9 | Handling review feedback | |
+| `emil-design-eng` | 10 | Interaction polish: press, hover gating, origin, easing, durations | Markdown only. LICENSE.txt added from the repo root. |
+| `animate` | 10 | Build one animation: frequency gate, purpose, tool, curve, duration, reduced motion | Includes `RECIPES.md`. Links to `../pick-ui-library` and `../choreograph`, which were not copied; the skill works without them. |
+| `review-animations` | 10 | Strict motion review with a findings table and Block/Approve verdict | Includes `STANDARDS.md`. `disable-model-invocation: true`, so invoke it by name. Links to `../choreograph` (not copied). |
+| `interface-design` | 11 | Admin and dashboard craft: intent, density, depth, tokens | Use for admin only (its own scope excludes marketing pages). It looks for `.interface-design/system.md`; this project keeps decisions in `docs/design-system.md` and `docs/redesign/`. `agents/openai.yaml` is metadata for another agent and is unused here. Its "sidebar same colour as canvas" advice is overridden by owner decision 9 (navy sidebar). |
 
 ## Skipped, and why
 
@@ -70,6 +76,8 @@ Install method used for every copy: shallow `git clone --depth 1` into a scratch
 - `web-quality-audit` already covers accessibility, SEO and Core Web Vitals at summary level. The three split-out skills are for fixing, not for the first audit.
 - `vercel-react-best-practices`, `next-performance` and `next-bundle-optimizer` overlap on bundle size. Start from `next-performance`.
 - `systematic-debugging` and `verification-before-completion` support the project rule "run lint, typecheck and tests after each step". They do not replace it.
+- Motion: `animate` builds, `review-animations` reviews, `emil-design-eng` is the reference behind both. Durations and curves come from `docs/redesign/RESEARCH_DECISIONS.md` (owner set the nav glide to 300 ms).
+- Redesign v4 authority: `docs/redesign/OWNER_DECISIONS_V4.md` (Amendment 1 first), then Addendum 03, then Addendum 02. The Addendum 02 line at the top of this file applies only where those are silent.
 - `writing-guidelines` is for prose review only. The banned words and punctuation rules in Addendum 02 §3 and `npm run vibe-check` (Task 3) take priority.
 
 ## Compatibility notes
