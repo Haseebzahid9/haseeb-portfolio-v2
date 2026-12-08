@@ -12,7 +12,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 6: Hero and homepage structure (`shots/home/`)
 - [x] Prompt 7: Four featured project cards (`shots/projects/`)
 - [x] Prompt 8: Project sheet (`shots/sheet/`)
-- [ ] Prompt 9: Projects index and case-study page
+- [x] Prompt 9: Projects index and case-study page (`shots/index/`)
 - [ ] Prompt 10: About, experience, education, technologies, certificates
 - [ ] Prompt 11: Contact, privacy, terms, footer
 - [ ] Prompt 12: Resume page viewer

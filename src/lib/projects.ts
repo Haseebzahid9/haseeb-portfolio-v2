@@ -57,6 +57,13 @@ export type ProjectSummary = {
 export const mainProjects = (all: ProjectSummary[]) => all.filter((p) => !p.showInOtherWork);
 export const otherWork = (all: ProjectSummary[]) => all.filter((p) => p.showInOtherWork);
 
+/** Order on /projects (Addendum 03 section 6.3): featured first, then by status, keeping the owner's order within each. */
+export function displayOrder<T extends ProjectSummary>(all: T[]): T[] {
+  const rank = (p: ProjectSummary) =>
+    p.isFeatured ? (p.featuredOrder ?? 0) : p.status === "shipped" ? 10 : p.status === "coursework" ? 12 : p.status === "archived" ? 13 : 11;
+  return [...all].sort((a, b) => rank(a) - rank(b));
+}
+
 /** A project that can be a plate: it has real media to show. */
 export type PlateProject = ProjectSummary & { cover: MediaAsset };
 

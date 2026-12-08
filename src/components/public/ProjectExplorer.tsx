@@ -1,6 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { ease, motionV4 } from "@/components/motion/timing";
 import { Button } from "@/components/public/Button";
 import { cn } from "@/lib/cn";
 import { track } from "@/lib/analytics/client";
@@ -20,6 +22,8 @@ import {
 } from "@/lib/project-filters";
 
 const CHANGE = "project-filters-change";
+/** Technologies shown before "Show all filters"; a selected one is always shown. */
+const TECH_SHOWN = 10;
 const titles: Record<FilterGroup, string> = { tech: "Technology", category: "Category", status: "Status" };
 
 function subscribe(notify: () => void) {
@@ -30,9 +34,6 @@ function subscribe(notify: () => void) {
     window.removeEventListener(CHANGE, notify);
   };
 }
-
-/** Desktop widths of the compact plates: 7 and 5, then 5 and 7 (Addendum 02 section 5.4). */
-const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 function replace(search: string) {
   window.history.replaceState(null, "", `${window.location.pathname}${search}`);
@@ -66,6 +67,7 @@ export function ProjectExplorer({
     () => "",
   );
   const [showAll, setShowAll] = useState(false);
+  const reduce = useReducedMotion();
   const filters = parseFilters(search);
   const query = parseQuery(search);
   const shown = items.filter((item) => matches(item.facets, filters, query));
@@ -92,7 +94,7 @@ export function ProjectExplorer({
               <legend className="text-label text-ink-3">{titles[group]}</legend>
               {/* Padding keeps the focus outline inside the scrolling row. */}
               <div className={cn("-mx-s1 flex gap-s2 p-s1 md:flex-wrap", showAll ? "flex-wrap" : "overflow-x-auto")}>
-                {options[group].map((option) => {
+                {options[group].filter((option, index) => showAll || group !== "tech" || index < TECH_SHOWN || filters.tech.includes(option.value)).map((option) => {
                   const selected = filters[group].includes(option.value);
                   return (
                     <button
@@ -113,14 +115,11 @@ export function ProjectExplorer({
             </fieldset>
           ) : null,
         )}
-        <Button
-          variant="text"
-          className="self-start md:hidden"
-          aria-expanded={showAll}
-          onClick={() => setShowAll(!showAll)}
-        >
-          {showAll ? "Collapse filters" : "Show all filters"}
-        </Button>
+        {options.tech.length > TECH_SHOWN ? (
+          <Button variant="text" className="self-start" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Show fewer technologies" : `Show all ${options.tech.length} technologies`}
+          </Button>
+        ) : null}
       </div>
 
       <p aria-live="polite" className="tabular mt-s6 text-small text-ink-2">
@@ -128,11 +127,17 @@ export function ProjectExplorer({
       </p>
 
       {shown.length ? (
-        <ul className="mt-s4 grid gap-x-s5 gap-y-s7 lg:grid-cols-12">
-          {shown.map((item, index) => (
-            <li key={item.slug} className={cn("flex min-w-0 border-t border-ink pt-s5", spans[index % spans.length])}>
+        // A regular grid of equal cards (Addendum 03 section 6.2). Cards slide to their new places when filtered.
+        <ul className="mt-s4 grid gap-s5 md:grid-cols-2 lg:grid-cols-3">
+          {shown.map((item) => (
+            <motion.li
+              key={item.slug}
+              layout={reduce ? false : "position"}
+              transition={{ duration: motionV4.glide, ease: ease.out }}
+              className="flex min-w-0"
+            >
               {item.entry}
-            </li>
+            </motion.li>
           ))}
         </ul>
       ) : (

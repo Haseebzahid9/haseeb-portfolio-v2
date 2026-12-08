@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DemoVideo } from "@/components/public/DemoVideo";
-import { CaseStudyBody, MediaFigure, MediaImage, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
-import { ScreenshotPager } from "@/components/public/ScreenshotPager";
-import { CompactPlate } from "@/components/public/CompactPlate";
+import { CaseStudyBody, sectionAnchor, sectionTitle } from "@/components/public/CaseStudyBody";
+import { ProjectScreens } from "@/components/public/ProjectScreens";
+import { ProjectCard } from "@/components/public/ProjectCard";
 import { ContentsNav } from "@/components/public/ContentsNav";
 import { Section } from "@/components/public/Section";
 import { SpecBlock } from "@/components/public/SpecBlock";
@@ -14,7 +14,7 @@ import { fact, Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
 import { JsonLd } from "@/components/public/JsonLd";
 import { tbd, yearRange } from "@/lib/format";
-import { frameAddress, imageUrl } from "@/lib/media";
+import { imageUrl } from "@/lib/media";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { categoryLabels } from "@/lib/projects";
 import { getProject, getSettings } from "@/server/content";
@@ -32,8 +32,6 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const team = project.teamSize === null ? tbd("Team") : project.teamSize === 1 ? "Solo" : `Team of ${project.teamSize}`;
   const period = yearRange(project.periodStart, project.periodEnd, project.isOngoing) ?? tbd("Period");
   const stack = project.technologies.map((t) => t.name).join(", ");
-  const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram") ?? null;
-  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
   const video = project.media.find((m) => m.kind === "demo_video");
   const links = [
     ...(project.repoUrl ? [{ label: "Repository", url: project.repoUrl }] : []),
@@ -120,23 +118,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
       </header>
 
       <div className="container-page mt-s7 lg:mt-s8">
-        {screenshots.length ? (
-          <ScreenshotPager
-            title={project.title}
-            address={frameAddress(project)}
-            pages={screenshots.map((shot, index) => ({
-              id: shot.id,
-              caption: shot.caption ?? `Page ${index + 1}`,
-              image: <MediaImage asset={shot} sizes="(min-width: 1240px) 1160px, 100vw" priority={index === 0} />,
-            }))}
-          />
-        ) : cover ? (
-          <MediaFigure asset={cover} priority />
-        ) : (
-          <p>
-            <Tbd>Cover screenshot or diagram</Tbd>
-          </p>
-        )}
+        <ProjectScreens project={project} />
       </div>
 
       {video ? (
@@ -163,7 +145,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         <Section id="related" title="Related work">
           <div className="grid gap-s7 lg:grid-cols-2 lg:gap-x-s5">
             {project.related.map((related) => (
-              <CompactPlate key={related.slug} project={related} headingLevel="h3" />
+              <ProjectCard key={related.slug} project={related} headingLevel="h3" />
             ))}
           </div>
         </Section>

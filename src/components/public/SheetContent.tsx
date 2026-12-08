@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaseStudyBody, MediaFigure, MediaImage } from "@/components/public/CaseStudyBody";
+import { CaseStudyBody } from "@/components/public/CaseStudyBody";
 import { DemoVideo } from "@/components/public/DemoVideo";
 import { SheetBar } from "@/components/public/ProjectSheet";
-import { ScreenshotPager } from "@/components/public/ScreenshotPager";
+import { ProjectScreens } from "@/components/public/ProjectScreens";
 import { ProjectMeta } from "@/components/public/ProjectMeta";
-import { frameAddress, isIllustration } from "@/lib/media";
 import { getProject } from "@/server/content";
 
 /** The case study inside the sheet. The detail starts at once: media first, then the sections in the owner's order. */
@@ -15,10 +14,6 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
   if (!project) notFound();
 
   const video = project.media.find((m) => m.kind === "demo_video");
-  const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram");
-  // Real screens only get the browser frame: the long captures first, then the cover. An illustration is not one.
-  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
-  if (cover && cover.kind === "cover" && !isIllustration(cover)) screenshots.push(cover);
 
   return (
     <article>
@@ -29,23 +24,9 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
         <ProjectMeta project={project} />
       </header>
 
-      {screenshots.length || cover ? (
-        <div className="container-page pt-s7">
-          {screenshots.length ? (
-            <ScreenshotPager
-              title={project.title}
-              address={frameAddress(project)}
-              pages={screenshots.map((shot, index) => ({
-                id: shot.id,
-                caption: shot.caption ?? `Page ${index + 1}`,
-                image: <MediaImage asset={shot} sizes="(min-width: 1240px) 1160px, 100vw" priority={index === 0} />,
-              }))}
-            />
-          ) : cover ? (
-            <MediaFigure asset={cover} priority />
-          ) : null}
-        </div>
-      ) : null}
+      <div className="container-page pt-s7">
+        <ProjectScreens project={project} />
+      </div>
 
       {video ? (
         <div className="container-page pt-s7">
