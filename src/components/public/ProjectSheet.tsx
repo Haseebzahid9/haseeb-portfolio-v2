@@ -66,7 +66,7 @@ function SheetDialog({ children }: { children: ReactNode }) {
           { transform: `translateY(${offset.current}px)`, opacity: 0.4 },
           { transform: "none", opacity: 1 },
         ],
-        { duration: OPEN_MS, easing: `cubic-bezier(${ease.out.join(",")})` },
+        { duration: OPEN_MS, easing: `cubic-bezier(${ease.drawer.join(",")})` },
       );
     }
     return () => {
@@ -109,7 +109,7 @@ function SheetDialog({ children }: { children: ReactNode }) {
           event.preventDefault();
           close();
         }}
-        className="display-headings m-0 mt-auto h-dvh max-h-dvh w-full max-w-full overflow-y-auto overscroll-contain border-t border-ink bg-paper p-0 text-ink backdrop:bg-navy/60"
+        className="display-headings m-0 mt-auto h-dvh max-h-dvh w-full max-w-full overflow-y-auto overscroll-contain rounded-t-card border-t border-rule bg-paper p-0 text-ink backdrop:bg-navy/60"
       >
         {children}
       </dialog>

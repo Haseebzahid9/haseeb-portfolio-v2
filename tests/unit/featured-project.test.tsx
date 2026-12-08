@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FeaturedProject, frameAddress } from "@/components/public/FeaturedProject";
+import { FeaturedProject } from "@/components/public/FeaturedProject";
+import { frameAddress } from "@/lib/media";
 import type { PlateProject } from "@/lib/projects";
 
 const asset = (id: string, caption: string) => ({

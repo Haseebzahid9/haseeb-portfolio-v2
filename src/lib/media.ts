@@ -47,5 +47,14 @@ export function imageSrcSet(base: string, sourceWidth: number, bucket: PublicBuc
 export const VIDEO_MAX_BYTES = 50 * 1024 * 1024;
 export const videoTypes = ["video/mp4", "video/webm"] as const;
 
+/** A drawn banner standing in for a screenshot; it never gets a browser frame (Addendum 03 section 6.2). */
+export const isIllustration = (asset: Pick<MediaAsset, "caption">) => asset.caption === "Illustration";
+
+/** What a browser frame shows: the live address, else the repository, else a plain note. */
+export function frameAddress(project: { demoUrl: string | null; repoUrl: string | null }) {
+  const url = project.demoUrl ?? project.repoUrl;
+  return url ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "local build";
+}
+
 /** Logos and the portrait are one WebP file in the public "site" bucket. */
 export const siteImageUrl = (base: string) => publicUrl("site", `${base}.webp`);

@@ -9,14 +9,13 @@ import { Icon } from "@/components/ui/Icon";
 export type ScreenshotPage = { id: string; caption: string; image: ReactNode };
 
 const step =
-  "inline-flex min-h-target min-w-target items-center justify-center rounded-button text-ink-2 hover:text-ink " +
-  "disabled:text-ink-3 disabled:opacity-50";
+  "inline-flex min-h-target min-w-target items-center justify-center rounded-button text-on-navy-2 hover:text-on-navy disabled:opacity-50";
 
 /**
  * Full-page screenshots of a project, one page at a time, in the scrolling browser frame (owner request, 7 Dec 2026).
  * Previous and next step through the pages; each page scrolls down slowly from the top. One page shows no buttons.
  */
-export function ScreenshotPager({ title, pages }: { title: string; pages: ScreenshotPage[] }) {
+export function ScreenshotPager({ title, address, pages }: { title: string; address: string; pages: ScreenshotPage[] }) {
   const [index, setIndex] = useState(0);
   const page = pages[index];
   if (!page) return null;
@@ -27,7 +26,7 @@ export function ScreenshotPager({ title, pages }: { title: string; pages: Screen
         <Icon icon={CaretLeft} />
         <span className="sr-only">Previous page</span>
       </button>
-      <p className="tabular text-small text-ink-2" aria-live="polite">
+      <p className="tabular text-small text-on-navy-2" aria-live="polite">
         <span className="sr-only">Showing </span>
         {index + 1} of {pages.length}
       </p>
@@ -38,7 +37,7 @@ export function ScreenshotPager({ title, pages }: { title: string; pages: Screen
     </div>
   ) : null;
   return (
-    <ScrollingScreenshot key={page.id} label={`${title}, ${page.caption.toLowerCase()}`} controls={controls}>
+    <ScrollingScreenshot key={page.id} label={`${title}, ${page.caption.toLowerCase()}`} address={address} controls={controls}>
       {page.image}
     </ScrollingScreenshot>
   );

@@ -24,7 +24,7 @@ export function DemoVideo({ asset, project }: { asset: MediaAsset; project: stri
           if (!played.current) track({ name: "demo_play", project });
           played.current = true;
         }}
-        className="h-auto w-full border border-rule"
+        className="h-auto w-full rounded-media border border-rule"
       />
       <figcaption className="mt-s2 text-small text-ink-2">{asset.alt}</figcaption>
     </figure>

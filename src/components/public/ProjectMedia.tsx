@@ -5,7 +5,7 @@ import { Play } from "@phosphor-icons/react/dist/ssr/Play";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics/client";
 import { cn } from "@/lib/cn";
-import { imageSrcSet, imageUrl, publicUrl, type MediaAsset } from "@/lib/media";
+import { imageSrcSet, imageUrl, isIllustration, publicUrl, type MediaAsset } from "@/lib/media";
 
 function Picture({ asset }: { asset: MediaAsset }) {
   return (
@@ -81,9 +81,6 @@ function Demo({ asset, poster, project }: { asset: MediaAsset; poster: MediaAsse
     </div>
   );
 }
-
-/** A screen with no browser frame: used for illustrations, which are not screenshots. */
-export const isIllustration = (asset: MediaAsset) => asset.caption === "Illustration";
 
 /**
  * The media side of a featured project (Addendum 03 section 6.1): a browser-style frame around real screens, with

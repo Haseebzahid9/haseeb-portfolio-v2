@@ -6,14 +6,9 @@ import { Chip } from "@/components/ui/Cards";
 import { Icon } from "@/components/ui/Icon";
 import { TechLogo } from "@/components/ui/TechLogo";
 import { yearRange } from "@/lib/format";
+import { frameAddress } from "@/lib/media";
 import { categoryLabels, statusLabels, type PlateProject } from "@/lib/projects";
 import { cn } from "@/lib/cn";
-
-/** What the browser frame shows: the live address, else the repository, else a plain note. */
-export function frameAddress(project: Pick<PlateProject, "demoUrl" | "repoUrl">) {
-  const url = project.demoUrl ?? project.repoUrl;
-  return url ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "local build";
-}
 
 /**
  * A featured project as a large horizontal card (Addendum 03 section 6.1, FR-004, FR-005): media on about 55% of the

@@ -14,7 +14,7 @@ import { fact, Tbd } from "@/components/public/Tbd";
 import { TextLink } from "@/components/public/TextLink";
 import { JsonLd } from "@/components/public/JsonLd";
 import { tbd, yearRange } from "@/lib/format";
-import { imageUrl } from "@/lib/media";
+import { frameAddress, imageUrl } from "@/lib/media";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { categoryLabels } from "@/lib/projects";
 import { getProject, getSettings } from "@/server/content";
@@ -123,6 +123,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         {screenshots.length ? (
           <ScreenshotPager
             title={project.title}
+            address={frameAddress(project)}
             pages={screenshots.map((shot, index) => ({
               id: shot.id,
               caption: shot.caption ?? `Page ${index + 1}`,

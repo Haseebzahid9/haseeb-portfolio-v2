@@ -14,7 +14,7 @@ const pages = [
 
 describe("ScreenshotPager", () => {
   it("steps through the pages and stops at both ends", () => {
-    render(<ScreenshotPager title="Shop" pages={pages} />);
+    render(<ScreenshotPager title="Shop" address="shop.test" pages={pages} />);
     const previous = screen.getByRole("button", { name: "Previous page" });
     const next = screen.getByRole("button", { name: "Next page" });
     expect(previous).toHaveProperty("disabled", true);
@@ -25,8 +25,8 @@ describe("ScreenshotPager", () => {
     expect(screen.getByRole("button", { name: "Next page" })).toHaveProperty("disabled", true);
   });
 
-  it("shows no buttons for a single page", () => {
-    render(<ScreenshotPager title="Shop" pages={[pages[0]]} />);
-    expect(screen.queryByRole("button")).toBeNull();
+  it("shows no paging buttons for a single page", () => {
+    render(<ScreenshotPager title="Shop" address="shop.test" pages={[pages[0]]} />);
+    expect(screen.queryByRole("button", { name: /page$/ })).toBeNull();
   });
 });

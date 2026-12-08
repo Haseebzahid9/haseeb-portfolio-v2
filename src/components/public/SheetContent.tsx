@@ -4,9 +4,8 @@ import { CaseStudyBody, MediaFigure, MediaImage } from "@/components/public/Case
 import { DemoVideo } from "@/components/public/DemoVideo";
 import { SheetBar } from "@/components/public/ProjectSheet";
 import { ScreenshotPager } from "@/components/public/ScreenshotPager";
-import { TextLink } from "@/components/public/TextLink";
-import { yearRange } from "@/lib/format";
-import { categoryLabels, statusLabels } from "@/lib/projects";
+import { ProjectMeta } from "@/components/public/ProjectMeta";
+import { frameAddress, isIllustration } from "@/lib/media";
 import { getProject } from "@/server/content";
 
 /** The case study inside the sheet. The detail starts at once: media first, then the sections in the owner's order. */
@@ -15,20 +14,11 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
   const project = await getProject(slug);
   if (!project) notFound();
 
-  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
   const video = project.media.find((m) => m.kind === "demo_video");
   const cover = project.cover ?? project.media.find((m) => m.kind === "cover" || m.kind === "diagram");
-  const facts = [
-    categoryLabels[project.category] ?? project.category,
-    project.role,
-    yearRange(project.periodStart, project.periodEnd, project.isOngoing),
-    project.status ? statusLabels[project.status] : null,
-  ].filter(Boolean);
-  const links = [
-    ...(project.repoUrl ? [{ label: "Repository", url: project.repoUrl }] : []),
-    ...(project.demoUrl ? [{ label: "Live demo", url: project.demoUrl }] : []),
-    ...project.links,
-  ];
+  // Real screens only get the browser frame: the long captures first, then the cover. An illustration is not one.
+  const screenshots = project.media.filter((m) => m.kind === "fullpage_screenshot");
+  if (cover && cover.kind === "cover" && !isIllustration(cover)) screenshots.push(cover);
 
   return (
     <article>
@@ -36,21 +26,7 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
       <header className="container-page flex flex-col gap-s4 pt-s7">
         <h2 className="text-title wrap-break-word">{project.title}</h2>
         {project.summary ? <p className="max-w-reading text-lead text-ink-2">{project.summary}</p> : null}
-        <p className="tabular text-small text-ink-2">{facts.join(", ")}</p>
-        {project.technologies.length ? (
-          <p className="max-w-reading text-small text-ink-2">{project.technologies.map((t) => t.name).join(", ")}</p>
-        ) : null}
-        {links.length ? (
-          <p className="flex flex-wrap gap-x-s5 gap-y-s2">
-            {links.map((link) => (
-              <TextLink key={link.url} href={link.url} external>
-                {link.label}
-              </TextLink>
-            ))}
-          </p>
-        ) : project.linksNote ? (
-          <p className="text-small text-ink-2">{project.linksNote}</p>
-        ) : null}
+        <ProjectMeta project={project} />
       </header>
 
       {screenshots.length || cover ? (
@@ -58,6 +34,7 @@ export async function SheetContent({ params }: { params: Promise<{ slug: string 
           {screenshots.length ? (
             <ScreenshotPager
               title={project.title}
+              address={frameAddress(project)}
               pages={screenshots.map((shot, index) => ({
                 id: shot.id,
                 caption: shot.caption ?? `Page ${index + 1}`,
