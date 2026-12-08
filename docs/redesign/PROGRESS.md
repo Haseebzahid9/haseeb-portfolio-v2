@@ -1,4 +1,4 @@
-﻿# Redesign v4 progress
+# Redesign v4 progress
 
 Source: `FINAL_GUIDE_V4.md` (root). Authority: `docs/redesign/OWNER_DECISIONS_V4.md` (Amendment 1 first).
 Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and docs/redesign/PROGRESS.md first."
@@ -25,5 +25,8 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [ ] Prompt 19: Cleanup and release checklist
 
 ## Notes
+
+- 8 Dec: featured set to EYEON, Recruitment, NexAppra, CPU (owner: EYEON first); cap raised to 4 (migration 0010). Media and illustration banners uploaded with scripts/upload-project-media.ts.
+- Prompt 10 (owner request): show every CV item visibly, including a Leadership and activities block (Cyber Security Society, Lead; GDGoC, member; Photography Society, member), languages and soft skills. They are in the About text for now.
 
 - Prompt 0 (8 Dec 2026): see `BASELINE_AUDIT.md`. Uncommitted earlier work (tokens.css, vibe-check, admin dashboard) left in place, not reviewed for keep or drop yet.

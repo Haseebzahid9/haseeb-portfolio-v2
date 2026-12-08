@@ -176,7 +176,7 @@ export const projects = pgTable(
     check("projects_links_note_length", sql`${t.linksNote} is null or char_length(${t.linksNote}) <= 200`),
     check(
       "projects_featured_order_rule",
-      sql`(${t.isFeatured} and ${t.featuredOrder} between 1 and 2) or (not ${t.isFeatured} and ${t.featuredOrder} is null)`,
+      sql`(${t.isFeatured} and ${t.featuredOrder} between 1 and 4) or (not ${t.isFeatured} and ${t.featuredOrder} is null)`,
     ),
     check("projects_seo_title_length", sql`${t.seoTitle} is null or char_length(${t.seoTitle}) <= 60`),
     check(

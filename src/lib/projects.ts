@@ -59,13 +59,13 @@ export type PlateProject = ProjectSummary & { cover: MediaAsset };
 const hasMedia = (p: ProjectSummary): p is PlateProject => Boolean(p.cover);
 
 /**
- * Home page plates (FR-004, Addendum 02 section 5.4): the two featured projects in the owner's order. With none
- * featured, the 2 most recently published. A project without media is never a plate.
+ * Home page projects (FR-004, owner decision v4 Amendment 1): the four featured projects in the owner's order. With none
+ * featured, the 4 most recently published. A project without media is never a plate.
  */
 export function selectFeatured(all: ProjectSummary[]): PlateProject[] {
   const featured = all.filter((p) => p.isFeatured).sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
   const pool = featured.length ? featured : [...all].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
-  return pool.filter(hasMedia).slice(0, 2);
+  return pool.filter(hasMedia).slice(0, 4);
 }
 
 /** Everything published that is not a plate, full entries before the smaller work. */

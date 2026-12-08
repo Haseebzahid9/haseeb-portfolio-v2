@@ -1,0 +1,2 @@
+ALTER TABLE "projects" DROP CONSTRAINT "projects_featured_order_rule";--> statement-breakpoint
+ALTER TABLE "projects" ADD CONSTRAINT "projects_featured_order_rule" CHECK (("projects"."is_featured" and "projects"."featured_order" between 1 and 4) or (not "projects"."is_featured" and "projects"."featured_order" is null));

@@ -125,14 +125,14 @@ describe("home sections and navigation (FR-111, FR-121)", () => {
 describe("featured selection (FR-004)", () => {
   const cover = { id: "c", kind: "cover" as const, base: "p/c", width: 1280, height: 800, alt: "Screen", isDecorative: false, caption: null, longDescription: null, annotations: [] };
 
-  it("uses featured projects in the owner's order, at most 2", () => {
+  it("uses featured projects in the owner's order, at most 4", () => {
     const all = [5, 3, 1, 4, 2].map((n) => project(`p${n}`, { isFeatured: true, featuredOrder: n, cover }));
-    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p1", "p2"]);
+    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p1", "p2", "p3", "p4"]);
   });
 
-  it("falls back to the 2 most recently published", () => {
+  it("falls back to the 4 most recently published", () => {
     const all = [1, 2, 3, 4].map((n) => project(`p${n}`, { publishedAt: `2026-0${n}-01T00:00:00.000Z`, cover }));
-    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p4", "p3"]);
+    expect(selectFeatured(all).map((p) => p.slug)).toEqual(["p4", "p3", "p2", "p1"]);
   });
 
   it("never makes a plate of a project without media, and lists it in the index", () => {

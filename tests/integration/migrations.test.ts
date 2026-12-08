@@ -101,11 +101,11 @@ describe("constraints", () => {
     await expect(pg.exec(addProject("banking-management-system"))).rejects.toThrow(/unique/i);
   });
 
-  it("allow at most two featured positions and no duplicates (FR-070, Addendum 02 section 5.4)", async () => {
-    for (let i = 1; i <= 2; i++) {
+  it("allow at most four featured positions and no duplicates (FR-070, owner decision v4)", async () => {
+    for (let i = 1; i <= 4; i++) {
       await pg.exec(addProject(`featured-${i}`, ", is_featured, featured_order", `, true, ${i}`));
     }
-    await expect(pg.exec(addProject("featured-3", ", is_featured, featured_order", ", true, 3"))).rejects.toThrow(
+    await expect(pg.exec(addProject("featured-5", ", is_featured, featured_order", ", true, 5"))).rejects.toThrow(
       /featured_order_rule/,
     );
     await expect(pg.exec(addProject("featured-dup", ", is_featured, featured_order", ", true, 2"))).rejects.toThrow(

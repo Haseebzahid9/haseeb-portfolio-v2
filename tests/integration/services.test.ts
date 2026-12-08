@@ -240,8 +240,8 @@ describe("featured projects (FR-070)", () => {
     expect(await order()).toEqual([ids[1], ids[3]]);
   });
 
-  it("rejects more than 2, duplicates and unpublished projects, leaving the list unchanged", async () => {
-    await expect(setFeaturedProjects(db, [ids[0], ids[1], ids[2]])).rejects.toBeInstanceOf(ValidationError);
+  it("rejects more than 4, duplicates and unpublished projects, leaving the list unchanged", async () => {
+    await expect(setFeaturedProjects(db, [ids[0], ids[1], ids[2], ids[4], ids[5]])).rejects.toBeInstanceOf(ValidationError);
     await expect(setFeaturedProjects(db, [ids[0], ids[0]])).rejects.toBeInstanceOf(ValidationError);
     await db.update(projects).set({ publication: "draft" }).where(eq(projects.id, ids[2]));
     await expect(setFeaturedProjects(db, [ids[2]])).rejects.toMatchObject({ code: "VALIDATION_FAILED" });
