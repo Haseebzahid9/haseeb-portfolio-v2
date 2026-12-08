@@ -45,6 +45,10 @@ export type ProjectSummary = {
   /** The architecture diagram, used as the cover when there is no image. */
   diagram?: MediaAsset | null;
   otherWorkLine: string | null;
+  /** Featured projects only: up to three bullets from the features section, further screenshots and the demo. */
+  highlights?: string[];
+  screens?: MediaAsset[];
+  video?: MediaAsset | null;
   /** Primary technologies first, in the owner's order. */
   technologies: { name: string; slug: string }[];
 };

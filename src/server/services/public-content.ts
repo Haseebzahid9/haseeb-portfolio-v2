@@ -69,7 +69,30 @@ async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSum
     .where(and(inArray(projectMedia.projectId, ids), eq(projectMedia.kind, "diagram")))
     .orderBy(asc(projectMedia.sortOrder));
 
+  // The home page cards also need bullets, more screens and the demo; only featured projects pay for them.
+  const featuredIds = rows.flatMap((p) => (p.isFeatured ? [p.id] : []));
+  const extras = featuredIds.length
+    ? await db
+        .select()
+        .from(projectMedia)
+        .where(and(inArray(projectMedia.projectId, featuredIds), inArray(projectMedia.kind, ["fullpage_screenshot", "gallery", "demo_video"])))
+        .orderBy(asc(projectMedia.sortOrder), asc(projectMedia.createdAt))
+    : [];
+  const features = featuredIds.length
+    ? await db
+        .select({ projectId: projectSections.projectId, bodyMd: projectSections.bodyMd })
+        .from(projectSections)
+        .where(and(inArray(projectSections.projectId, featuredIds), eq(projectSections.type, "features"), eq(projectSections.isVisible, true)))
+    : [];
+
   return rows.map((p) => {
+    const mine = extras.filter((m) => m.projectId === p.id);
+    const demo = mine.find((m) => m.kind === "demo_video");
+    const highlights = features
+      .filter((f) => f.projectId === p.id)
+      .flatMap((f) => f.bodyMd.split("\n"))
+      .flatMap((line) => (line.startsWith("- ") ? [line.slice(2).trim()] : []))
+      .slice(0, 3);
     const diagram = diagrams.find((m) => m.projectId === p.id);
     const cover = covers.find((m) => m.id === p.coverMediaId);
     return {
@@ -93,6 +116,9 @@ async function toSummaries(db: Database, rows: ProjectRow[]): Promise<ProjectSum
       otherWorkLine: p.otherWorkLine,
       cover: cover ? toMediaAsset(cover) : null,
       diagram: diagram ? toMediaAsset(diagram) : null,
+      highlights,
+      screens: mine.filter((m) => m.kind !== "demo_video").map(toMediaAsset),
+      video: demo ? toMediaAsset(demo) : null,
       technologies: used.filter((t) => t.projectId === p.id).map(({ name, slug }) => ({ name, slug })),
     };
   });

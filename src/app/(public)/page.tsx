@@ -9,7 +9,7 @@ import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Hero } from "@/components/public/Hero";
 import { JsonLd } from "@/components/public/JsonLd";
-import { ProjectPlate } from "@/components/public/ProjectPlate";
+import { FeaturedProject } from "@/components/public/FeaturedProject";
 import { Section } from "@/components/public/Section";
 import { SectionRail } from "@/components/public/SectionRail";
 import { TechMarquee } from "@/components/public/TechMarquee";
@@ -67,9 +67,13 @@ export default async function HomePage() {
       case "projects":
         return (
           <Section id="projects" {...head}>
-            {plates.map((project, position) => (
-              <ProjectPlate key={project.slug} project={project} number={position + 1} />
-            ))}
+            <div className="flex flex-col gap-s6">
+              {plates.map((project, position) => (
+                <Reveal key={project.slug}>
+                  <FeaturedProject project={project} number={position + 1} />
+                </Reveal>
+              ))}
+            </div>
             {/* No other project list on the home page (Amendment 1), only the way to all of them. */}
             {allProjects.length ? (
               <p className="mt-s6 text-center">

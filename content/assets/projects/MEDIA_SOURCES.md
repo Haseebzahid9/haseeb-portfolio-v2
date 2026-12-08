@@ -61,3 +61,5 @@ No media yet. The repository's `screenshots/` folder holds only a placeholder, a
 - Videos are WebM (VP8) from Playwright, 1440 x 900; compress before upload and load with `preload="none"` and a poster.
 - The ShopEase and portal screens contain emoji characters in the projects' own UI. The site's no-emoji rule covers this portfolio's own copy, not screenshots of other projects; flag if the owner wants them avoided.
 - No media yet for: EYEON, Secure Document Management System, Used Car Price Prediction, AI GitHub Project Reviewer, Movie Recommendation System, Banking Management System and the smaller projects.
+
+- 8 Dec: the blank loading lead-in (1.75 to 3.75 s) was trimmed from every demo video except demo-job-search.webm by re-recording each from the trim point in Chromium (VP8).
