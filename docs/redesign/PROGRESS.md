@@ -22,7 +22,7 @@ Resume with: "Resume from Prompt N. Read docs/redesign/OWNER_DECISIONS_V4.md and
 - [x] Prompt 16: Responsive, accessibility, performance and motion pass (public routes and admin login; signed-in admin not checked. Lighthouse at normal CPU: home 99, case study 94)
 - [x] Prompt 17: Analytics and AI guide polish (no live Gemini answer tested: no key set; signed-in admin not checked)
 - [x] Prompt 18: Final visual QA and tests (see FINAL_QA_REPORT.md; signed-in admin screenshots not captured)
-- [ ] Prompt 19: Cleanup and release checklist
+- [x] Prompt 19: Cleanup and release checklist (safe cleanup done, see RELEASE_CHECKLIST.md; nothing deployed)
 
 ## Notes
 
