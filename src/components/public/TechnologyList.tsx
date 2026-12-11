@@ -99,9 +99,9 @@ function Group({ group }: { group: SkillGroup }) {
 export function TechnologyList({ groups }: { groups: SkillGroup[] }) {
   if (!groups.length) return null;
   return (
-    <ul className="grid gap-s5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="columns-1 gap-s5 md:columns-2 lg:columns-3">
       {groups.map((group) => (
-        <li key={group.id} className="flex min-w-0">
+        <li key={group.id} className="mb-s5 flex min-w-0 break-inside-avoid">
           <Group group={group} />
         </li>
       ))}

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/admin/projects",
+  usePathname: () => "/haseebali1977/projects",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
 }));
 
@@ -27,7 +27,7 @@ describe("admin shell (owner decision 9)", () => {
     const nav = screen.getAllByRole("navigation", { name: "Admin" })[0];
     expect(within(nav).getByRole("link", { name: "Projects" }).getAttribute("aria-current")).toBe("page");
     expect(within(nav).getByRole("link", { name: /^Messages\s*3\s*unread$/ })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "3 unread messages" }).getAttribute("href")).toBe("/admin/messages");
+    expect(screen.getByRole("link", { name: "3 unread messages" }).getAttribute("href")).toBe("/haseebali1977/messages");
     expect(screen.getByRole("button", { name: "Search" })).toBeTruthy();
 
     const collapse = screen.getByRole("button", { name: "Collapse sidebar" });

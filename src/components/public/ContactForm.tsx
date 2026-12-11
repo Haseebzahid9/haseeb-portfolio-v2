@@ -5,7 +5,6 @@ import { Check } from "@phosphor-icons/react/dist/ssr/Check";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/public/Button";
 import { Field, TextareaField } from "@/components/public/Field";
-import { enquiryLabels, enquiryTypes } from "@/lib/contact-options";
 import { track } from "@/lib/analytics/client";
 
 type Values = { name: string; email: string; enquiryType: string; company: string; message: string; website: string };
@@ -24,7 +23,7 @@ declare global {
 }
 
 /** Fields in page order, so focus can go to the first invalid one (FR-032). */
-const order: (keyof Values)[] = ["name", "email", "enquiryType", "company", "message"];
+const order: (keyof Values)[] = ["name", "email", "message"];
 
 // Fetched when the form is first used, so pages with a form do not carry the validator on load (NFR-004).
 const loadSchema = () => import("@/lib/schemas/contact");
@@ -41,7 +40,16 @@ async function validate(values: Values): Promise<Errors> {
 }
 
 /** The contact form (FR-031 to FR-040). The server validates again with the same schema. */
-export function ContactForm({ email, replyTimeText }: { email?: string; replyTimeText?: string }) {
+export function ContactForm({
+  email,
+  replyTimeText,
+  headingLevel: Heading = "h2",
+}: {
+  email?: string;
+  replyTimeText?: string;
+  /** One level below the section heading, so the page outline stays in order. */
+  headingLevel?: "h2" | "h3";
+}) {
   const form = useRef<HTMLFormElement>(null);
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
@@ -123,15 +131,15 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
 
   if (status === "sent") {
     return (
-      <div className="flex max-w-form flex-col gap-s4" role="status">
-        <span aria-hidden="true" className="pop inline-grid size-icon place-items-center rounded-chip bg-success-wash text-success">
+      <div className="contact-rise flex flex-col items-center gap-s4 py-s6 text-center" role="status">
+        <span aria-hidden="true" className="pop inline-grid size-target place-items-center rounded-chip bg-success-wash text-success">
           {/* vibe-ignore: Check confirms that the message was sent */}
           <Check size={20} />
         </span>
-        <h2 ref={successHeading} tabIndex={-1} className="text-heading outline-none">
-          Message sent
-        </h2>
-        <p className="text-body">{replyTimeText ?? "Thank you. I will reply as soon as I can."}</p>
+        <Heading ref={successHeading} tabIndex={-1} className="text-heading outline-none">
+          Thanks, message received
+        </Heading>
+        <p className="text-body text-ink-2">{replyTimeText ?? "Thank you. I will reply as soon as I can."}</p>
         <div>
           <Button
             variant="outline"
@@ -150,10 +158,14 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
   }
 
   return (
-    <form ref={form} onSubmit={onSubmit} onFocus={() => void loadSchema()} noValidate className="flex max-w-form flex-col gap-s5">
+    <form ref={form} onSubmit={onSubmit} onFocus={() => void loadSchema()} noValidate className="flex flex-col gap-s5" aria-labelledby="contact-form-title">
+      <Heading id="contact-form-title" className="text-heading text-center">
+        Send a message
+      </Heading>
       <Field
         label="Name"
         name="name"
+        placeholder="Your name"
         autoComplete="name"
         required
         value={values.name}
@@ -163,6 +175,7 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
       <Field
         label="Email"
         name="email"
+        placeholder="you@company.com"
         type="email"
         autoComplete="email"
         required
@@ -170,37 +183,10 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
         error={errors.email}
         onChange={(e) => set("email", e.target.value)}
       />
-      <div className="flex flex-col gap-s2">
-        <label htmlFor="contact-type" className="text-label font-medium text-ink">
-          What is this about?
-        </label>
-        <select
-          id="contact-type"
-          name="enquiryType"
-          value={values.enquiryType}
-          onChange={(e) => set("enquiryType", e.target.value)}
-          className="min-h-field w-full rounded-button border border-control bg-surface px-s3 text-body text-ink focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
-        >
-          <option value="">Choose one (optional)</option>
-          {enquiryTypes.map((type) => (
-            <option key={type} value={type}>
-              {enquiryLabels[type]}
-            </option>
-          ))}
-        </select>
-      </div>
-      <Field
-        label="Company"
-        name="company"
-        autoComplete="organization"
-        hint="Optional"
-        value={values.company}
-        error={errors.company}
-        onChange={(e) => set("company", e.target.value)}
-      />
       <TextareaField
         label="Message"
         name="message"
+        placeholder="Tell me about your project or role..."
         required
         value={values.message}
         error={errors.message}
@@ -235,11 +221,9 @@ export function ContactForm({ email, replyTimeText }: { email?: string; replyTim
           ) : null}
         </p>
       ) : null}
-      <div>
-        <Button type="submit" loading={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}
-        </Button>
-      </div>
+      <Button type="submit" pill loading={status === "sending"} className="w-full">
+        {status === "sending" ? "Sending" : "Send message"}
+      </Button>
     </form>
   );
 }

@@ -13,7 +13,7 @@ export function MessageList({ rows, open }: { rows: Row[]; open?: string }) {
       {rows.map((m) => (
         <li key={m.id}>
           <Link
-            href={`/admin/messages/${m.id}`}
+            href={`/haseebali1977/messages/${m.id}`}
             aria-current={m.id === open ? "page" : undefined}
             className={cn("flex items-start gap-s3 rounded-card border bg-surface p-s4 shadow-card hover:border-accent", m.id === open ? "border-accent bg-accent-wash" : "border-rule")}
           >

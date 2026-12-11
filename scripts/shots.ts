@@ -50,8 +50,8 @@ async function signIn(page: Page): Promise<boolean> {
   await page.getByLabel(/email/i).fill(email);
   await page.getByLabel(/password/i).fill(password);
   await page.getByRole("button", { name: /sign in/i }).click();
-  await page.waitForURL((url) => !url.pathname.startsWith("/admin/login"), { timeout: 15_000 }).catch(() => undefined);
-  return !new URL(page.url()).pathname.startsWith("/admin/login");
+  await page.waitForURL((url) => !url.pathname.startsWith("/haseebali1977/login"), { timeout: 15_000 }).catch(() => undefined);
+  return !new URL(page.url()).pathname.startsWith("/haseebali1977/login");
 }
 
 async function main() {
@@ -74,7 +74,7 @@ async function main() {
       { name: "contact", url: "/contact" },
       { name: "privacy", url: "/privacy" },
       { name: "terms", url: "/terms" },
-      { name: "admin", url: "/admin", admin: true },
+      { name: "admin", url: "/haseebali1977", admin: true },
     ];
     const pages = onlyPages
       ? onlyPages.map((raw) => {

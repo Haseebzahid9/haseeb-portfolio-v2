@@ -5,7 +5,7 @@ import { heroSeenScript } from "@/lib/hero";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Refreshes the Supabase session cookie on admin routes and redirects signed-out visitors to the login page.
+ * Refreshes the Supabase session cookie on admin routes and sends signed-out visitors to the homepage. The owner area lives at /haseebali1977; /admin does not exist.
  * This is a convenience, not the security boundary: every admin page and handler also calls requireAdmin() (SEC-02).
  */
 let heroHash: Promise<string> | undefined;
@@ -48,13 +48,11 @@ export async function proxy(request: NextRequest) {
     });
     const { data } = await supabase.auth.getUser();
 
-    const isAdminPage = path === "/admin" || path.startsWith("/admin/");
-    const isOpenPage = path === "/admin/login" || path === "/admin/forbidden";
+    const isAdminPage = path === "/haseebali1977" || path.startsWith("/haseebali1977/");
+    const isOpenPage = path === "/haseebali1977/login" || path === "/haseebali1977/forbidden";
     if (isAdminPage && !isOpenPage && !data.user) {
-      const login = request.nextUrl.clone();
-      login.pathname = "/admin/login";
-      login.search = `?next=${encodeURIComponent(path)}`;
-      response = NextResponse.redirect(login);
+      // Signed-out visitors learn nothing about this area: they land on the homepage.
+      response = NextResponse.redirect(new URL("/", request.url));
     }
   }
 
@@ -66,5 +64,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/v1/admin/:path*"],
+  matcher: ["/haseebali1977/:path*", "/api/v1/admin/:path*"],
 };

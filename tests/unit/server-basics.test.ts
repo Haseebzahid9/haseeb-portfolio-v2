@@ -59,24 +59,24 @@ describe("origin check (SEC-05)", () => {
 
 describe("safeNext (FR-052)", () => {
   it("keeps paths inside /admin", () => {
-    expect(safeNext("/admin/projects")).toBe("/admin/projects");
-    expect(safeNext("/admin/messages?status=unread")).toBe("/admin/messages?status=unread");
+    expect(safeNext("/haseebali1977/projects")).toBe("/haseebali1977/projects");
+    expect(safeNext("/haseebali1977/messages?status=unread")).toBe("/haseebali1977/messages?status=unread");
   });
   it.each([
     "https://evil.example",
     "//evil.example",
     "/\\evil.example",
     "/adminx",
-    "/admin/../etc",
-    "/admin//evil.example",
+    "/haseebali1977/../etc",
+    "/haseebali1977//evil.example",
     "javascript:alert(1)",
-    "/admin/login",
-    "/admin/forbidden",
+    "/haseebali1977/login",
+    "/haseebali1977/forbidden",
     "",
     null,
     undefined,
   ])("falls back to /admin for %s", (value) => {
-    expect(safeNext(value)).toBe("/admin");
+    expect(safeNext(value)).toBe("/haseebali1977");
   });
 });
 

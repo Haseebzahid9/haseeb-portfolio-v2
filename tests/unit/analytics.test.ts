@@ -45,7 +45,7 @@ describe("tracking consent", () => {
     expect(trackingAllowed({ ...allowed, doNotTrack: true })).toBe(false);
     expect(trackingAllowed({ ...allowed, gpc: true })).toBe(false);
     expect(trackingAllowed({ ...allowed, automated: true })).toBe(false);
-    expect(trackingAllowed({ ...allowed, path: "/admin/messages" })).toBe(false);
+    expect(trackingAllowed({ ...allowed, path: "/haseebali1977/messages" })).toBe(false);
   });
 
   it("starts a new session after 30 minutes without activity", () => {

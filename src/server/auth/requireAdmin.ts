@@ -32,8 +32,8 @@ export async function requireAdminPage(): Promise<AdminSession> {
   try {
     return await requireAdmin();
   } catch (error) {
-    if (error instanceof AuthError) redirect("/admin/login");
-    if (error instanceof ForbiddenError) redirect("/admin/forbidden");
+    if (error instanceof AuthError) redirect("/");
+    if (error instanceof ForbiddenError) redirect("/haseebali1977/forbidden");
     throw error;
   }
 }

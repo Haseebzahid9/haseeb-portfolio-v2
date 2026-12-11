@@ -10,7 +10,7 @@ export function SignOutButton({ tone }: { tone?: "default" | "on-navy" } = {}) {
   async function signOut() {
     setBusy(true);
     await fetch("/api/v1/admin/auth/logout", { method: "POST" }).catch(() => undefined);
-    router.replace("/admin/login");
+    router.replace("/haseebali1977/login");
     router.refresh();
   }
   return (

@@ -57,7 +57,7 @@ test("home sections follow the order in Addendum 01", async ({ page }) => {
     "Education",
     "Technologies",
     "Certificates",
-    "Contact",
+    "Let’s build something together",
   ]);
 });
 

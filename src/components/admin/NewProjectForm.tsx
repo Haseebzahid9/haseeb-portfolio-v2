@@ -22,7 +22,7 @@ export function NewProjectForm() {
         const result = await sendJson<{ id: string }>("/api/v1/admin/projects", "POST", { title });
         setBusy(false);
         if (!result.ok) return setError(result.fields.title ?? result.message);
-        router.push(`/admin/projects/${result.data.id}`);
+        router.push(`/haseebali1977/projects/${result.data.id}`);
       }}
     >
       <Field className="flex-1" label="New project title" value={title} error={error} onChange={(e) => setTitle(e.target.value)} />

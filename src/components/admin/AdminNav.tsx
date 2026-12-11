@@ -24,24 +24,24 @@ export const adminGroups = [
   {
     title: "Watch",
     items: [
-      { href: "/admin", label: "Dashboard", icon: SquaresFour },
-      { href: "/admin/visitors", label: "Visitors", icon: ChartLine },
-      { href: "/admin/messages", label: "Messages", icon: Envelope },
-      { href: "/admin/guide", label: "Guide", icon: ChatText },
-      { href: "/admin/activity", label: "Activity", icon: ClockCounterClockwise },
+      { href: "/haseebali1977", label: "Dashboard", icon: SquaresFour },
+      { href: "/haseebali1977/visitors", label: "Visitors", icon: ChartLine },
+      { href: "/haseebali1977/messages", label: "Messages", icon: Envelope },
+      { href: "/haseebali1977/guide", label: "Guide", icon: ChatText },
+      { href: "/haseebali1977/activity", label: "Activity", icon: ClockCounterClockwise },
     ],
   },
   {
     title: "Edit",
     items: [
-      { href: "/admin/projects", label: "Projects", icon: FolderSimple },
-      { href: "/admin/experience", label: "Experience", icon: Briefcase },
-      { href: "/admin/education", label: "Education", icon: GraduationCap },
-      { href: "/admin/skills", label: "Skills", icon: Stack },
-      { href: "/admin/certificates", label: "Certificates", icon: Certificate },
-      { href: "/admin/resume", label: "Resume", icon: FileText },
-      { href: "/admin/review", label: "Needs review", icon: CheckSquare },
-      { href: "/admin/settings", label: "Settings", icon: Gear },
+      { href: "/haseebali1977/projects", label: "Projects", icon: FolderSimple },
+      { href: "/haseebali1977/experience", label: "Experience", icon: Briefcase },
+      { href: "/haseebali1977/education", label: "Education", icon: GraduationCap },
+      { href: "/haseebali1977/skills", label: "Skills", icon: Stack },
+      { href: "/haseebali1977/certificates", label: "Certificates", icon: Certificate },
+      { href: "/haseebali1977/resume", label: "Resume", icon: FileText },
+      { href: "/haseebali1977/review", label: "Needs review", icon: CheckSquare },
+      { href: "/haseebali1977/settings", label: "Settings", icon: Gear },
     ],
   },
 ];
@@ -54,7 +54,7 @@ export function AdminNav({ unread, collapsed = false, onNavigate }: { unread: nu
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const glide = useId();
-  const active = (href: string) => (href === "/admin" ? pathname === href : pathname.startsWith(href));
+  const active = (href: string) => (href === "/haseebali1977" ? pathname === href : pathname.startsWith(href));
   return (
     <motion.nav layoutRoot aria-label="Admin" className="flex flex-col gap-s4 text-small">
       {adminGroups.map((group) => (
@@ -62,7 +62,7 @@ export function AdminNav({ unread, collapsed = false, onNavigate }: { unread: nu
           <p className={cn("px-s2 text-label text-on-navy-2", collapsed && "sr-only")}>{group.title}</p>
           {group.items.map((item) => {
             const on = active(item.href);
-            const badge = item.href === "/admin/messages" && unread > 0;
+            const badge = item.href === "/haseebali1977/messages" && unread > 0;
             return (
               <Link
                 key={item.href}

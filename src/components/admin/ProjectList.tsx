@@ -151,7 +151,7 @@ export function ProjectList({ rows }: { rows: ProjectRow[] }) {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-s3">
-                <Link href={`/admin/projects/${p.id}`} className="rounded-button">
+                <Link href={`/haseebali1977/projects/${p.id}`} className="rounded-button">
                   <EditPill />
                   <span className="sr-only">Edit {p.title}</span>
                 </Link>

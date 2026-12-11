@@ -50,7 +50,7 @@ export function LoginForm({ next, forbidden }: { next?: string; forbidden?: bool
       });
       const body = await response.json().catch(() => null);
       if (response.ok) {
-        window.location.assign(body?.data?.next ?? "/admin");
+        window.location.assign(body?.data?.next ?? "/haseebali1977");
         return;
       }
       const message =

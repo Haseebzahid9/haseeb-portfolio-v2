@@ -154,7 +154,7 @@ export function ProjectEditor({ project, skillGroups }: { project: EditorProject
   async function remove() {
     const result = await sendJson(`/api/v1/admin/projects/${project.id}`, "DELETE", { confirmTitle: confirm });
     if (!result.ok) return setDelMsg(result.message);
-    router.replace("/admin/projects");
+    router.replace("/haseebali1977/projects");
     router.refresh();
   }
 

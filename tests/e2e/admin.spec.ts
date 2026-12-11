@@ -2,29 +2,31 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("admin access (E2E-07, FR-053)", () => {
-  test("signed-out visitors are redirected from /admin to the login page", async ({ page }) => {
-    await page.goto("/admin");
-    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin$/);
-    await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
+  test("the old /admin address does not exist", async ({ request }) => {
+    for (const path of ["/admin", "/admin/login", "/admin/projects"]) {
+      expect((await request.get(path)).status(), path).toBe(404);
+    }
   });
 
-  test("a deep admin link keeps its destination in next", async ({ page }) => {
-    await page.goto("/admin/projects");
-    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fprojects$/);
+  test("signed-out visitors are sent to the homepage from the owner area", async ({ page }) => {
+    for (const path of ["/haseebali1977", "/haseebali1977/projects"]) {
+      await page.goto(path);
+      await expect(page, path).toHaveURL(/\/$/);
+    }
   });
 
   test("the Visitors report and its CSV export need a signed-in owner (Addendum 02 section 7)", async ({
     page,
     request,
   }) => {
-    await page.goto("/admin/visitors");
-    await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fvisitors$/);
+    await page.goto("/haseebali1977/visitors");
+    await expect(page).toHaveURL(/\/$/);
     const response = await request.get("/api/v1/admin/analytics/export?kind=events&range=7d");
     expect(response.status()).toBe(401);
   });
 
   test("admin responses are not cached or indexed (SEC-15)", async ({ request }) => {
-    const response = await request.get("/admin/login");
+    const response = await request.get("/haseebali1977/login");
     expect(response.headers()["x-robots-tag"]).toContain("noindex");
     expect(response.headers()["cache-control"]).toContain("no-store");
     expect(await response.text()).toContain('name="robots" content="noindex, nofollow"');
@@ -62,7 +64,7 @@ test.describe("admin access (E2E-07, FR-053)", () => {
 
 test.describe("login page", () => {
   test("has no serious accessibility violations", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     await expect(page.getByLabel(/Email/)).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -70,7 +72,7 @@ test.describe("login page", () => {
   });
 
   test("uses portfolio identity and offers only owner sign-in", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
     await expect(page.getByText("Sign in to access your admin dashboard.")).toBeVisible();
     const portrait = page.getByRole("img", { name: "Haseeb Raza", exact: true });
@@ -87,7 +89,7 @@ test.describe("login page", () => {
   test("keeps branding text inside the navy panel and outside the curved divider", async ({ page, isMobile }) => {
     test.skip(isMobile, "Desktop and tablet dimensions cover the divider layout.");
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
 
     const branding = page.locator(".admin-login-branding");
     const content = page.locator(".admin-login-brand-content");
@@ -120,7 +122,7 @@ test.describe("login page", () => {
     isMobile,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
 
     const branding = page.locator(".admin-login-branding");
     const logo = branding.getByRole("img", { name: "Haseeb Raza Portfolio" });
@@ -157,7 +159,7 @@ test.describe("login page", () => {
   });
 
   test("uses the approved pill controls and branded sign-in treatment", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
 
     const email = page.getByLabel(/Email/);
     const password = page.getByLabel(/Password/);
@@ -183,7 +185,7 @@ test.describe("login page", () => {
   test("adds subtle pointer parallax to the branding panel on desktop", async ({ page, isMobile }) => {
     test.skip(isMobile, "Pointer parallax is for fine-pointer desktop devices.");
 
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     const branding = page.locator(".admin-login-branding");
     const bounds = await branding.boundingBox();
     if (!bounds) throw new Error("The branding panel has no visible bounds.");
@@ -199,7 +201,7 @@ test.describe("login page", () => {
   test("keeps the portrait anchored while allowing gentle float and background parallax", async ({ page, isMobile }) => {
     test.skip(isMobile, "Pointer interactions are for fine-pointer desktop devices.");
 
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     const portraitWrap = page.locator(".admin-login-portrait-wrap");
     const portraitFrame = page.locator(".admin-login-portrait-frame");
     const brandContent = page.locator(".admin-login-brand-content");
@@ -224,7 +226,7 @@ test.describe("login page", () => {
   });
 
   test("shows and hides the password without clearing it", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     const password = page.getByLabel(/Password/);
     await password.fill("correct horse battery staple");
     await expect(password).toHaveAttribute("type", "password");
@@ -237,7 +239,7 @@ test.describe("login page", () => {
 
   test("fits a 360px mobile viewport without horizontal scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
@@ -245,7 +247,7 @@ test.describe("login page", () => {
   test("shows inline errors, keeps input and moves focus to the first invalid field (FR-032 pattern)", async ({
     page,
   }) => {
-    await page.goto("/admin/login");
+    await page.goto("/haseebali1977/login");
     await page.getByLabel(/Password/).fill("something");
     await page.getByRole("button", { name: "Sign In" }).click();
     const email = page.getByLabel(/Email/);
@@ -256,7 +258,7 @@ test.describe("login page", () => {
   });
 
   test("works by keyboard alone and shows the forbidden message", async ({ page }) => {
-    await page.goto("/admin/login?error=forbidden");
+    await page.goto("/haseebali1977/login?error=forbidden");
     await expect(page.locator("main").getByRole("alert")).toHaveText("This account does not have access.");
     await page.keyboard.press("Tab");
     await expect(page.getByLabel(/Email/)).toBeFocused();
@@ -265,7 +267,7 @@ test.describe("login page", () => {
   test("login page still renders when next points off-site (the redirect itself is covered by safeNext tests)", async ({
     page,
   }) => {
-    await page.goto("/admin/login?next=https%3A%2F%2Fevil.example");
+    await page.goto("/haseebali1977/login?next=https%3A%2F%2Fevil.example");
     await expect(page.getByRole("heading", { name: "Welcome back", level: 1 })).toBeVisible();
   });
 });

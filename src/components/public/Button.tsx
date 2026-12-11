@@ -10,6 +10,8 @@ type Common = {
   variant?: ButtonVariant;
   /** Set on a navy band. */
   tone?: "default" | "on-navy";
+  /** Fully rounded ends, for the one primary action of a card. */
+  pill?: boolean;
   /** Shows a spinner before the label and disables the control. The label stays. */
   loading?: boolean;
   className?: string;
@@ -32,7 +34,7 @@ export type ButtonProps = AsButton | AsLink;
 
 // UI_UX 7.6. Hover and press change colour and transform only (never transition: all).
 const base =
-  "inline-flex min-h-target items-center justify-center gap-s2 rounded-button px-s4 " +
+  "inline-flex min-h-target items-center justify-center gap-s2 px-s4 " +
   "text-small font-medium transition-[background-color,border-color,color,transform] " +
   "duration-(--dur-press) ease-out active:scale-[0.97] lg:pointer-fine:min-h-target-fine " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -52,8 +54,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 export function Button(props: ButtonProps) {
-  const { variant = "primary", tone = "default", loading = false, className, children } = props;
-  const classes = cn(base, tone === "on-navy" ? (onNavy[variant] ?? variants[variant]) : variants[variant], className);
+  const { variant = "primary", tone = "default", loading = false, pill = false, className, children } = props;
+  const classes = cn(base, pill ? "rounded-chip" : "rounded-button", tone === "on-navy" ? (onNavy[variant] ?? variants[variant]) : variants[variant], className);
   const content = (
     <>
       {loading ? <Icon icon={CircleNotch} size="inline" className="animate-spin" /> : null}
@@ -62,7 +64,8 @@ export function Button(props: ButtonProps) {
   );
 
   if (props.href !== undefined) {
-    const { href, scroll, variant: _v, tone: _t, loading: _l, className: _c, children: _ch, ...rest } = props;
+    const { href, scroll, variant: _v, tone: _t, loading: _l, pill: _p, className: _c, children: _ch, ...rest } = props;
+    void _p;
     void _v;
     void _t;
     void _l;
@@ -81,7 +84,8 @@ export function Button(props: ButtonProps) {
     );
   }
 
-  const { variant: _v, tone: _t, loading: _l, className: _c, children: _ch, type = "button", disabled, ...rest } = props;
+  const { variant: _v, tone: _t, loading: _l, pill: _p, className: _c, children: _ch, type = "button", disabled, ...rest } = props;
+  void _p;
   void _v;
   void _t;
   void _l;

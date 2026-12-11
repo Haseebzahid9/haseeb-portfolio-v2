@@ -12,7 +12,7 @@ import { contentSpec } from "@/lib/admin-content-spec";
 import type { ImageTarget } from "@/lib/schemas/admin";
 import type { ContentResource } from "@/lib/schemas/content";
 
-type Item = Value & { id: string; updatedAt?: string };
+export type Item = Value & { id: string; updatedAt?: string };
 
 const imageSlots: Partial<Record<ContentResource, { target: ImageTarget; field: "logoBase" | "imageBase"; label: string }[]>> = {
   experience: [{ target: "experience-logo", field: "logoBase", label: "Company logo" }],
@@ -25,7 +25,7 @@ const imageSlots: Partial<Record<ContentResource, { target: ImageTarget; field: 
 };
 
 /** Empty lines in list fields are dropped before saving. */
-function prepare(resource: ContentResource, value: Value): Value {
+export function prepare(resource: ContentResource, value: Value): Value {
   const out: Value = { ...value };
   for (const field of contentSpec[resource].fields) {
     if (field.kind === "lines") out[field.name] = ((out[field.name] as string[]) ?? []).map((s) => s.trim()).filter(Boolean);
@@ -38,7 +38,7 @@ function prepare(resource: ContentResource, value: Value): Value {
   return out;
 }
 
-function ItemForm({
+export function ItemForm({
   resource,
   initial,
   context,

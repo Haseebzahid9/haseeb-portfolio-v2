@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { sendJson } from "@/components/admin/api";
 import { FileDrop } from "@/components/admin/FileDrop";
 import { FormMessage } from "@/components/admin/FormControls";
+import { ImageAdjust } from "@/components/admin/ImageAdjust";
 import { uploadFile } from "@/components/admin/MediaManager";
 import { Button } from "@/components/public/Button";
 import { Field } from "@/components/public/Field";
@@ -35,6 +36,25 @@ export function ImageSlot({
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const certificate = target === "certificate-image";
+  const adjustable = certificate || target === "portrait";
+  const [adjusting, setAdjusting] = useState(false);
+  // A small preview of the chosen file, so the owner sees it before pressing OK.
+  const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+  useEffect(() => () => (preview ? URL.revokeObjectURL(preview) : undefined), [preview]);
+
+  async function adjustCurrent() {
+    if (!current) return;
+    setError("");
+    try {
+      const response = await fetch(certificate ? imageUrl(current, 1280, "site") : siteImageUrl(current));
+      if (!response.ok) throw new Error("fetch");
+      const blob = await response.blob();
+      setFile(new File([blob], "current.webp", { type: blob.type || "image/webp" }));
+      setAdjusting(true);
+    } catch {
+      setError("The current picture could not be loaded for editing. Upload it again to edit it.");
+    }
+  }
 
   function finish(result: { base: string | null; updatedAt: string | null }) {
     setCurrent(result.base);
@@ -84,28 +104,68 @@ export function ImageSlot({
       ) : (
         <p className="text-small text-ink-2">{target === "portrait" ? "Using the photo that came with the site." : "None yet."}</p>
       )}
-      <FileDrop
-        key={current ?? "none"}
-        id={inputId}
-        accept={target === "portrait" || certificate ? "image/jpeg,image/png,image/webp,image/avif" : "image/png,image/webp"}
-        hint={target === "portrait" || certificate ? "JPEG, PNG, WebP or AVIF" : "PNG or WebP"}
-        onFile={setFile}
-      />
-      {certificate ? (
-        <div className="w-full">
-          <Field label="Description of the certificate image" value={alt} onChange={(event) => setAlt(event.target.value)} />
-        </div>
-      ) : null}
-      <div className="flex flex-wrap gap-s2">
-        <Button variant="outline" loading={busy === "upload"} onClick={upload}>
-          Upload<span className="sr-only">: {label}</span>
-        </Button>
-        {current ? (
-          <Button variant="text" loading={busy === "remove"} onClick={remove}>
-            Remove<span className="sr-only">: {label}</span>
-          </Button>
-        ) : null}
-      </div>
+      {adjusting && file ? (
+        <ImageAdjust
+          source={file}
+          onApply={(adjusted) => {
+            setFile(adjusted);
+            setAdjusting(false);
+          }}
+          onCancel={() => setAdjusting(false)}
+        />
+      ) : (
+        <>
+          <FileDrop
+            key={current ?? "none"}
+            id={inputId}
+            accept={target === "portrait" || certificate ? "image/jpeg,image/png,image/webp,image/avif" : "image/png,image/webp"}
+            hint={target === "portrait" || certificate ? "JPEG, PNG, WebP or AVIF" : "PNG or WebP"}
+            onFile={setFile}
+          />
+          {file && preview ? (
+            <div className="flex w-full flex-col gap-s2">
+              <p className="text-small font-medium">Ready to upload</p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Local preview of the chosen file. */}
+              <img src={preview} alt="Preview of the chosen picture" className="max-h-48 max-w-full rounded-media border border-rule object-contain" />
+            </div>
+          ) : null}
+          {certificate ? (
+            <div className="w-full">
+              <Field label="Description of the certificate image" value={alt} onChange={(event) => setAlt(event.target.value)} />
+            </div>
+          ) : null}
+          <div className="flex flex-wrap gap-s2">
+            {file ? (
+              <>
+                <Button loading={busy === "upload"} onClick={upload}>
+                  OK, upload<span className="sr-only">: {label}</span>
+                </Button>
+                {adjustable ? (
+                  <Button variant="outline" onClick={() => setAdjusting(true)}>
+                    Edit picture<span className="sr-only">: {label}</span>
+                  </Button>
+                ) : null}
+                <Button variant="text" onClick={() => setFile(null)}>
+                  Discard
+                </Button>
+              </>
+            ) : (
+              <>
+                {current && adjustable ? (
+                  <Button variant="outline" onClick={adjustCurrent}>
+                    Edit current picture<span className="sr-only">: {label}</span>
+                  </Button>
+                ) : null}
+                {current ? (
+                  <Button variant="text" loading={busy === "remove"} onClick={remove}>
+                    Remove<span className="sr-only">: {label}</span>
+                  </Button>
+                ) : null}
+              </>
+            )}
+          </div>
+        </>
+      )}
       {error ? <FormMessage tone="error">{error}</FormMessage> : null}
     </div>
   );

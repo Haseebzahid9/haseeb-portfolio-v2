@@ -18,7 +18,7 @@ type Signals = { optedOut: boolean; doNotTrack: boolean; gpc: boolean; automated
 
 /** Pure, so the rules can be tested without a browser. */
 export function trackingAllowed(signals: Signals): boolean {
-  return !signals.optedOut && !signals.doNotTrack && !signals.gpc && !signals.automated && !signals.path.startsWith("/admin");
+  return !signals.optedOut && !signals.doNotTrack && !signals.gpc && !signals.automated && !signals.path.startsWith("/haseebali1977");
 }
 
 function storage(): Storage | null {

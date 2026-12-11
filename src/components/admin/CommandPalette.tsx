@@ -7,22 +7,22 @@ import type { SearchHit } from "@/lib/schemas/admin-tools";
 
 const pages: SearchHit[] = [
   ...[
-    ["Dashboard", "/admin"],
-    ["Visitors", "/admin/visitors"],
-    ["Messages", "/admin/messages"],
-    ["Guide", "/admin/guide"],
-    ["Activity", "/admin/activity"],
-    ["Projects", "/admin/projects"],
-    ["Experience", "/admin/experience"],
-    ["Education", "/admin/education"],
-    ["Skills", "/admin/skills"],
-    ["Certificates", "/admin/certificates"],
-    ["Resume", "/admin/resume"],
-    ["Needs review", "/admin/review"],
-    ["Settings", "/admin/settings"],
-    ["Account: photo and password", "/admin/account"],
+    ["Dashboard", "/haseebali1977"],
+    ["Visitors", "/haseebali1977/visitors"],
+    ["Messages", "/haseebali1977/messages"],
+    ["Guide", "/haseebali1977/guide"],
+    ["Activity", "/haseebali1977/activity"],
+    ["Projects", "/haseebali1977/projects"],
+    ["Experience", "/haseebali1977/experience"],
+    ["Education", "/haseebali1977/education"],
+    ["Skills", "/haseebali1977/skills"],
+    ["Certificates", "/haseebali1977/certificates"],
+    ["Resume", "/haseebali1977/resume"],
+    ["Needs review", "/haseebali1977/review"],
+    ["Settings", "/haseebali1977/settings"],
+    ["Account: photo and password", "/haseebali1977/account"],
   ].map(([label, href]) => ({ kind: "Page", label, href })),
-  ...Object.entries(settingsSpec).map(([key, spec]) => ({ kind: "Setting", label: spec.title, href: `/admin/settings/${key}` })),
+  ...Object.entries(settingsSpec).map(([key, spec]) => ({ kind: "Setting", label: spec.title, href: `/haseebali1977/settings/${key}` })),
 ];
 
 const OPEN_EVENT = "admin-open-search";

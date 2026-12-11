@@ -45,7 +45,7 @@ const item = "flex min-h-target w-full items-center gap-s3 rounded-button px-s2 
 
 function Where() {
   const pathname = usePathname();
-  return pathname === "/admin" ? <p className="text-small font-semibold">Dashboard</p> : <Breadcrumbs />;
+  return pathname === "/haseebali1977" ? <p className="text-small font-semibold">Dashboard</p> : <Breadcrumbs />;
 }
 
 /** Sidebar, top bar and content of the admin (owner decision 9). The page itself is the only scrolling area. */
@@ -67,7 +67,7 @@ export function AdminShell({ unread, email, avatar, children }: { unread: number
           collapsed ? "w-18" : "w-62",
         )}
       >
-        <Link href="/admin" aria-label="Admin dashboard" className="self-start">
+        <Link href="/haseebali1977" aria-label="Admin dashboard" className="self-start">
           {collapsed ? <Logo tone="on-navy" size={44} name="Admin" /> : <Logo variant="wordmark" tone="on-navy" name="Admin" size={36} />}
         </Link>
         <AdminNav unread={unread} collapsed={collapsed} />
@@ -109,7 +109,7 @@ export function AdminShell({ unread, email, avatar, children }: { unread: number
             <ArrowSquareOut size={20} aria-hidden="true" />
             <span className="sr-only">View site (opens in new tab)</span>
           </a>
-          <Link href="/admin/messages" title="Messages" className={round}>
+          <Link href="/haseebali1977/messages" title="Messages" className={round}>
             <Bell size={20} aria-hidden="true" />
             <span className="sr-only">{unread ? `${unread} unread messages` : "No unread messages"}</span>
             {unread ? <span aria-hidden="true" className="absolute top-s2 right-s2 size-s2 rounded-chip bg-accent" /> : null}
@@ -124,15 +124,15 @@ export function AdminShell({ unread, email, avatar, children }: { unread: number
               onClick={() => menu.current?.removeAttribute("open")}
             >
               <p className="max-w-full border-b border-rule px-s2 pb-s2 break-all text-ink-3">{email}</p>
-              <Link href="/admin/account" className={item}>
+              <Link href="/haseebali1977/account" className={item}>
                 <UserCircle size={18} aria-hidden="true" />
                 Photo and password
               </Link>
-              <Link href="/admin/settings/identity" className={item}>
+              <Link href="/haseebali1977/settings/identity" className={item}>
                 <IdentificationCard size={18} aria-hidden="true" />
                 Profile details
               </Link>
-              <Link href="/admin/settings" className={item}>
+              <Link href="/haseebali1977/settings" className={item}>
                 <Gear size={18} aria-hidden="true" />
                 Settings
               </Link>

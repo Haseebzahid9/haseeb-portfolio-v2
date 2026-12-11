@@ -16,7 +16,7 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /**
  * The router keeps a slot's last content when a link leads somewhere the slot does not match (a link to /contact from
- * inside the sheet), so the sheet only exists on a project address. A catch-all slot would also capture /admin.
+ * inside the sheet), so the sheet only exists on a project address. A catch-all slot would also capture the private owner area.
  */
 export function ProjectSheet({ children }: { children: ReactNode }) {
   return usePathname().startsWith("/projects/") ? <SheetDialog>{children}</SheetDialog> : null;

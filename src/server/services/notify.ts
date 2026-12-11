@@ -26,7 +26,7 @@ export async function sendNotification(options: {
     "",
     message.message,
     "",
-    `Open in admin: ${siteUrl}/admin/messages/${id}`,
+    `Open in admin: ${siteUrl}/haseebali1977/messages/${id}`,
   ].join("\n");
   try {
     const response = await fetch("https://api.resend.com/emails", {

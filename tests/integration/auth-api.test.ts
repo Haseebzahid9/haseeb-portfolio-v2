@@ -143,16 +143,16 @@ describe("POST /admin/auth/login", () => {
     state.signInUser = { id: ADMIN_ID };
     const res = await login(post("/api/v1/admin/auth/login", creds));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ data: { next: "/admin" } });
+    expect(await res.json()).toEqual({ data: { next: "/haseebali1977" } });
     expect(state.signOut).not.toHaveBeenCalled();
   });
 
   it("only follows next paths inside /admin", async () => {
     state.signInUser = { id: ADMIN_ID };
-    const ok = await login(post("/api/v1/admin/auth/login", { ...creds, next: "/admin/projects" }));
-    expect((await ok.json()).data.next).toBe("/admin/projects");
+    const ok = await login(post("/api/v1/admin/auth/login", { ...creds, next: "/haseebali1977/projects" }));
+    expect((await ok.json()).data.next).toBe("/haseebali1977/projects");
     const bad = await login(post("/api/v1/admin/auth/login", { ...creds, next: "https://evil.test" }));
-    expect((await bad.json()).data.next).toBe("/admin");
+    expect((await bad.json()).data.next).toBe("/haseebali1977");
   });
 });
 

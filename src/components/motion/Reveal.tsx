@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  * hydration. After mount, a block that starts below the fold is hidden and revealed when it comes into view. A block
  * already on screen, and every block with prefers-reduced-motion, is left alone. Use it for one or two blocks a page.
  */
-export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"visible" | "hidden" | "shown">("visible");
 
@@ -31,7 +31,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
   }, []);
 
   return (
-    <div ref={ref} className={cn(state === "hidden" && "reveal-hidden", state === "shown" && "reveal-shown", className)}>
+    <div ref={ref} style={delay ? { transitionDelay: `${delay}ms` } : undefined} className={cn(state === "hidden" && "reveal-hidden", state === "shown" && "reveal-shown", className)}>
       {children}
     </div>
   );

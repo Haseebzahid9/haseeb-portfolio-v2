@@ -36,11 +36,11 @@ export async function adminSearch(db: Database, query: string): Promise<SearchHi
       .limit(EACH),
   ]);
   return [
-    ...p.map((row) => ({ kind: "Project", label: row.name, href: `/admin/projects/${row.id}` })),
-    ...x.map((row) => ({ kind: "Experience", label: `${row.role}, ${row.name}`, href: "/admin/experience" })),
-    ...e.map((row) => ({ kind: "Education", label: row.name, href: "/admin/education" })),
-    ...s.map((row) => ({ kind: "Skill", label: row.name, href: "/admin/skills" })),
-    ...c.map((row) => ({ kind: "Certificate", label: row.name, href: "/admin/certificates" })),
-    ...m.map((row) => ({ kind: "Message", label: row.name, href: `/admin/messages/${row.id}` })),
+    ...p.map((row) => ({ kind: "Project", label: row.name, href: `/haseebali1977/projects/${row.id}` })),
+    ...x.map((row) => ({ kind: "Experience", label: `${row.role}, ${row.name}`, href: "/haseebali1977/experience" })),
+    ...e.map((row) => ({ kind: "Education", label: row.name, href: "/haseebali1977/education" })),
+    ...s.map((row) => ({ kind: "Skill", label: row.name, href: "/haseebali1977/skills" })),
+    ...c.map((row) => ({ kind: "Certificate", label: row.name, href: "/haseebali1977/certificates" })),
+    ...m.map((row) => ({ kind: "Message", label: row.name, href: `/haseebali1977/messages/${row.id}` })),
   ];
 }

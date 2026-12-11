@@ -12,14 +12,14 @@ const title = (part: string) => names[part] ?? part.charAt(0).toUpperCase() + pa
 export function breadcrumbs(pathname: string): { label: string; href: string }[] {
   const parts = pathname.split("/").filter(Boolean).slice(1);
   if (!parts.length) return [];
-  const crumbs = [{ label: "Dashboard", href: "/admin" }];
+  const crumbs = [{ label: "Dashboard", href: "/haseebali1977" }];
   for (let index = 0; index < parts.length; index++) {
     const part = parts[index];
     // "sessions" has no page of its own; the entry after it stands for the session.
     if (part === "sessions") continue;
     const parent = parts[index - 1];
     const label = parent === "settings" ? title(part) : (details[parent] ?? title(part));
-    crumbs.push({ label, href: `/admin/${parts.slice(0, index + 1).join("/")}` });
+    crumbs.push({ label, href: `/haseebali1977/${parts.slice(0, index + 1).join("/")}` });
   }
   return crumbs;
 }

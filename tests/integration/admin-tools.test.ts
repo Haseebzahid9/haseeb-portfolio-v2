@@ -54,9 +54,9 @@ describe("admin search", () => {
 
 describe("breadcrumbs", () => {
   it("names each level and skips the dashboard", () => {
-    expect(breadcrumbs("/admin")).toEqual([]);
-    expect(breadcrumbs("/admin/projects/abc").map((c) => c.label)).toEqual(["Dashboard", "Projects", "Edit project"]);
-    expect(breadcrumbs("/admin/visitors/sessions/abc").map((c) => c.label)).toEqual(["Dashboard", "Visitors", "Session"]);
-    expect(breadcrumbs("/admin/settings/identity").map((c) => c.label)).toEqual(["Dashboard", "Settings", "Identity"]);
+    expect(breadcrumbs("/haseebali1977")).toEqual([]);
+    expect(breadcrumbs("/haseebali1977/projects/abc").map((c) => c.label)).toEqual(["Dashboard", "Projects", "Edit project"]);
+    expect(breadcrumbs("/haseebali1977/visitors/sessions/abc").map((c) => c.label)).toEqual(["Dashboard", "Visitors", "Session"]);
+    expect(breadcrumbs("/haseebali1977/settings/identity").map((c) => c.label)).toEqual(["Dashboard", "Settings", "Identity"]);
   });
 });

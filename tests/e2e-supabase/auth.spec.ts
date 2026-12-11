@@ -31,7 +31,7 @@ test.beforeAll(async () => {
 });
 
 async function signInThroughForm(page: import("@playwright/test").Page, user: { email: string; password: string }) {
-  await page.goto("/admin/login");
+  await page.goto("/haseebali1977/login");
   await page.getByLabel(/Email/).fill(user.email);
   await page.getByLabel(/Password/).fill(user.password);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -41,8 +41,8 @@ const session = (request: APIRequestContext) => request.get("/api/v1/admin/auth/
 
 test("the allow-listed owner signs in and reaches the dashboard (FR-051, FR-052)", async ({ page }) => {
   await signInThroughForm(page, OWNER);
-  // The dev server compiles /admin on this first visit.
-  await expect(page).toHaveURL(/\/admin$/, { timeout: 20_000 });
+  // The dev server compiles /haseebali1977 on this first visit.
+  await expect(page).toHaveURL(/\/haseebali1977$/, { timeout: 20_000 });
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText(OWNER.email)).toBeVisible();
 
@@ -60,22 +60,21 @@ test("the allow-listed owner signs in and reaches the dashboard (FR-051, FR-052)
 });
 
 test("a deep link returns to its page after sign-in", async ({ page }) => {
-  await page.goto("/admin?from=deep-link");
-  await expect(page).toHaveURL(/\/admin\/login\?next=/);
+  await page.goto("/haseebali1977/login?next=%2Fhaseebali1977%3Ffrom%3Ddeep-link");
   await page.getByLabel(/Email/).fill(OWNER.email);
   await page.getByLabel(/Password/).fill(OWNER.password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page).toHaveURL(/\/haseebali1977$/);
 });
 
 test("sign out ends the session (FR-056)", async ({ page }) => {
   await signInThroughForm(page, OWNER);
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await expect(page).toHaveURL(/\/haseebali1977\/login/);
   expect((await session(page.request)).status()).toBe(401);
-  await page.goto("/admin");
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await page.goto("/haseebali1977");
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("a valid Supabase account that is not allow-listed is refused and keeps no session (FR-053, E2E-07)", async ({
@@ -83,10 +82,10 @@ test("a valid Supabase account that is not allow-listed is refused and keeps no 
 }) => {
   await signInThroughForm(page, STRANGER);
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("This account does not have access.");
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await expect(page).toHaveURL(/\/haseebali1977\/login/);
   expect((await session(page.request)).status()).toBe(401);
-  await page.goto("/admin");
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await page.goto("/haseebali1977");
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("a wrong password shows the generic message (FR-054)", async ({ page }) => {

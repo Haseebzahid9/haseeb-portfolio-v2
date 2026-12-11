@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 /**
  * A page section with its heading and optional intro line (FR-121). "side" puts the heading on columns 1 to 3
  * and the content on 4 to 9 (UI_UX 8.3). "stacked" puts the heading above a full-width row grid (Addendum 01
- * section 3). Sections are spaced with space-8 and space-9 only (UI_UX 6.4).
+ * section 3). Sections are spaced with space-7 and space-8, tightened on request so no band looks empty.
  */
 export function Section({
   tone = "paper",
@@ -34,7 +34,7 @@ export function Section({
       aria-labelledby={`${id}-heading`}
       className={cn(tone === "surface" && "bg-surface", tone === "navy" && "bg-navy text-on-navy")}
     >
-      <div className={cn("container-page grid gap-s5 py-s8 lg:py-s9", side && "lg:grid-cols-12", className)}>
+      <div className={cn("container-page grid gap-s5 py-s7 lg:py-s8", side && "lg:grid-cols-12", className)}>
         <div className={cn("flex flex-wrap items-baseline justify-between gap-s4", side && "lg:col-span-3 lg:block")}>
           <div>
             <h2 id={`${id}-heading`} className="text-heading">
@@ -46,7 +46,7 @@ export function Section({
           </div>
           {action}
         </div>
-        <div className={cn("min-w-0", side && "lg:col-span-6")}>{children}</div>
+        <div className={cn("min-w-0", side && "lg:col-span-9")}>{children}</div>
       </div>
     </section>
   );

@@ -8,17 +8,17 @@ import { certifications, education, experience, projects, siteSettings, skills }
 import { NotFoundError } from "@/server/errors";
 
 const areas = [
-  { area: "projects", label: "Projects", href: "/admin/projects", table: projects, name: projects.title },
-  { area: "experience", label: "Experience", href: "/admin/experience", table: experience, name: experience.organisation },
-  { area: "education", label: "Education", href: "/admin/education", table: education, name: education.institution },
-  { area: "skills", label: "Skills", href: "/admin/skills", table: skills, name: skills.name },
-  { area: "certificates", label: "Certificates", href: "/admin/certificates", table: certifications, name: certifications.name },
+  { area: "projects", label: "Projects", href: "/haseebali1977/projects", table: projects, name: projects.title },
+  { area: "experience", label: "Experience", href: "/haseebali1977/experience", table: experience, name: experience.organisation },
+  { area: "education", label: "Education", href: "/haseebali1977/education", table: education, name: education.institution },
+  { area: "skills", label: "Skills", href: "/haseebali1977/skills", table: skills, name: skills.name },
+  { area: "certificates", label: "Certificates", href: "/haseebali1977/certificates", table: certifications, name: certifications.name },
 ] as const;
 
 /** How many items in each area are still drafts the owner has not confirmed (Addendum 02 sections 8 and 9). */
 export async function needsReview(db: Database) {
   const rows = await Promise.all(
-    [...areas, { label: "Settings", href: "/admin/settings", table: siteSettings }].map(async ({ label, href, table }) => {
+    [...areas, { label: "Settings", href: "/haseebali1977/settings", table: siteSettings }].map(async ({ label, href, table }) => {
       const [row] = await db.select({ n: count() }).from(table).where(eq(table.needsReview, true));
       return { label, href, count: row.n };
     }),
@@ -49,7 +49,7 @@ export async function reviewList(db: Database) {
   const items = settings.map((row) => ({
     id: row.key,
     name: groupTitle(row.key),
-    href: row.key in settingsSpec ? `/admin/settings/${row.key}` : "/admin/settings",
+    href: row.key in settingsSpec ? `/haseebali1977/settings/${row.key}` : "/haseebali1977/settings",
     needsReview: row.needsReview,
   }));
   return [...content, { area: "settings" as ReviewArea, label: "Settings", items }];
