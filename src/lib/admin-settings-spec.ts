@@ -32,6 +32,29 @@ export const settingsSpec: Record<AdminSettingKey, GroupSpec> = {
       { name: "languages", label: "Languages", kind: "lines", hint: "One per line, for example Urdu (native)." },
       { name: "softSkills", label: "Soft skills", kind: "lines", hint: "One per line." },
       {
+        name: "expertise",
+        label: "Areas of expertise (About page)",
+        kind: "list",
+        max: 4,
+        itemLabel: "Area",
+        fields: [
+          { name: "title", label: "Title", kind: "text" },
+          { name: "text", label: "Description", kind: "textarea", hint: "One or two sentences, up to 240 characters. Only things that are true." },
+        ],
+      },
+      { name: "toolkit", label: "Technical toolkit (About page)", kind: "lines", hint: "One technology per line, up to 16." },
+      {
+        name: "focus",
+        label: "Currently working on (About page)",
+        kind: "list",
+        max: 3,
+        itemLabel: "Block",
+        fields: [
+          { name: "label", label: "Short label", kind: "text", hint: "For example Building or Exploring." },
+          { name: "text", label: "Text", kind: "text", hint: "Up to 160 characters." },
+        ],
+      },
+      {
         name: "activities",
         label: "Leadership and activities",
         kind: "list",

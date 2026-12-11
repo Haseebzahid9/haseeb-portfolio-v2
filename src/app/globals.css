@@ -14,13 +14,14 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
-    scroll-padding-top: calc(var(--spacing-header) + var(--spacing-s4));
+    scroll-padding-top: calc(var(--spacing-header) + var(--spacing-s3) + var(--spacing-s4));
     -webkit-text-size-adjust: 100%;
   }
 
+  /* The bar floats 12 px below the top edge and is 72 px high from 768 px. */
   @media (min-width: 48rem) {
     html {
-      scroll-padding-top: calc(var(--spacing-header) + var(--spacing-s4));
+      scroll-padding-top: calc(var(--spacing-header-md) + var(--spacing-s3) + var(--spacing-s4));
     }
   }
 
@@ -791,7 +792,7 @@
 body > header :where(a, button),
 .menu-sheet,
 .menu-sheet * {
-  scroll-margin-top: calc(-1 * (var(--spacing-header) + var(--spacing-s4)));
+  scroll-margin-top: calc(-1 * (var(--spacing-header-md) + var(--spacing-s3) + var(--spacing-s4)));
 }
 
 /* Hero portrait settles in once; the technology strip drifts, and stops on hover, focus or its button. */
@@ -923,6 +924,31 @@ body > header :where(a, button),
     from {
       opacity: 0;
       transform: translateY(var(--spacing-s3));
+    }
+  }
+}
+
+/* Contact card: the two halves rise into place once on /contact, and a sent message settles in. Transform and
+   opacity only. With reduced motion the movement is dropped and only a short fade remains. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-rise {
+    animation: contact-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--dur-hero-stagger));
+  }
+  @keyframes contact-in {
+    from {
+      opacity: 0.01;
+      transform: translateY(var(--spacing-s4));
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-rise {
+    animation: contact-fade var(--dur-base) ease both;
+  }
+  @keyframes contact-fade {
+    from {
+      opacity: 0.01;
     }
   }
 }

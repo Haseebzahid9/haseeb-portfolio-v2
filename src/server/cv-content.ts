@@ -525,8 +525,27 @@ function termsDraft() {
   ].join("\n\n");
 }
 
+/**
+ * About page blocks, written only from the CV and the project facts above. Shown when there is no database; the same
+ * text is saved in the admin (Settings, Identity) where it can be edited.
+ */
+export const aboutBlocks = {
+  expertise: [
+    { title: "Full-Stack Development", text: "React front ends with Node.js and Express back ends, backed by SQL and MongoDB databases." },
+    { title: "Backend Engineering", text: "REST APIs, server-side logic, authentication and SQL queries in Node.js and Express, from my internship at NexAppra." },
+    { title: "AI and Machine Learning", text: "RAG with LangChain and FAISS embeddings, LLM integration and prompt engineering." },
+    { title: "Computer Vision", text: "Team work on EYEON, which detects weapons and fights on live CCTV with YOLO11s. I built its dashboard, incident management and reporting." },
+  ],
+  toolkit: ["JavaScript", "React.js", "Node.js", "Express.js", "MongoDB", "Python", "SQL", "Git", "Tailwind CSS", "LangChain", "YOLO"],
+  focus: [
+    { label: "Building", text: "Practical full-stack and backend applications." },
+    { label: "Exploring", text: "AI-driven applications, RAG systems and computer vision." },
+  ],
+};
+
 export const cvSettings: PublicSettings = {
   identity: {
+    ...aboutBlocks,
     displayName: "Haseeb Raza",
     // Confirmed by the owner (content/confirmation.md CONF-06).
     roleStatement: "I build web applications from the database up.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { ContactInvite, Expertise, Toolkit, WorkingOn } from "@/components/public/AboutBlocks";
 import { ActivityList } from "@/components/public/ActivityList";
 import { CertificateList } from "@/components/public/CertificateList";
-import { Currently } from "@/components/public/Currently";
 import { EducationList } from "@/components/public/EducationList";
 import { ExperienceList } from "@/components/public/ExperienceList";
 import { Section } from "@/components/public/Section";
@@ -55,10 +55,13 @@ export default async function AboutPage() {
           mainEntity: personLd(settings),
         }}
       />
-      <div className="container-page py-s7 md:py-s9">
+      <div className="container-page py-s7 md:py-s8">
         <h1 className="text-title">About</h1>
         <div className="mt-s6 grid items-start gap-s7 lg:grid-cols-12 lg:gap-x-s5">
-          <div className="min-w-0 lg:col-span-7">{bio ? <TextBlocks value={bio} className="text-body-long" /> : null}</div>
+          <div className="flex min-w-0 flex-col gap-s7 lg:col-span-7">
+            {bio ? <TextBlocks value={bio} className="text-body-long" /> : null}
+            <Expertise items={identity?.expertise} />
+          </div>
           <CardShell interactive={false} className="items-center lg:col-span-4 lg:col-start-9">
             {/* eslint-disable-next-line @next/next/no-img-element -- one already sized portrait file */}
             <img
@@ -83,16 +86,28 @@ export default async function AboutPage() {
         </div>
       </div>
 
-      <Section id="experience" tone="surface" title={defaultSectionHeadings.experience}>
+      {identity?.toolkit?.length || identity?.focus?.length ? (
+        <section className="bg-surface">
+          <div className="container-page grid gap-s6 py-s6 lg:grid-cols-12 lg:gap-x-s5 lg:py-s7">
+            <div className="min-w-0 lg:col-span-5">
+              <Toolkit items={identity?.toolkit} />
+            </div>
+            <div className="min-w-0 lg:col-span-7">
+              <WorkingOn items={identity?.focus} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+      <Section id="experience" title={defaultSectionHeadings.experience}>
         <ExperienceList entries={experience} />
       </Section>
-      <Section id="education" title={defaultSectionHeadings.education}>
+      <Section id="education" tone="surface" title={defaultSectionHeadings.education}>
         <EducationList entries={education} />
       </Section>
-      <Section id="technologies" tone="surface" title={defaultSectionHeadings.technologies}>
+      <Section id="technologies" title={defaultSectionHeadings.technologies}>
         <TechnologyList groups={groups} />
       </Section>
-      <Section id="certificates" title={defaultSectionHeadings.certificates}>
+      <Section id="certificates" tone="surface" title={defaultSectionHeadings.certificates}>
         <CertificateList items={certificates} />
       </Section>
       {identity?.activities?.length ? (
@@ -100,12 +115,12 @@ export default async function AboutPage() {
           <ActivityList items={identity.activities} />
         </Section>
       ) : null}
-      <Currently currently={settings.currently} tone="surface" title={defaultSectionHeadings.currently} />
       {colophon ? (
-        <Section id="colophon" tone={settings.currently?.items.length ? "paper" : "surface"} title="How this site is built" layout="side">
+        <Section id="colophon" tone="surface" title="How this site is built" layout="side">
           <TextBlocks value={colophon} className="text-body-long" />
         </Section>
       ) : null}
+      <ContactInvite availability={availabilityLine(settings.availability)} />
     </div>
   );
 }

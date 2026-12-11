@@ -24,6 +24,16 @@ export const identitySchema = z.object({
   /** Spoken languages, for example "Urdu (native)". */
   languages: z.array(z.string().trim().min(1).max(60)).max(8).optional(),
   softSkills: z.array(z.string().trim().min(1).max(60)).max(8).optional(),
+  /** About page: the four areas of expertise, the compact toolkit and what is in progress now. */
+  expertise: z
+    .array(z.object({ title: z.string().trim().min(1).max(60), text: z.string().trim().min(1).max(240) }))
+    .max(4)
+    .optional(),
+  toolkit: z.array(z.string().trim().min(1).max(40)).max(16).optional(),
+  focus: z
+    .array(z.object({ label: z.string().trim().min(1).max(30), text: z.string().trim().min(1).max(160) }))
+    .max(3)
+    .optional(),
   /** Societies and leadership roles. */
   activities: z
     .array(z.object({ role: z.string().trim().min(1).max(60), organisation: z.string().trim().min(1).max(120) }))
@@ -51,7 +61,7 @@ export const contactSchema = z.object({
   replyTimeText: text(120),
 });
 
-export const socialPlatforms = ["github", "linkedin", "email", "website", "x", "other"] as const;
+export const socialPlatforms = ["github", "linkedin", "instagram", "facebook", "email", "website", "x", "other"] as const;
 
 export const socialSchema = z.object({
   items: z

@@ -12,7 +12,7 @@ import type { NavItem } from "@/lib/layout-content";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 
-const SCROLLED_AT = 8; // px scrolled before the bottom line appears
+const SCROLLED_AT = 24; // px scrolled before the bar contracts into a capsule
 
 /** Between 768 and 1023 px these move into the "More" menu (Addendum 01 section 2). */
 const inMore = (item: NavItem) => item.key === "experience" || item.key === "certificates";
@@ -20,7 +20,7 @@ const inMore = (item: NavItem) => item.key === "experience" || item.key === "cer
 // The current item is marked three ways: aria-current, weight and the outline. The hidden bold copy of the label
 // (data-label) keeps the width steady, so nothing shifts when the weight changes.
 const linkClass =
-  "relative inline-flex min-h-target flex-col items-center justify-center text-small text-on-navy-2 transition-colors duration-(--dur-fast) hover:text-on-navy aria-[current]:font-semibold aria-[current]:text-on-navy after:invisible after:block after:h-0 after:overflow-hidden after:font-semibold after:content-[attr(data-label)]";
+  "relative inline-flex min-h-target flex-col items-center justify-center rounded-chip text-small text-on-navy-2 transition-colors duration-(--dur-fast) hover:text-on-navy aria-[current]:font-semibold aria-[current]:text-on-navy after:invisible after:block after:h-0 after:overflow-hidden after:font-semibold after:content-[attr(data-label)]";
 
 /** Home sections that have a navigation item. Sections without one (education, technologies) mark nothing. */
 const sectionNav: Record<string, string> = {
@@ -128,7 +128,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
   const section = useSectionInView(pathname);
   const reduce = useReducedMotion();
 
-  // Always visible (owner decision 6). A faint line appears after a little scrolling.
+  // Always visible (owner decision 6). After a little scrolling the bar contracts from both sides into a capsule.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLLED_AT);
     onScroll();
@@ -168,7 +168,7 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
     <Link
       key={item.key}
       href={item.href}
-      className={cn(linkClass, inline && "px-s3 xl:px-s4", className)}
+      className={cn(linkClass, inline && (scrolled ? "px-s2" : "px-s3 xl:px-s4"), className)}
       aria-current={current(item)}
       data-label={item.label}
     >
@@ -191,27 +191,37 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
   const more = others.filter(inMore);
 
   return (
-    <header
-      ref={headerRef}
-      className={cn(
-        "sticky top-0 z-40 border-b bg-navy text-on-navy [&_:focus-visible]:outline-teal-on-navy",
-        scrolled ? "border-on-navy-2/20" : "border-transparent",
-      )}
-    >
-      <div className="container-page flex h-header items-center justify-between gap-s4">
-        <Link href="/" aria-label={`${name}, home`} className="inline-flex min-h-target items-center">
-          <Logo variant="wordmark" tone="on-navy" name={name} size={28} draw />
-        </Link>
+    <header ref={headerRef} className="pointer-events-none sticky top-0 z-40 px-s3 pt-s3 md:px-s5 [&_:focus-visible]:outline-teal-on-navy">
+      {/* A floating pill. Its width change is a layout animation, which Motion plays with transforms only. */}
+      <motion.div
+        layout
+        style={{ borderRadius: 999 }}
+        transition={{ duration: reduce ? 0 : motionV4.glide, ease: ease.inOut }}
+        className={cn(
+          "pointer-events-auto mx-auto flex items-center justify-between border border-on-navy-2/40 bg-navy text-on-navy shadow-card",
+          scrolled ? "h-14 w-fit max-w-full gap-s3 px-s3" : "h-header w-full max-w-page gap-s4 px-s4 md:h-header-md md:px-s5",
+        )}
+      >
+        <motion.div layout="position" className="flex items-center">
+          <Link href="/" aria-label={`${name}, home`} className="inline-flex min-h-target items-center rounded-chip">
+            {scrolled ? (
+              // The round H alone: the left end of the capsule.
+              <Logo variant="mark" tone="on-navy" name={name} size={36} />
+            ) : (
+              <Logo variant="wordmark" tone="on-navy" name={name} size={28} draw />
+            )}
+          </Link>
+        </motion.div>
 
         {/* layoutRoot: the header is sticky, so the outline is measured against the nav, not the page. */}
-        <motion.nav layoutRoot aria-label="Main" className="relative hidden items-center md:flex">
+        <motion.nav layout="position" layoutRoot aria-label="Main" className="relative hidden items-center md:flex">
           {others.map((item) => link(item, true, inMore(item) ? "max-lg:hidden" : undefined))}
           {more.length ? <MoreMenu>{more.map((item) => link(item, false))}</MoreMenu> : null}
           {contact ? (
             <Link
               href={contact.href}
               aria-current={current(contact)}
-              className="ml-s3 inline-flex min-h-target-fine items-center rounded-chip border border-teal-on-navy px-s5 text-small font-medium text-teal-on-navy transition-[background-color,color,transform] duration-(--dur-fast) hover:bg-teal-on-navy hover:text-navy active:scale-[0.97] aria-[current]:bg-teal-on-navy aria-[current]:text-navy pointer-coarse:min-h-target"
+              className={cn("inline-flex min-h-target-fine items-center rounded-chip border border-teal-on-navy text-small font-medium text-teal-on-navy transition-[background-color,color,transform] duration-(--dur-fast) hover:bg-teal-on-navy hover:text-navy active:scale-[0.97] aria-[current]:bg-teal-on-navy aria-[current]:text-navy pointer-coarse:min-h-target", scrolled ? "ml-s1 px-s4" : "ml-s3 px-s5")}
             >
               {contact.label}
             </Link>
@@ -229,14 +239,14 @@ export function SiteHeaderView({ name, items, menuFooter, pathname }: HeaderProp
           </span>
           Menu
         </button>
-      </div>
+      </motion.div>
 
       {/* Mobile menu: full-height sheet. Links close it; Escape closes it natively. */}
       <dialog
         ref={dialogRef}
         aria-label="Menu"
         onClose={onMenuClosed}
-        className="menu-sheet display-headings fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-navy p-0 text-on-navy backdrop:bg-transparent [&_:focus-visible]:outline-teal-on-navy"
+        className="menu-sheet pointer-events-auto display-headings fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-navy p-0 text-on-navy backdrop:bg-transparent [&_:focus-visible]:outline-teal-on-navy"
       >
         <div className="container-page flex min-h-full flex-col">
           <div className="flex h-header shrink-0 items-center justify-between">
